@@ -2,6 +2,7 @@
 
 import argparse
 import bisect
+import math
 from collections import deque
 import hashlib
 import json
@@ -15,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .pause import read_records, source_video
 from .parse import TOOLS
+from .safety import GUIDELINE,DEMONSTRATED,UNCLEAR,NOT_DEMONSTRATED
 
 ROOT = Path(__file__).resolve().parents[1]
 COLORS = {"grasper": "#4BD5C5", "bipolar": "#B49AFF", "hook": "#57B6FF",
@@ -219,18 +221,18 @@ class OverlayRenderer:
         d.line((1358,531,1865,531),fill='#2B394B')
         self.text(d,(1358,542),'SAFETY VIEW (CVS)',18,MUTED,True)
         safety=row.get('safety') or {}
-        self.text(d,(1358,570),safety.get('status_text','CVS not enabled'),21,
-                  '#64D5AE' if safety.get('cvs_seen_last_60s') else '#FFD06A',True)
-        colors={'Seen':'#64D5AE','Not clear yet':'#FFD06A','Not seen':'#96A7BC'}
-        symbols={'Seen':'✓','Not clear yet':'?','Not seen':'—'}
-        for item,y in zip(row.get('cvs_checklist') or [],(605,673,761)):
+        self.wrapped(d,(1358,570),safety.get('status_text','CVS not enabled'),501,15,
+                  '#64D5AE' if safety.get('cvs_seen_last_60s') else '#FFD06A',max_lines=2)
+        colors={DEMONSTRATED:'#64D5AE',UNCLEAR:'#FFD06A',NOT_DEMONSTRATED:'#96A7BC','Seen':'#64D5AE','Not clear yet':'#FFD06A','Not seen':'#96A7BC'}
+        symbols={DEMONSTRATED:'✓',UNCLEAR:'?',NOT_DEMONSTRATED:'—','Seen':'✓','Not clear yet':'?','Not seen':'—'}
+        for item,y in zip(row.get('cvs_checklist') or [],(620,685,750)):
             color=colors[item['state']]
-            if item['state']=='Seen':
+            if item['state'] in {DEMONSTRATED,'Seen'}:
                 d.line(((1360,y+14),(1366,y+20),(1380,y+4)),fill=color,width=4)
             else:
                 self.text(d,(1358,y),symbols[item['state']],24,color,True)
-            used=self.wrapped(d,(1394,y),item['label'],466,18,max_lines=2)
-            self.text(d,(1394,y+used),item['state'],14,color)
+            used=self.wrapped(d,(1394,y),item['label'],466,16,max_lines=2)
+            self.text(d,(1394,y+used),item['state'],12,color)
             if not live:
                 value=f"{item['best_last_60s']:.3f} | confirm {item['confirm_threshold']:.2f}"
                 self.text(d,(1864-d.textlength(value,font=self.font(13)),y+used),value,13,MUTED)
@@ -243,27 +245,35 @@ class OverlayRenderer:
         if alert and not live:
             d.rounded_rectangle((1345,817,1878,1025),radius=9,fill='#243044')
             self.text(d,(1358,826),'WHY THIS PROMPT',15,'#FFD06A',True)
-            self.wrapped(d,(1358,852),alert['reason'],501,14,max_lines=2)
-            guidance='SAGES 2020: pause to verify CVS before ductal or arterial clipping/cutting. If CVS cannot be achieved, consider another method or bail-out.'
-            self.wrapped(d,(1358,899),guidance,501,13,MUTED,max_lines=3)
+            self.wrapped(d,(1358,852),alert['text'],501,13,max_lines=3)
+            guidance=GUIDELINE
+            self.wrapped(d,(1358,912),guidance,501,11,MUTED,max_lines=5)
             for i,name in enumerate(alert.get('evidence_frame_files',[])[:3]):
                 path=self.run_dir/name if self.run_dir else None
                 if path and path.is_file():
                     key=str(path)
                     if key not in self.evidence_cache:
                         with Image.open(path) as raw:
-                            thumb=raw.convert('RGB');thumb.thumbnail((153,50));self.evidence_cache[key]=thumb.copy()
+                            thumb=raw.convert('RGB');thumb.thumbnail((153,32));self.evidence_cache[key]=thumb.copy()
                         if len(self.evidence_cache)>48:self.evidence_cache.pop(next(iter(self.evidence_cache)))
-                    thumb=self.evidence_cache[key];image.paste(thumb,(1358+i*167,965))
+                    thumb=self.evidence_cache[key];image.paste(thumb,(1358+i*167,980))
                     second=alert.get('evidence_times',[])[i]
-                    self.text(d,(1358+i*167,1004),f'{second:.1f}s',11,TEXT)
+                    self.text(d,(1358+i*167,1016),f'{second:.1f}s',11,TEXT)
         elif not live:
-            self.wrapped(d,(1358,844),'CVS checklist uses the best past view. A joint confirmation requires all three at one scoring step.',501,15,MUTED,max_lines=3)
-            self.wrapped(d,(1358,938),'Model evidence only. Teaching / review aid.',501,15,MUTED,max_lines=2)
+            suppressed=safety.get('suppressed_triggers',[])
+            self.text(d,(1358,830),'SAFETY SUMMARY',15,'#FFD06A',True)
+            if suppressed:
+                self.text(d,(1358,853),f'{len(suppressed)} suppressed triggers (time / level)',12,MUTED)
+                columns=3;rows=max(1,math.ceil(len(suppressed)/columns));line_height=min(18,150/max(1,rows))
+                for index,item in enumerate(suppressed):
+                    x=1358+(index//rows)*167;y=879+(index%rows)*line_height
+                    self.text(d,(x,y),f'{int(item["t_video"])//60:02d}:{int(item["t_video"])%60:02d} {item["level"]}',max(9,min(12,int(line_height)-2)),MUTED)
+            else:
+                self.wrapped(d,(1358,864),'No suppressed triggers. Each prompt is a teaching aid, not clearance.',501,15,MUTED,max_lines=3)
         else:
             self.wrapped(d,(1358,856),'Model evidence supports review. Surgeon judgment remains essential.',501,18,MUTED,max_lines=3)
         phase=row.get('phase') or {}
-        self.text(d,(28,851),'CURRENT PHASE',17,MUTED,True)
+        self.text(d,(28,851),'PHASE (ESTIMATED)',17,MUTED,True)
         self.text(d,(28,879),phase.get('name','Not applicable'),27,TEXT,True)
         self.wrapped(d,(28,922),(row.get('next_step') or {}).get('text',''),1260,21,MUTED,max_lines=2)
         span=max(float(duration or 0),t,1)
@@ -281,7 +291,7 @@ class OverlayRenderer:
         if not self.last_alert or not 0<=t-self.last_alert[0]<6:return result
         alert=self.last_alert[1]
         color={'ANTICIPATORY':'#5A411B','CRITICAL':'#732E34','SEQUENCE':'#732E34','OK':'#205A4E'}[alert['level']]
-        text=alert['level']+'  '+alert['text'];font=self.font(26,True)
+        text=(alert.get('title') or alert['level'])+'  '+alert['text']+('  '+' / '.join(alert.get('actions',[])) if alert.get('actions') else '');font=self.font(26,True)
         width=round(font.getlength(text))+44
         strip=Image.new('RGB',(max(1872,width),64),color);draw=ImageDraw.Draw(strip)
         draw.text((20,12),text,font=font,fill=TEXT)

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SurgAssist · 手术视频教学与回顾</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240; --text:#e6edf3; --muted:#8b949e;
+    --green:#2ea043; --amber:#d29922; --red:#da3633; --blue:#58a6ff; --teal:#39c5bb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid var(--line);background:#0b0f14}
+  header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
+  header h1 span{color:var(--muted);font-weight:400}
+  .spacer{flex:1}
+  .btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:var(--blue)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{background:transparent;color:var(--muted);border:0;padding:7px 14px;font-size:13px;cursor:pointer}
+  .seg button.on{background:var(--blue);color:#0b0f14;font-weight:600}
+  .disclaimer{font-size:12px;color:var(--muted)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;padding:14px 18px;height:calc(100% - 54px - 96px)}
+  #stage{position:relative;background:#000;border-radius:10px;overflow:hidden;min-height:300px}
+  #stage video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  #boxes{position:absolute;inset:0;pointer-events:none}
+  #banner{position:absolute;left:14px;max-width:66%;top:14px;border-radius:10px;padding:12px 16px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  #banner .t{font-weight:700;font-size:20px;letter-spacing:.2px}
+  #banner .x{font-size:16px;margin-top:4px}
+  #banner ul{margin:6px 0 0 18px;padding:0;font-size:15px}
+  #banner.anticipatory,#banner.review{background:rgba(210,153,34,.94);color:#1b1300}
+  #banner.critical,#banner.sequence{background:rgba(218,54,51,.95);color:#fff}
+  #banner.ok,#banner.info{background:rgba(46,160,67,.92);color:#04140a}
+  #banner .g{font-size:12px;margin-top:6px;opacity:.85}
+  .live #banner .t{font-size:26px}
+  .live #banner .x{font-size:20px}
+  #empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:20px}
+  #empty b{color:var(--text)}
+  aside{display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:2px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card h3{margin:0 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .big{font-size:19px;font-weight:650;line-height:1.3}
+  .mid{font-size:15px;line-height:1.35}
+  .small{font-size:12px;color:var(--muted)}
+  .chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+  .chip.high{border-color:var(--green);color:var(--green)} .chip.medium{border-color:var(--amber);color:var(--amber)} .chip.low{border-color:var(--red);color:var(--red)}
+  .next{margin-top:6px;font-size:14px;color:var(--blue)}
+  .next .req{color:var(--amber)}
+  .ck{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px}
+  .ck .ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+  .ck.seen .ic{background:var(--green);color:#04140a} .ck.unclear .ic{background:var(--amber);color:#1b1300} .ck.not_seen .ic{background:#30363d;color:#8b949e}
+  .ck .st{margin-left:auto;font-size:12px;color:var(--muted)}
+  .ck.seen .st{color:var(--green)} .ck.unclear .st{color:var(--amber)}
+  .cvsline{margin-top:6px;font-size:13px}
+  .cvsline.ok{color:var(--green)} .cvsline.no{color:var(--muted)}
+  .teach{display:block} .live .teach{display:none}
+  .bars .row{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}
+  .bars .row .nm{width:118px;white-space:nowrap;color:var(--muted)} .bars .row .bg{flex:1;height:7px;background:#21262d;border-radius:4px;overflow:hidden}
+  .bars .row .fg{height:100%;background:var(--blue)} .bars .row .v{width:78px;white-space:nowrap;text-align:right;color:var(--muted)}
+  .why p{margin:4px 0;font-size:13px;line-height:1.4}
+  .why .gl{color:var(--muted);font-size:12px;border-left:3px solid var(--line);padding-left:8px;margin-top:6px}
+  .ev{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap} .ev img{width:31%;border-radius:6px;border:1px solid var(--line);cursor:pointer}
+  footer{height:96px;padding:6px 18px 10px}
+  #tlwrap{position:relative;height:56px;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  #tl{width:100%;height:100%;display:block}
+  .tlmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+  #pausecard{position:absolute;right:14px;bottom:14px;width:min(420px,60%);background:rgba(22,27,34,.97);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:none;max-height:70%;overflow:auto}
+  #pausecard h4{margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
+  #pausecard li{font-size:13px;margin:2px 0}
+  .live #pausecard{display:none !important}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  input[type=file]{display:none}
+  .view{display:none} .view.on{display:block}
+  #reviewView.on{display:contents}
+  #anabar{display:none;align-items:center;gap:10px;padding:8px 18px;border-bottom:1px solid var(--line);background:#0f141b;font-size:13px}
+  body.analyze #anabar{display:flex}
+  body.analyze main{height:calc(100% - 54px - 96px - 52px)}
+  body.quiz header .reviewonly, body.analyze header .reviewonly{display:none}
+  #anastate{color:var(--muted)} #anastate.run{color:var(--amber)} #anastate.done{color:var(--green)} #anastate.err{color:var(--red)}
+  #quizView{padding:18px;max-width:1200px;margin:0 auto}
+  .qgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px}
+  .qimg{width:100%;border-radius:10px;border:1px solid var(--line);background:#000}
+  .qopt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer;font-size:15px;background:var(--panel)}
+  .qopt input{width:18px;height:18px}
+  .qopt.right{border-color:var(--green);background:rgba(46,160,67,.12)} .qopt.wrong{border-color:var(--red);background:rgba(218,54,51,.12)}
+  .qopt .ans{margin-left:auto;font-size:12px;font-weight:600}
+  .qexp{margin-top:10px;font-size:14px;line-height:1.45;display:none}
+  .qbtns{display:flex;gap:10px;margin-top:12px}
+  .btn.primary{background:var(--blue);color:#0b0f14;border-color:var(--blue);font-weight:600}
+  .qprog{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .qscore{font-size:28px;font-weight:700;margin:10px 0}
+</style>
+</head>
+<body class="teaching review">
+<header>
+  <h1>SurgAssist</h1>
+  <div class="seg" id="tabSeg"><button data-v="review" class="on">Review a run</button><button data-v="analyze">Analyze new video</button><button data-v="quiz">CVS quiz</button></div>
+  <label class="btn reviewonly" for="pickdir" title="Choose a run folder that contains live.jsonl and video.mp4">Open run folder</label>
+  <input id="pickdir" type="file" webkitdirectory directory multiple>
+  <label class="btn reviewonly" for="pickfiles" title="Or choose video.mp4 + live.jsonl (+ pause/evidence files)">Open files</label>
+  <input id="pickfiles" type="file" multiple>
+  <div class="seg" id="modeSeg"><button data-m="live">Live OR mode</button><button data-m="teaching" class="on">Teaching mode</button></div>
+  <span id="status" class="small"></span>
+  <div class="spacer"></div>
+  <span class="disclaimer">Research prototype - not for clinical decisions. Surgeon decides.</span>
+</header>
+<div id="anabar">
+  <label class="btn" for="anafile">Choose an MP4 video</label><input id="anafile" type="file" accept="video/*">
+  <span id="ananame" class="small">no file</span>
+  <select id="anamode" class="btn"><option value="teaching">Teaching mode</option><option value="live">Live OR mode</option></select>
+  <button class="btn primary" id="anago" disabled>Start live analysis</button>
+  <span id="anastate">Start the local app with scripts/run_app.ps1, then open http://127.0.0.1:8765</span>
+</div>
+
+<main id="mainView">
+  <section id="stage">
+    <video id="vid" playsinline></video>
+    <canvas id="boxes"></canvas>
+    <div id="banner"><div class="t"></div><div class="x"></div><ul></ul><div class="g"></div></div>
+    <div id="pausecard"></div>
+    <div id="empty">
+      <div style="font-size:42px">&#9654;</div>
+      <div><b>Open a run folder</b> (for example <code>runs/demo_case09_v5</code> with <code>video.mp4</code> inside),<br>or choose <code>video.mp4</code> and <code>live.jsonl</code> with "Open files".</div>
+      <div class="small">Everything stays on this computer. Space = play/pause, arrows = +/-5 s.</div>
+    </div>
+  </section>
+
+  <aside id="side">
+    <div class="card">
+      <h3>Phase (estimated)</h3>
+      <div class="big" id="phase">-</div>
+      <div class="next" id="next"></div>
+    </div>
+    <div class="card">
+      <h3>Now <span class="chip" id="conf"></span></h3>
+      <div class="big" id="now">-</div>
+      <div class="mid" style="margin-top:8px"><span class="small">Likely goal: </span><span id="goal">-</span></div>
+    </div>
+    <div class="card">
+      <h3>General action <span class="small" style="text-transform:none;letter-spacing:0">(any laparoscopic procedure)</span></h3>
+      <div class="big" id="gen">-</div>
+      <div class="small" id="gennote"></div>
+      <div class="teach bars" id="genbars" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h3>Critical View of Safety <span class="small" style="text-transform:none;letter-spacing:0">(SAGES / Strasberg)</span></h3>
+      <div class="ck not_seen" id="ck1" title="Cystic duct and cystic artery only"><div class="ic">-</div><div>C1 Only two structures enter the gallbladder</div><div class="st"></div></div>
+      <div class="ck not_seen" id="ck2"><div class="ic">-</div><div>C2 Hepatocystic triangle cleared</div><div class="st"></div></div>
+      <div class="ck not_seen" id="ck3"><div class="ic">-</div><div>C3 Lower third of gallbladder off the liver bed (cystic plate exposed)</div><div class="st"></div></div>
+      <div class="cvsline no" id="cvsline">AI has not detected sufficient CVS evidence</div>
+      <div class="teach bars" id="cvsbars" style="margin-top:6px"></div>
+    </div>
+    <div class="card teach why" id="why" style="display:none">
+      <h3>Why this alert</h3>
+      <div id="whybody"></div>
+    </div>
+    <div class="card teach" id="safetySummary"><h3>Safety summary</h3><div id="suppressed" class="small" style="max-height:160px;overflow:auto">No suppressed triggers.</div></div>
+    <div class="card teach" id="docs" style="display:none">
+      <h3>CVS documentation frames</h3>
+      <div class="ev" id="docimgs"></div>
+    </div>
+  </aside>
+</main>
+
+<section id="quizView" class="view">
+  <div class="qprog" id="qprog"></div>
+  <div id="qload" class="card"><b>CVS quiz — prepared by our medical student</b><p class="small">Loads automatically when the app runs locally. Otherwise choose the quiz folder (it contains CVS_quiz_for_Build.json and the JPG images).</p>
+    <label class="btn" for="quizdir">Open quiz folder</label><input id="quizdir" type="file" webkitdirectory directory multiple></div>
+  <div class="qgrid" id="qbody" style="display:none">
+    <div><img id="qimg" class="qimg" alt="quiz frame"><div class="small" id="qsrc" style="margin-top:6px"></div></div>
+    <div class="card">
+      <h3>Question</h3>
+      <div class="mid" id="qtext"></div>
+      <div id="qopts"></div>
+      <div class="qbtns"><button class="btn primary" id="qsubmit">Submit</button><button class="btn" id="qnext" style="display:none">Next</button></div>
+      <div class="qexp" id="qexp"></div>
+    </div>
+  </div>
+  <div class="card" id="qdone" style="display:none"></div>
+  <p class="small" style="margin-top:14px">Frames: Endoscapes-CVS201 test set (CC BY-NC-SA 4.0), expert labels = mean of 3 raters. Questions and explanations prepared by our medical student. Frame-level teaching labels, not clinical decisions.</p>
+</section>
+
+<footer id="footView">
+  <div id="tlwrap"><canvas id="tl"></canvas></div>
+  <div class="tlmeta"><span id="tnow">0:00 / 0:00</span>
+    <span class="legend" id="legend"></span>
+    <span id="lat"></span></div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const vid = $('vid'), cv = $('boxes'), ctx = cv.getContext('2d');
+  const tl = $('tl'), tctx = tl.getContext('2d');
+  let rows = [], times = [], alerts = [], phaseSegs = [], files = {}, pauseCards = [], docFrames = [];
+  let mode = 'teaching', currentRunPath = null;
+
+  const TOOL = {grasper:['抓钳','#39c5bb'], bipolar:['双极电凝钳','#a371f7'], hook:['电钩','#58a6ff'],
+    scissors:['剪刀','#f778ba'], clipper:['施夹器','#e3b341'], irrigator:['冲洗吸引器','#7ee787'], specimen_bag:['标本袋','#ffa657']};
+  const PHASE_COL = {'Preparation':'#6e7681','Calot triangle dissection':'#1f6feb','Clipping and cutting':'#d29922',
+    'Gallbladder dissection':'#2ea043','Packaging':'#a371f7','Cleaning/coagulation':'#39c5bb','Retraction':'#8b949e','Gallbladder retraction (removal)':'#8b949e'};
+  const ALERT_COL = {anticipatory:'#d29922', review:'#d29922', critical:'#da3633', sequence:'#da3633', ok:'#2ea043', info:'#2ea043'};
+  const ALERT_TITLE = {anticipatory:'Clip applier detected - insufficient CVS evidence', critical:'Clipping/cutting detected - consider a momentary pause',
+    sequence:'Cut detected - prior clip not detected', ok:'CVS criteria appear demonstrated - verify directly', info:'CVS criteria appear demonstrated - verify directly', review:'Safety check'};
+  const CK_ACTION = {c1:'Confirm only two structures enter the gallbladder (cystic duct and cystic artery)', c2:'Clear the hepatocystic triangle', c3:'Separate the lower third of the gallbladder from the liver bed to expose the cystic plate'};
+
+  const fmt = s => { if (!isFinite(s)) return '0:00'; s = Math.max(0, s); const m = Math.floor(s/60), x = Math.floor(s%60); return m + ':' + String(x).padStart(2,'0'); };
+  const get = (o, path, d=null) => { let c = o; for (const k of path.split('.')) { if (c == null || typeof c !== 'object' || !(k in c)) return d; c = c[k]; } return c ?? d; };
+
+  // ---------- loading ----------
+  function setStatus(t){ $('status').textContent = t; }
+  async function ingest(fileList){
+    files = {};
+    for (const f of fileList) files[(f.webkitRelativePath || f.name).split('/').pop()] = f;
+    const jsonl = files['live.jsonl'];
+    const video = files['video.mp4'] || Object.values(files).find(f => /\.(mp4|webm|mov|m4v)$/i.test(f.name) && !/overlay/i.test(f.name))
+                  || Object.values(files).find(f => /\.(mp4|webm|mov|m4v)$/i.test(f.name));
+    if (!jsonl){ setStatus('live.jsonl not found'); return; }
+    if (!video){ setStatus('video file not found (put video.mp4 in the folder)'); }
+    const text = await jsonl.text();
+    parseRows(text);
+    pauseCards = [];
+    for (const [n,f] of Object.entries(files)){
+      const m = n.match(/^pause_([\d.]+)\.json$/); if (m) { try { pauseCards.push({t:+m[1], card: JSON.parse(await f.text())}); } catch(e){} }
+    }
+    pauseCards.sort((a,b)=>a.t-b.t);
+    docFrames = Object.keys(files).filter(n => /^cvs_documentation_.*\.(jpg|png)$/i.test(n)).sort();
+    renderDocs();
+    if (video){ vid.src = URL.createObjectURL(video); $('empty').style.display = 'none'; }
+    let cfg = null; if (files['run_config.json']) { try { cfg = JSON.parse(await files['run_config.json'].text()); } catch(e){} }
+    if (cfg && ['live','teaching'].includes(cfg.display_mode || cfg.ui_mode)) setMode(cfg.display_mode || cfg.ui_mode);
+    setStatus(rows.length + ' analysis steps' + (video ? ' - ' + video.name : ''));
+    drawTimeline();
+  }
+  function parseRows(text){
+    const arr = [];
+    for (const line of text.split(/\r?\n/)) { if (!line.trim()) continue; try { arr.push(JSON.parse(line)); } catch(e){} }
+    setRows(arr);
+  }
+  function setRows(arr){
+    rows = arr;
+    rows.sort((a,b) => a.t_video - b.t_video);
+    times = rows.map(r => r.t_video);
+    alerts = [];
+    rows.forEach(r => (r.flags || []).forEach(f => {
+      const type = f.level ? f.level.toLowerCase() : (f.type === 'info' ? 'ok' : f.type);
+      alerts.push({t: typeof f.t === 'number' ? f.t : r.t_video, type, f, row: r});
+    }));
+    // phase segments
+    phaseSegs = []; let cur = null;
+    rows.forEach(r => { const p = get(r,'phase.name'); if (!p) return;
+      if (!cur || cur.name !== p){ if (cur) cur.end = r.t_video; cur = {name:p, start:r.t_video, end:r.t_video}; phaseSegs.push(cur); } else cur.end = r.t_video; });
+    const names = [...new Set(phaseSegs.map(s=>s.name))];
+    $('legend').innerHTML = names.map(n => `<span><i style="background:${PHASE_COL[n]||'#6e7681'}"></i>${n}</span>`).join('')
+      + (alerts.length ? '<span><i style="background:#d29922"></i>alert</span>' : '');
+  }
+  $('pickdir').addEventListener('change', e => ingest(e.target.files));
+  $('pickfiles').addEventListener('change', e => ingest(e.target.files));
+  // If served over http next to a run folder: ?run=runs/demo_case09_v5
+  (async () => {
+    const run = new URLSearchParams(location.search).get('run'); if (!run || location.protocol === 'file:') return;
+    try {
+      currentRunPath=run;
+      const response=await fetch(run + '/live.jsonl');if(!response.ok)throw Error(response.status);const t=await response.text();parseRows(t);
+      const cfg=await (await fetch(run+'/run_config.json')).json();if(cfg.display_mode)setMode(cfg.display_mode);
+      vid.src = run + '/video.mp4'; $('empty').style.display = 'none'; setStatus(rows.length + ' analysis steps'); drawTimeline();
+    } catch(e){ setStatus('could not load ' + run); }
+  })();
+
+  // ---------- mode ----------
+  function setMode(m){ mode = m; document.body.classList.remove('live','teaching'); document.body.classList.add(m); const am=document.getElementById('anamode'); if (am) am.value=m;
+    document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); update(true); }
+  document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+
+  // ---------- lookup ----------
+  function rowAt(t){ // latest row with t_video <= t (past only)
+    let lo = 0, hi = times.length - 1, ans = -1;
+    while (lo <= hi){ const mid = (lo+hi) >> 1; if (times[mid] <= t + 1e-6){ ans = mid; lo = mid+1; } else hi = mid-1; }
+    return ans >= 0 ? rows[ans] : null;
+  }
+  function activeAlert(t){
+    const hold = 6; let best = null;
+    for (const a of alerts){ if (a.t <= t && t - a.t <= hold) { if (!best || a.t >= best.t) best = a; } }
+    return best;
+  }
+  function lastAlert(t){ let b = null; for (const a of alerts) if (a.t <= t) b = a; return b; }
+
+  // ---------- render ----------
+  function checklist(r){
+    const c = get(r,'cvs_checklist');
+    if (Array.isArray(c)) {
+      const names={'Demonstrated':'seen','Unclear in current view':'unclear','Not demonstrated in current view':'not_seen','Seen':'seen','Not clear yet':'unclear','Not seen':'not_seen'};
+      const out={};c.forEach(item=>out[item.criterion]=names[item.state]||'not_seen');
+      out.all_seen_at=get(r,'safety.cvs_seen_last_60s')?get(r,'safety.cvs_seen_at'):null;return out;
+    }
+    if (c) return c;
+    // fallback for older runs: best value in last 60 s vs threshold (two states only)
+    const mx = get(r,'specialist.cvs_max_last_60s'), th = get(r,'specialist.cvs.thresholds');
+    if (!mx || !th) return null;
+    const st = k => (mx[k] != null && th[k] != null && mx[k] >= th[k]) ? 'seen' : 'not_seen';
+    return {c1:st('c1'), c2:st('c2'), c3:st('c3'), all_seen_at: get(r,'specialist.cvs_simultaneous_confirmed_last_60s') ? r.t_video : null};
+  }
+  const ST = {seen:['&#10003;','Demonstrated'], unclear:['?','Unclear in current view'], not_seen:['-','Not demonstrated in current view']};
+  let lastRowId = null, lastAlertKey = null;
+  function update(force){
+    const t = vid.currentTime || 0;
+    $('tnow').textContent = fmt(t) + ' / ' + fmt(vid.duration || (times.length ? times[times.length-1] : 0));
+    const r = rowAt(t);
+    drawBoxes(r);
+    drawPlayhead();
+    if (!r) return;
+    if (r !== lastRowId || force){
+      lastRowId = r;
+      // phase + next
+      const ph = get(r,'phase');
+      $('phase').textContent = ph && ph.name ? ph.name : '-';
+      const nx = get(r,'next_step.text') || (ph && ph.next ? `Next: ${ph.next}` : '');
+      const rq = ph && ph.next_requirement ? ` <span class="req">- ${ph.next_requirement}</span>` : '';
+      $('next').textContent = nx;
+      const suppressed=get(r,'safety.suppressed_triggers',[]);
+      $('suppressed').innerHTML=suppressed.length?suppressed.map(item=>`<div>${fmt(item.t_video)} - ${item.title||item.level}<br><span>${item.reason}</span></div>`).join(''):'No suppressed triggers.';
+      // now
+      $('now').textContent = get(r,'parse.observation') || '-';
+      $('goal').textContent = get(r,'parse.likely_goal') || '-';
+      const cf = get(r,'parse.confidence'); const ce = $('conf'); ce.textContent = cf ? cf : ''; ce.className = 'chip ' + (cf||'');
+      // general
+      let gl;
+      if (r.general && 'display_label_plain' in r.general) gl = r.general.display_label_plain || '-';
+      else if (r.general && 'display_label' in r.general) gl = r.general.display_label || '-';
+      else gl = get(r,'general.stable_label_plain') || get(r,'general.label_plain') || '-';
+      $('gen').textContent = gl;
+      const head = get(r,'general.head');
+      $('gennote').textContent = head === 'full' ? 'Trained by us on SLAM (4,097 clips, 24 training patients)' : (head ? 'Trained by us on SLAM (' + head + ')' : '');
+      const ap = get(r,'general.action_probs');
+      $('genbars').innerHTML = ap ? Object.entries(ap).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v]) =>
+        `<div class="row"><span class="nm">${k}</span><span class="bg"><span class="fg" style="width:${(v*100).toFixed(0)}%;display:block"></span></span><span class="v">${(v*100).toFixed(0)}%</span></div>`).join('') : '';
+      // checklist
+      const c = checklist(r);
+      for (const k of ['c1','c2','c3']){
+        const el = $('ck' + k[1]); const s = c ? (c[k] || 'not_seen') : 'not_seen';
+        el.className = 'ck ' + s; el.querySelector('.ic').innerHTML = ST[s][0]; el.querySelector('.st').textContent = ST[s][1];
+      }
+      const cl = $('cvsline');
+      if (c && c.all_seen_at != null){ cl.className = 'cvsline ok'; cl.textContent = 'CVS criteria appear demonstrated at ' + fmt(c.all_seen_at) + ' - verify directly'; }
+      else { const n = c ? ['c1','c2','c3'].filter(k => c[k] === 'seen').length : 0; cl.className = 'cvsline no'; cl.textContent = 'CVS not fully demonstrated (AI detected ' + n + '/3) - all three required before clipping'; }
+      const cv1 = get(r,'specialist.cvs'), mx = get(r,'specialist.cvs_max_last_60s');
+      $('cvsbars').innerHTML = (cv1 && cv1.c1 != null) ? ['c1','c2','c3'].map(k => {
+        const v = cv1[k] || 0, m = mx ? mx[k] : null, th = get(cv1,'thresholds.'+k);
+        return `<div class="row"><span class="nm">${k.toUpperCase()} now${m!=null?' / best 60 s':''}</span><span class="bg"><span class="fg" style="width:${Math.min(100,v*100).toFixed(0)}%;display:block"></span></span><span class="v">${v.toFixed(2)}${m!=null?' / '+m.toFixed(2):''}</span></div>`;
+      }).join('') + `<div class="small">Thresholds: ${get(cv1,'threshold_status') || 'see configs/cvs.yaml'}</div>` : '';
+      $('lat').textContent = r.latency_ms ? 'analysis delay ' + Math.round(r.latency_ms) + ' ms' : '';
+    }
+    // alerts
+    const a = activeAlert(t), key = a ? a.t + a.type : null;
+    if (key !== lastAlertKey || force){ lastAlertKey = key; renderBanner(a); }
+    renderWhy(lastAlert(t));
+  }
+  function renderBanner(a){
+    const b = $('banner');
+    if (!a){ b.style.display = 'none'; return; }
+    const f = a.f;
+    b.className = a.type; b.style.display = 'block';
+    b.querySelector('.t').textContent = f.title || ALERT_TITLE[a.type] || 'Safety check';
+    let text = f.text || '';
+    if (!f.title && (a.type === 'ok')) text = text || 'Proceed per surgeon judgment.';
+    b.querySelector('.x').textContent = text;
+    let actions = f.actions;
+    if (!actions && a.type !== 'ok'){ // older runs: derive missing criteria from evidence
+      const mx = get(f,'evidence.cvs_max_last_60s'), th = get(f,'evidence.confirm_thresholds') || get(f,'evidence.thresholds');
+      if (mx && th) actions = ['c1','c2','c3'].filter(k => !(mx[k] >= th[k])).map(k => 'Verify: ' + CK_ACTION[k]);
+    }
+    b.querySelector('ul').innerHTML = (actions || []).map(x => `<li>${x}</li>`).join('');
+    b.querySelector('.g').textContent = mode === 'teaching' ? (f.guideline || '') : '';
+  }
+  function renderWhy(a){
+    const box = $('why');
+    if (!a || mode === 'live'){ box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    const f = a.f, ev = f.evidence || {}, mx = ev.cvs_max_last_60s, th = ev.confirm_thresholds || ev.thresholds;
+    let html = `<p><b>${f.title || ALERT_TITLE[a.type] || 'Alert'}</b> at ${fmt(a.t)}</p>`;
+    if (f.text) html += `<p>${f.text}</p>`;
+    if (mx && th) html += '<p class="small">Best CVS scores in the last 60 s (threshold): ' + ['c1','c2','c3'].map(k => `${k.toUpperCase()} ${(+mx[k]).toFixed(2)} (${(+th[k]).toFixed(2)})`).join(', ') + '</p>';
+    if (f.trigger || f.rule) html += `<p class="small">Trigger: ${f.trigger || ''} ${f.rule ? '- rule ' + f.rule : ''}</p>`;
+    html += `<div class="gl">${f.guideline || 'SAGES/multi-society 2020 (expert opinion): a momentary pause to confirm CVS before clipping or transecting ductal structures is suggested as best practice. If CVS cannot be achieved and anatomy remains uncertain, consider an alternative or bail-out approach based on surgeon judgment. The AI is a teaching prompt, not clearance.'}</div>`;
+    const pc = nearestPause(a.t);
+    if(currentRunPath && f.evidence_frame_files){html+='<div class="ev">'+f.evidence_frame_files.map(n=>`<img src="${currentRunPath+'/'+encodeURIComponent(n)}" alt="Past alert evidence">`).join('')+'</div>';}
+    if (pc){ const imgs = Object.keys(files).filter(n => n.startsWith('pause_' + pc.t + '_evidence') ).sort();
+      if (imgs.length) html += '<div class="ev">' + imgs.map(n => `<img src="${URL.createObjectURL(files[n])}" title="${n}">`).join('') + '</div>'; }
+    box.querySelector('#whybody').innerHTML = html;
+  }
+  function nearestPause(t){ let b = null; for (const p of pauseCards) if (p.t <= t && (!b || p.t > b.t)) b = p; return b; }
+  function renderDocs(){
+    const d = $('docs'); if (!docFrames.length){ d.style.display = 'none'; return; }
+    d.style.display = ''; $('docimgs').innerHTML = docFrames.map(n => `<img src="${URL.createObjectURL(files[n])}" title="${n}">`).join('');
+  }
+
+  // ---------- pause card (teaching) ----------
+  function showPauseCard(){
+    const pc = $('pausecard'); if (mode !== 'teaching' || !rows.length){ pc.style.display = 'none'; return; }
+    const t = vid.currentTime, from = t - 30, segs = []; let cur = null;
+    for (const r of rows){ if (r.t_video < from || r.t_video > t) continue;
+      const o = get(r,'parse.observation') || '-'; if (!cur || cur.o !== o){ cur = {o, s:r.t_video, e:r.t_video}; segs.push(cur);} else cur.e = r.t_video; }
+    const recent = alerts.filter(a => a.t <= t && a.t >= from);
+    const r = rowAt(t);
+    let html = `<h4>Paused at ${fmt(t)} - last 30 s</h4><ul>` + segs.slice(-6).map(s => `<li>${fmt(s.s)}-${fmt(s.e)}: ${s.o}</li>`).join('') + '</ul>';
+    if (recent.length) html += '<div class="small" style="margin-top:6px">Alerts: ' + recent.map(a => `${fmt(a.t)} ${a.f.title || ALERT_TITLE[a.type]}`).join('; ') + '</div>';
+    if (r && get(r,'phase.name')) html += `<div class="small">Phase (estimated): ${r.phase.name}</div>`;
+    if(r&&r.safety)html+=`<div class="small">${r.safety.status_text}</div>`;
+    html += '<div class="small" style="margin-top:6px">Press play to continue.</div>';
+    pc.innerHTML = html; pc.style.display = 'block';
+  }
+  vid.addEventListener('pause', showPauseCard);
+  vid.addEventListener('play', () => { $('pausecard').style.display = 'none'; });
+
+  // ---------- boxes ----------
+  function videoRect(){
+    const W = cv.clientWidth, H = cv.clientHeight, vw = vid.videoWidth || 16, vh = vid.videoHeight || 9;
+    const s = Math.min(W / vw, H / vh); return {x:(W - vw*s)/2, y:(H - vh*s)/2, s};
+  }
+  function drawBoxes(r){
+    const dpr = window.devicePixelRatio || 1;
+    if (cv.width !== cv.clientWidth*dpr || cv.height !== cv.clientHeight*dpr){ cv.width = cv.clientWidth*dpr; cv.height = cv.clientHeight*dpr; }
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cv.clientWidth,cv.clientHeight);
+    if (!r || !vid.videoWidth) return;
+    const bx = get(r,'specialist.boxes') || []; const R = videoRect();
+    ctx.font = (mode === 'live' ? '600 15px ' : '600 13px ') + 'Segoe UI, system-ui, sans-serif';
+    for (const b of bx){
+      const [x1,y1,x2,y2] = b.box_xyxy || []; if (x2 == null) continue;
+      const [name, col] = TOOL[b.instrument] || [b.instrument, '#58a6ff'];
+      const X = R.x + x1*R.s, Y = R.y + y1*R.s, w = (x2-x1)*R.s, h = (y2-y1)*R.s;
+      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.globalAlpha = .9; ctx.strokeRect(X, Y, w, h);
+      const label = mode === 'live' ? name : `${name} ${(+b.score).toFixed(2)}`;
+      const tw = ctx.measureText(label).width + 12;
+      ctx.globalAlpha = .92; ctx.fillStyle = col; ctx.fillRect(X, Math.max(0, Y - 22), tw, 20);
+      ctx.globalAlpha = 1; ctx.fillStyle = '#0b0f14'; ctx.fillText(label, X + 6, Math.max(14, Y - 7));
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- timeline ----------
+  function dur(){ return vid.duration || (times.length ? times[times.length-1] : 1) || 1; }
+  function drawTimeline(){
+    const dpr = window.devicePixelRatio || 1, W = tl.clientWidth, H = tl.clientHeight;
+    tl.width = W*dpr; tl.height = H*dpr; tctx.setTransform(dpr,0,0,dpr,0,0); tctx.clearRect(0,0,W,H);
+    const D = dur(), x = t => 8 + (W-16) * t / D;
+    tctx.fillStyle = '#21262d'; tctx.fillRect(8, 22, W-16, 14);
+    for (const s of phaseSegs){ tctx.fillStyle = PHASE_COL[s.name] || '#6e7681'; tctx.fillRect(x(s.start), 22, Math.max(1, x(s.end)-x(s.start)), 14); }
+    if (!phaseSegs.length && rows.length){ // fallback: colour by top instrument
+      for (let i=0;i<rows.length-1;i++){ const ins = get(rows[i],'specialist.triplet_stable.instrument'); if (!ins) continue;
+        tctx.fillStyle = (TOOL[ins]||[0,'#30363d'])[1]; tctx.globalAlpha = .55; tctx.fillRect(x(times[i]), 22, Math.max(1, x(times[i+1])-x(times[i])), 14); }
+      tctx.globalAlpha = 1;
+    }
+    for (const a of alerts){ const X = x(a.t); tctx.fillStyle = ALERT_COL[a.type] || '#d29922';
+      tctx.beginPath(); tctx.moveTo(X, 20); tctx.lineTo(X-6, 6); tctx.lineTo(X+6, 6); tctx.closePath(); tctx.fill(); }
+    drawPlayhead();
+  }
+  function drawPlayhead(){
+    const W = tl.clientWidth, H = tl.clientHeight; if (!W) return;
+    const dpr = window.devicePixelRatio || 1;
+    const X = 8 + (W-16) * (vid.currentTime || 0) / dur();
+    tctx.save(); tctx.setTransform(dpr,0,0,dpr,0,0);
+    tctx.clearRect(0, 38, W, H-38); tctx.fillStyle = '#e6edf3'; tctx.fillRect(X-1, 40, 2, H-42);
+    tctx.fillStyle = '#8b949e'; tctx.font = '11px Segoe UI, system-ui, sans-serif'; tctx.fillText(fmt(vid.currentTime||0), Math.min(W-40, Math.max(2, X-14)), H-2);
+    tctx.restore();
+  }
+  $('tlwrap').addEventListener('click', e => { const r = tl.getBoundingClientRect(); const f = (e.clientX - r.left - 8) / (r.width - 16);
+    vid.currentTime = Math.max(0, Math.min(dur(), f * dur())); update(true); });
+
+
+  // ---------- views ----------
+  function setView(v){
+    document.body.classList.remove('review','analyze','quiz'); document.body.classList.add(v);
+    document.querySelectorAll('#tabSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    const q = v === 'quiz';
+    $('mainView').style.display = q ? 'none' : '';
+    $('footView').style.display = q ? 'none' : '';
+    $('quizView').classList.toggle('on', q);
+    if (q) quizInit();
+    if (v === 'analyze') appHealth();
+    drawTimeline(); update(true);
+  }
+  document.querySelectorAll('#tabSeg button').forEach(b => b.onclick = () => setView(b.dataset.v));
+
+  // ---------- analyze a new video (needs the local app: engine/app.py) ----------
+  const served = location.protocol !== 'file:';
+  let anaFile = null, anaRun = null, anaNext = 0, anaState = 'idle', anaTimer = null, appOK = false, waitingForAnalysis = false;
+  function anaSet(text, cls){ const e = $('anastate'); e.textContent = text; e.className = cls || ''; }
+  async function appHealth(){
+    if (!served){ appOK = false; anaSet('Analysis needs the local app: run scripts/run_app.ps1, then open http://127.0.0.1:8765'); $('anago').disabled = true; return; }
+    try { const r = await fetch('/api/health'); const j = await r.json(); appOK = !!j.ok;
+      anaSet(appOK ? ('Ready - models: ' + (j.modules || []).join(', ') + (j.gpu ? ' - GPU: ' + j.gpu : '')) : 'App not ready', appOK ? '' : 'err');
+    } catch(e){ appOK = false; anaSet('Local app not reachable', 'err'); }
+    $('anago').disabled = !(appOK && anaFile);
+  }
+  $('anafile').addEventListener('change', e => { anaFile = e.target.files[0] || null; $('ananame').textContent = anaFile ? anaFile.name : 'no file'; $('anago').disabled = !(appOK && anaFile); });
+  $('anamode').addEventListener('change', e => setMode(e.target.value));
+  $('anago').addEventListener('click', async () => {
+    if (!anaFile) return;
+    $('anago').disabled = true; anaSet('Uploading...', 'run');
+    const fd = new FormData(); fd.append('video', anaFile); fd.append('mode', $('anamode').value);
+    let j;
+    try { const r = await fetch('/api/analyze', {method:'POST', body: fd}); j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); }
+    catch(e){ anaSet('Could not start: ' + e.message, 'err'); $('anago').disabled = false; return; }
+    anaRun = j.run_id; currentRunPath='runs/'+anaRun; anaNext = 0; anaState = 'running'; files = {}; pauseCards = []; docFrames = []; renderDocs();
+    setRows([]); vid.src = URL.createObjectURL(anaFile); vid.pause(); $('empty').style.display = 'none';
+    anaSet('Analyzing live (run ' + anaRun + ')...', 'run');
+    if (anaTimer) clearInterval(anaTimer); anaTimer = setInterval(anaPoll, 400);
+  });
+  async function anaPoll(){
+    if (!anaRun) return;
+    try {
+      const r = await fetch('/api/runs/' + encodeURIComponent(anaRun) + '/rows?from=' + anaNext); const j = await r.json();
+      if (j.rows && j.rows.length){ setRows(rows.concat(j.rows)); anaNext = j.next; drawTimeline(); }
+      anaState = j.state || anaState;
+      const lastT = times.length ? times[times.length-1] : 0;
+      if (rows.length && vid.paused && !waitingForAnalysis && vid.currentTime === 0) vid.play().catch(()=>{});
+      // never let the video run ahead of the analysis by more than 1.5 s
+      if (anaState === 'running' && vid.currentTime > lastT + 1.5 && !vid.paused){ waitingForAnalysis = true; vid.pause(); }
+      if (waitingForAnalysis && vid.currentTime <= lastT + 0.3){ waitingForAnalysis = false; vid.play().catch(()=>{}); }
+      const lat = rows.length ? Math.round(rows[rows.length-1].latency_ms || 0) : 0;
+      if (anaState === 'running') anaSet('Analyzing live: ' + rows.length + ' steps, up to ' + fmt(lastT) + (lat ? ', delay ' + lat + ' ms' : ''), 'run');
+      if (anaState === 'done'){ anaSet('Done: ' + rows.length + ' steps - run folder runs/' + anaRun, 'done'); clearInterval(anaTimer); waitingForAnalysis = false; if (vid.paused) vid.play().catch(()=>{}); }
+      if (anaState === 'error'){ anaSet('Engine error: ' + (j.message || 'see app log'), 'err'); clearInterval(anaTimer); }
+    } catch(e){ /* keep polling */ }
+  }
+
+  // ---------- CVS quiz ----------
+  let quiz = null, qi = 0, qscore = 0, qcrit = 0, qimgs = {}, qloaded = false;
+  const QNAME = {C1:'Only two structures enter the gallbladder (cystic duct and cystic artery)', C2:'Hepatocystic triangle cleared', C3:'Lower third of gallbladder off the liver bed (cystic plate exposed)'};
+  async function quizInit(){
+    if (qloaded) return;
+    if (served){ try { const r = await fetch('/quiz/CVS_quiz_for_Build.json'); if (r.ok){ quiz = await r.json(); qimgs = null; startQuiz(); } } catch(e){} }
+  }
+  $('quizdir').addEventListener('change', async e => {
+    qimgs = {}; let jf = null;
+    for (const f of e.target.files){ const n = f.name; if (n === 'CVS_quiz_for_Build.json') jf = f; if (/\.(jpg|jpeg|png)$/i.test(n)) qimgs[n] = f; }
+    if (!jf){ alert('CVS_quiz_for_Build.json not found in that folder'); return; }
+    quiz = JSON.parse(await jf.text()); startQuiz();
+  });
+  function qsrc(name){ return qimgs ? (qimgs[name] ? URL.createObjectURL(qimgs[name]) : '') : '/quiz/' + name; }
+  function startQuiz(){ qloaded = true; qi = 0; qscore = 0; qcrit = 0; $('qload').style.display = 'none'; $('qdone').style.display = 'none'; $('qbody').style.display = ''; showQ(); }
+  function showQ(){
+    const qs = quiz.questions, q = qs[qi];
+    $('qprog').textContent = (quiz.title || 'CVS quiz') + ' - question ' + (qi+1) + ' of ' + qs.length + ' - score ' + qscore + '/' + qi;
+    $('qimg').src = qsrc(q.image); $('qsrc').textContent = 'Frame ' + q.image + (q.source_video_id ? ' (Endoscapes video ' + q.source_video_id + ')' : '');
+    $('qtext').textContent = q.question || 'Which CVS criteria are met in this frame?';
+    $('qopts').innerHTML = ['C1','C2','C3'].map(k => `<label class="qopt" data-k="${k}"><input type="checkbox" value="${k}"><span>${QNAME[k]} <span class="small">(${k})</span></span><span class="ans"></span></label>`).join('');
+    $('qexp').style.display = 'none'; $('qsubmit').style.display = ''; $('qnext').style.display = 'none';
+  }
+  $('qsubmit').onclick = () => {
+    const q = quiz.questions[qi]; let allRight = true;
+    document.querySelectorAll('#qopts .qopt').forEach(el => {
+      const k = el.dataset.k, picked = el.querySelector('input').checked, truth = +q[k] === 1;
+      const ok = picked === truth; if (ok) qcrit++; else allRight = false;
+      el.classList.add(ok ? 'right' : 'wrong'); el.querySelector('input').disabled = true;
+      el.querySelector('.ans').textContent = (truth ? 'Demonstrated' : 'Not demonstrated') + (ok ? ' - you are right' : ' - check again');
+    });
+    if (allRight) qscore++;
+    let html = `<b>${allRight ? 'Correct.' : 'Not quite.'}</b> Expert answer: ${q.answer_summary && q.answer_summary !== 'None' ? q.answer_summary : 'none of the three criteria'}.<br>${q.explanation || ''}`;
+    if (q.ai_scores) html += `<div class="small" style="margin-top:8px">AI (SwinCVS) on this frame: ` + ['C1','C2','C3'].map(k => `${k} ${(+q.ai_scores[k]).toFixed(2)}${q.ai_threshold!=null ? ((+q.ai_scores[k] >= q.ai_threshold) ? ' demonstrated' : ' not demonstrated') : ''}`).join(', ') + (q.ai_threshold!=null ? ` (model threshold >= ${q.ai_threshold})` : '') + '</div>';
+    $('qexp').innerHTML = html; $('qexp').style.display = 'block';
+    $('qsubmit').style.display = 'none'; $('qnext').style.display = ''; $('qnext').textContent = qi === quiz.questions.length - 1 ? 'See score' : 'Next';
+    $('qprog').textContent = (quiz.title || 'CVS quiz') + ' - question ' + (qi+1) + ' of ' + quiz.questions.length + ' - score ' + qscore + '/' + (qi+1);
+  };
+  $('qnext').onclick = () => {
+    qi++;
+    if (qi < quiz.questions.length) return showQ();
+    const n = quiz.questions.length;
+    $('qbody').style.display = 'none'; $('qdone').style.display = '';
+    $('qdone').innerHTML = `<h3>Your result</h3><div class="qscore">${qscore} / ${n} frames fully correct</div><div class="mid">${qcrit} / ${n*3} individual criteria correct</div><p class="small">CVS requires all three criteria at the same time. Review the frames you missed, then try again.</p><button class="btn primary" id="qagain">Try again</button>`;
+    $('qagain').onclick = startQuiz;
+  };
+
+  // ---------- loop + keys ----------
+  function loop(){ update(false); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+  vid.addEventListener('loadedmetadata', () => { drawTimeline(); update(true); });
+  vid.addEventListener('seeked', () => update(true));
+  window.addEventListener('resize', () => { drawTimeline(); update(true); });
+  vid.addEventListener('click', () => vid.paused ? vid.play() : vid.pause());
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space'){ e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+    if (e.code === 'ArrowRight') vid.currentTime = Math.min(dur(), vid.currentTime + 5);
+    if (e.code === 'ArrowLeft') vid.currentTime = Math.max(0, vid.currentTime - 5);
+  });
+})();
+</script>
+<script>
+// Chinese display only. Original model records and the medical student's quiz JSON stay unchanged.
+(() => {
+  const dictionary={"Review a run": "回顾分析记录", "Analyze new video": "分析新视频", "CVS quiz": "CVS 教学测验", "Open run folder": "打开记录文件夹", "Open files": "打开文件", "Live OR mode": "术中实时模式", "Teaching mode": "教学模式", "Research prototype - not for clinical decisions. Surgeon decides.": "研究原型，仅用于教学与回顾，不用于临床决策；由术者判断。", "Choose an MP4 video": "选择视频文件", "Start live analysis": "开始实时分析", "no file": "尚未选择文件", "Phase (estimated)": "手术阶段（估计）", "Now": "当前动作", "Likely goal:": "可能目的：", "General action": "通用动作", "(any laparoscopic procedure)": "（腹腔镜通用动作）", "Critical View of Safety": "关键安全视野（CVS）", "(SAGES / Strasberg)": "（SAGES / Strasberg 标准）", "Why this alert": "为什么提示", "Safety summary": "安全提示汇总", "No suppressed triggers.": "暂无合并或抑制的提示。", "CVS documentation frames": "CVS 留存证据帧", "Question": "题目", "Submit": "提交答案", "Next": "下一题", "See score": "查看得分", "Your result": "测验结果", "Try again": "重新作答", "Correct.": "回答正确。", "Not quite.": "还不完全正确。", "Expert answer:": "专家标注答案：", "none of the three criteria": "三项均未达到", "CVS quiz — prepared by our medical student": "CVS 教学测验——由本组医学生编写", "Open quiz folder": "打开测验文件夹", "Critical View of Safety (CVS) Frame Quiz": "关键安全视野（CVS）图像测验", "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.": "请判断当前图像达到哪些关键安全视野（CVS）标准，并勾选图中可明确确认的各项。", "Which CVS criteria are met in this frame?": "当前图像达到哪些 CVS 标准？", "C1 Only two structures enter the gallbladder": "C1 仅两条结构进入胆囊", "C2 Hepatocystic triangle cleared": "C2 肝胆三角已清理", "C3 Lower third of gallbladder off the liver bed (cystic plate exposed)": "C3 胆囊下三分之一已与肝床分离，显露胆囊板", "Only two structures enter the gallbladder (cystic duct and cystic artery)": "仅两条结构进入胆囊（胆囊管与胆囊动脉）", "Hepatocystic triangle cleared": "肝胆三角已清理", "Lower third of gallbladder off the liver bed (cystic plate exposed)": "胆囊下三分之一已与肝床分离，显露胆囊板", "Demonstrated": "已显示", "Unclear in current view": "当前视野不清楚", "Not demonstrated in current view": "当前视野尚未显示", "Not demonstrated": "尚未显示", "Preparation": "准备阶段", "Calot triangle dissection": "肝胆三角解剖", "Clipping and cutting": "施夹与切断", "Gallbladder dissection": "胆囊游离", "Packaging": "标本装袋", "Cleaning/coagulation": "清洗与凝血", "Gallbladder retraction (removal)": "胆囊取出", "Retraction": "胆囊取出", "Abdominal entry": "建立腹腔入路", "Hook cutting": "电钩切割", "Local view": "局部视野观察", "Suturing (needle)": "缝合（持针）", "Panoramic view": "全景观察", "Suction": "吸引", "Clip applying": "施夹", "AbdominalEntry": "建立腹腔入路", "HookCut": "电钩切割", "LocPanoView": "局部视野", "Needle": "缝合（持针）", "PanoView": "全景视野", "UseClipper": "施夹", "Expose the hepatocystic triangle": "暴露肝胆三角", "Clip applier detected - insufficient CVS evidence": "检测到施夹器——CVS 证据不足", "Clipping/cutting detected - consider a momentary pause": "检测到施夹或切断——请考虑短暂停顿", "Cut detected - prior clip not detected": "检测到切断——未检测到先前施夹", "The AI has not detected sufficient CVS evidence in recent frames. Before clipping, verify any criteria not yet demonstrated:": "AI 在近期图像中尚未检测到充分的 CVS 证据。施夹前，请核实以下尚未显示的标准：", "CVS evidence has not been sufficiently detected in recent frames - consider a momentary pause to verify CVS (SAGES).": "近期图像中的 CVS 证据尚不充分——请考虑短暂停顿并核实 CVS（SAGES）。", "Cut detected; a prior clip on this structure was not detected - review the sequence.": "检测到切断；未检测到该结构先前的施夹——请回顾操作顺序。", "Confirm only two structures enter the gallbladder (cystic duct and cystic artery)": "确认仅两条结构进入胆囊（胆囊管与胆囊动脉）", "Clear the hepatocystic triangle": "清理肝胆三角", "Separate the lower third of the gallbladder from the liver bed to expose the cystic plate": "将胆囊下三分之一与肝床分离，显露胆囊板", "Press play to continue.": "点击播放继续。", "Everything stays on this computer. Space = play/pause, arrows = +/-5 s.": "全部处理在本机进行。空格：播放或暂停；方向键：前后跳转 5 秒。", "Loads automatically when the app runs locally. Otherwise choose the quiz folder (it contains CVS_quiz_for_Build.json and the JPG images).": "本机网页会自动加载测验；也可手动打开包含测验 JSON 与 JPG 图像的文件夹。", "Frames: Endoscapes-CVS201 test set (CC BY-NC-SA 4.0), expert labels = mean of 3 raters. Questions and explanations prepared by our medical student. Frame-level teaching labels, not clinical decisions.": "图像来自 Endoscapes-CVS201 测试集（CC BY-NC-SA 4.0），采用三位专家标注。题目与解释由本组医学生编写；这些是单帧教学标签，不构成临床判断。", "CVS requires all three criteria at the same time. Review the frames you missed, then try again.": "CVS 要求三项标准同时达到。请回顾答错的图像后再试。", "AI has not detected sufficient CVS evidence": "AI 尚未检测到充分的 CVS 证据", "CVS criteria appear demonstrated - verify directly": "CVS 标准似已显示——请直接核实视野", "Safety check": "安全教学提示", "Uploading...": "正在上传……", "Local app not reachable": "无法连接本机应用", "App not ready": "应用尚未就绪", "Source": "来源", "No suppressed triggers": "暂无被抑制的提示", "At this frame, the expert annotations indicate that all three CVS criteria are met: C1 (only two structures enter the gallbladder), C2 (hepatocystic triangle cleared), and C3 (lower gallbladder separated from liver bed with cystic plate exposed).": "当前单帧的专家标注显示三项 CVS 标准均达到：C1 仅两条结构进入胆囊；C2 肝胆三角已清理；C3 胆囊下部已与肝床分离并显露胆囊板。", "At this frame, the expert annotations indicate that none of the three CVS criteria is met. This is a frame-level teaching label, not a judgement that the whole operation failed to achieve CVS.": "当前单帧的专家标注显示三项 CVS 标准均未达到。这是单帧教学标签，并不表示整台手术未能达到 CVS。", "At this frame, the expert annotations indicate that only C3 is met. The other criteria are not yet demonstrated in this frame. This is a frame-level teaching label.": "当前单帧的专家标注显示仅 C3 达到，其他标准尚未在该帧显示。这是单帧教学标签。", "At this frame, the expert annotations indicate that only C1, C2 is met. The other criteria are not yet demonstrated in this frame. This is a frame-level teaching label.": "当前单帧的专家标注显示仅 C1、C2 达到，其他标准尚未在该帧显示。这是单帧教学标签。"};
+  const phrases=Object.keys(dictionary).filter(k=>k!=='Next').sort((a,b)=>b.length-a.length);
+  const words={'Grasper':'抓钳','Bipolar instrument':'双极电凝钳','Hook':'电钩','Scissors':'剪刀','Clip applier':'施夹器','Irrigator':'冲洗吸引器','the gallbladder':'胆囊','the cystic duct':'胆囊管','the cystic artery':'胆囊动脉','the cystic plate':'胆囊板','the liver':'肝脏','the hepatocystic triangle':'肝胆三角','the specimen bag':'标本袋','is retracting':'正在牵拉','is dissecting':'正在分离','is grasping':'正在夹持','is clipping':'正在施夹于','is cutting':'正在切断','is coagulating':'正在凝血','is aspirating':'正在吸引','is irrigating':'正在冲洗','is packing':'正在装袋'};
+  function translate(value){
+    if(value.trim()==='Next')return value.replace('Next','下一题');
+    let text=value;
+    for(const key of phrases)text=text.split(key).join(dictionary[key]);
+    text=text.replace(/CVS not fully demonstrated \(AI detected (\d)\/3\) - all three required before clipping/g,'CVS 尚未完全显示（AI 检测到 $1/3 项）——施夹前必须核实全部三项');
+    text=text.replace(/Next: clip cystic duct and artery - CVS not yet fully demonstrated \(AI detected (\d)\/3\). Verify all three before clipping; the AI is a teaching prompt, not clearance./g,'下一步：施夹胆囊管与胆囊动脉——CVS 尚未完全显示（AI 检测到 $1/3 项）。施夹前请核实全部三项；AI 仅作教学提示，不代表操作许可。');
+    text=text.replace(/CVS criteria appear demonstrated at ([\d:]+) - verify directly/g,'CVS 标准似已在 $1 显示——请直接核实视野').replace(/CVS criteria appear demonstrated at ([\d:]+) - verify the view directly. Proceed at surgeon judgment./g,'CVS 标准似已在 $1 显示——请直接核实视野，并由术者判断是否继续。');
+    text=text.replace(/ - question (\d+) of (\d+) - score (\d+)\/(\d+)/g,' · 第 $1 / $2 题 · 得分 $3/$4').replace(/Frame ([^ ]+) \(Endoscapes video (\d+)\)/g,'图像 $1（Endoscapes 视频 $2）');
+    text=text.replace(/Ready - models: (.+) - GPU: (.+)/g,'已就绪 · 模型：$1 · 显卡：$2').replace(/Analyzing live: (\d+) steps, up to ([\d:]+)(?:, delay (\d+) ms)?/g,'正在实时分析：$1 步，已处理至 $2，延迟 $3 毫秒').replace(/Analyzing live \(run ([^)]+)\).../g,'正在加载模型并启动分析（记录 $1）……').replace(/Done: (\d+) steps - run folder (.+)/g,'分析完成：$1 步 · 记录目录 $2').replace(/analysis delay (\d+) ms/g,'分析延迟 $1 毫秒');
+    text=text.replace(/(\d+) analysis steps/g,'$1 条分析记录').replace(/(\d+) \/ (\d+) frames fully correct/g,'$1 / $2 道图像题完全正确').replace(/(\d+) \/ (\d+) individual criteria correct/g,'$1 / $2 项标准判断正确');
+    text=text.replace(/AI \(SwinCVS\) on this frame:/g,'AI（SwinCVS）对该帧的评分：').replace(/not demonstrated/g,'未显示').replace(/demonstrated/g,'已显示').replace(/model threshold >= /g,'模型阈值 ≥ ').replace(/ - you are right/g,'——你的判断正确').replace(/ - check again/g,'——请再次核对').replace(/Next: /g,'下一步：');
+    text=text.replace(/SAGES\/multi-society 2020 \(expert opinion\): a momentary pause to confirm CVS before clipping or transecting ductal structures is suggested as best practice. If CVS cannot be achieved and anatomy remains uncertain, consider an alternative or bail-out approach based on surgeon judgment./g,'SAGES／多学会 2020 指南（专家意见）：建议在施夹或切断管状结构前短暂停顿、确认 CVS。若无法达到 CVS 且解剖仍不明确，应由术者判断是否采用替代或补救策略。');
+    if(/ is /.test(text))for(const [a,b] of Object.entries(words))text=text.split(a).join(b);
+    text=text.replace(/case-level alert limit/g,'本例提示次数上限').replace(/clip\/cut already detected; anticipatory prompt is pre-commit only/g,'已检测到施夹或切断；提前提示只在此之前显示').replace(/merged within3s; retained higher-level /g,'3 秒内合并，保留较高级别：').replace(/first detected clip\/cut without sufficient joint CVS evidence/g,'首次检测到施夹或切断，但联合 CVS 证据不足').replace(/ANTICIPATORY/g,'提前提示').replace(/CRITICAL/g,'重要提示').replace(/SEQUENCE/g,'顺序回顾').replace(/Engine error: /g,'引擎提示：').replace(/Could not start: /g,'无法启动：').replace(/Open a run folder/g,'打开分析记录文件夹').replace(/or choose /g,'或选择 ').replace(/\(for example /g,'（例如 ').replace(/Source:/g,'来源：').replace(/Trigger:/g,'触发条件：').replace(/Thresholds:/g,'阈值：');
+    return text;
+  }
+  function visit(root){
+    if(root.nodeType===3){if(!root.parentElement?.closest('script,style,code,pre')){const t=translate(root.nodeValue);if(t!==root.nodeValue)root.nodeValue=t;}return;}
+    if(root.nodeType!==1||root.matches('script,style,code,pre'))return;
+    for(const child of [...root.childNodes])visit(child);
+  }
+  visit(document.body);
+  new MutationObserver(changes=>{for(const c of changes){if(c.type==='characterData')visit(c.target);else for(const n of c.addedNodes)visit(n);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+</body>
+</html>

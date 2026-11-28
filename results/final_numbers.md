@@ -39,3 +39,14 @@ Use these scopes and caveats with the numbers. Final runs are v5; historical com
 | Actual other-procedure demonstration | n=277; head accuracy 76.53%, present-six macro-F1 0.4876; zero-shot 56.32%, 0.2823 | results/task8_other_results.json | All277 clips,2 held-out patients, first30frames re-encoded as shown. Needle183/277 dominates. Not universal unseen-procedure recognition; differs from partner cached-feature cohort. |
 | Other demonstration all-seven macro-F1 | head 0.4180; zero-shot 0.2420 | results/task8_other_results.json | Includes zeroF1 for absent HookCut; present-six score explicitly distinguished. |
 | RDV teammate pipeline parity | 45/45 matching label and four-decimal score | results/task2_report.md | Case13 training-seen; installation check only, not held-out accuracy. |
+
+## Task9 implementation handoff — user stopped further validation
+
+| Headline | Result | Source | Caveat |
+|---|---|---|---|
+| Real localhost upload | 1325 rows; 4.867743Hz; median 118.884563ms | results/task9_app_e2e.json | Completed before final phase/fatigue revisions; not final-v6 performance. |
+| API rows vs saved run | All returned rows exactly equal on-disk complete rows | results/task9_app_e2e.json | Single local uploaded Case09 clip; model warm-up included separately. |
+| Paired normal-run comparison | Fused-presence agreement 0.993958; top1 agreement 0.983384 | results/task9_app_e2e.json | Nearest past v5 row within0.3s; timing differs; no tuning. |
+| Phase before vs after | Case09 before35.74%; Case07 before18.01%; AFTER NOT MEASURED | results/task8_live_results.json | User explicitly stopped further validation; revisions informed by these same videos, not held-out. |
+| Quiz AI comparison | 8 existing TEST rows at confirm threshold0.44 | results/task9_quiz_ai.json | No new inference; original answers/explanations unchanged. |
+| Post-revision alerts/latency | NOT MEASURED on full videos | configs/rules.yaml | Per-user scope change; no synthetic v6 numbers. |

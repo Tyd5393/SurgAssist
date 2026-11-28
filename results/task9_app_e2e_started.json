@@ -1,0 +1,16 @@
+{
+  "run_id": "upload_20261128_143341_721503ec",
+  "health": {
+    "ok": true,
+    "modules": [
+      "rdv",
+      "det",
+      "cvs",
+      "general"
+    ],
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "started_unix": 1795876421.8722014,
+  "upload_accept_seconds": 0.6639294624328613,
+  "source_safety_sha256": "756953d0bd4ed734fde26f12014787370d89bc52db4e3f5ba23758d4898a6996"
+}

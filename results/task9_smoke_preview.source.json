@@ -1,0 +1,434 @@
+{
+  "run": "task9_safety_smoke",
+  "t_video": 7.0,
+  "frame_index": 175,
+  "row": {
+    "run_id": "task9_safety_smoke",
+    "video_id": "task9_smoke",
+    "t_video": 7.0,
+    "t_wall_in": 1795877032.2955756,
+    "t_wall_out": 1795877032.433505,
+    "latency_ms": 137.92943954467773,
+    "mode": "live_recorded",
+    "specialist": {
+      "active": true,
+      "triplets_top": [
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.9989659786224365
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9738397598266602
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.01029131654649973
+        },
+        {
+          "class_id": 98,
+          "instrument": "clipper",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.0049560051411390305
+        },
+        {
+          "class_id": 58,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "cystic_duct",
+          "score": 0.004667474422603846
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9998961687088013,
+        "bipolar": 4.165783684584312e-05,
+        "hook": 0.00014567493053618819,
+        "scissors": 2.3028283976600505e-05,
+        "clipper": 0.9889991879463196,
+        "irrigator": 0.00021068647038191557
+      },
+      "instrument_presence_stable": {
+        "grasper": {
+          "present": true,
+          "score": 0.9998961687088013
+        },
+        "bipolar": {
+          "present": false,
+          "score": 4.165783684584312e-05
+        },
+        "hook": {
+          "present": false,
+          "score": 0.00014567493053618819
+        },
+        "scissors": {
+          "present": false,
+          "score": 2.3028283976600505e-05
+        },
+        "clipper": {
+          "present": true,
+          "score": 0.9889991879463196
+        },
+        "irrigator": {
+          "present": false,
+          "score": 0.00021068647038191557
+        }
+      },
+      "boxes": [
+        {
+          "instrument": "grasper",
+          "score": 0.4898516833782196,
+          "box_xyxy": [
+            76,
+            73,
+            292,
+            188
+          ],
+          "method": "surgassist_yolo"
+        },
+        {
+          "instrument": "clipper",
+          "score": 0.9423835277557373,
+          "box_xyxy": [
+            509,
+            114,
+            824,
+            387
+          ],
+          "method": "surgassist_yolo"
+        }
+      ],
+      "model": "rendezvous_cholect50_challenge",
+      "checkpoint_sha256": "95a203caea3c6c8d845e98d6f90c647bcd33f2fc3349ae0c917088b9fe841e87",
+      "triplet_stable": {
+        "class_id": 17,
+        "instrument": "grasper",
+        "verb": "retract",
+        "target": "gallbladder"
+      },
+      "cvs": {
+        "c1": 0.6176906824111938,
+        "c2": 0.029835036024451256,
+        "c3": 0.029301779344677925,
+        "all_met": false,
+        "thresholds": {
+          "c1": 0.44,
+          "c2": 0.44,
+          "c3": 0.44
+        },
+        "possible_thresholds": {
+          "c1": 0.0909372940659523,
+          "c2": 0.020805126056075096,
+          "c3": 0.04226354509592056
+        },
+        "possible_all_met": false,
+        "threshold_status": "validated on Endoscapes val, task 8 confirm",
+        "preprocessing": "live",
+        "model": "swincvs_frozen",
+        "checkpoint_sha256": "970a63a60dde533c7632659e19c426a69bf87aca6b3ff507861fff5daad8ad52",
+        "input_times": [
+          2.16,
+          3.16,
+          4.16,
+          5.16,
+          6.16
+        ],
+        "t_scored": 6.16
+      },
+      "boxes_attention": [
+        {
+          "instrument": "grasper",
+          "score": 0.9998961687088013,
+          "box_xyxy": [
+            135,
+            62,
+            311,
+            179
+          ],
+          "method": "rdv_cam_weak"
+        },
+        {
+          "instrument": "clipper",
+          "score": 0.9889991879463196,
+          "box_xyxy": [
+            616,
+            214,
+            717,
+            332
+          ],
+          "method": "rdv_cam_weak"
+        }
+      ],
+      "instrument_presence_detector": {
+        "grasper": {
+          "present": true,
+          "score": 0.4898516833782196
+        },
+        "bipolar": {
+          "present": false,
+          "score": 0.0
+        },
+        "hook": {
+          "present": false,
+          "score": 0.0
+        },
+        "scissors": {
+          "present": false,
+          "score": 0.0
+        },
+        "clipper": {
+          "present": true,
+          "score": 0.9423835277557373
+        },
+        "irrigator": {
+          "present": false,
+          "score": 0.0
+        },
+        "specimen_bag": {
+          "present": false,
+          "score": 0.0
+        }
+      },
+      "detector": {
+        "boxes_raw": [
+          {
+            "instrument": "clipper",
+            "score": 0.9423835277557373,
+            "box_xyxy": [
+              521.735595703125,
+              140.2136688232422,
+              838.857177734375,
+              436.87646484375
+            ],
+            "method": "surgassist_yolo"
+          },
+          {
+            "instrument": "grasper",
+            "score": 0.4898516833782196,
+            "box_xyxy": [
+              71.67505645751953,
+              85.2144775390625,
+              284.0511474609375,
+              204.60287475585938
+            ],
+            "method": "surgassist_yolo"
+          }
+        ],
+        "model": "surgassist_yolov8s_m2cai16",
+        "checkpoint_sha256": "cc047ac8b18b8db2a3390e35b3789b42c84db3f45b83fba11ea6b18ac9f47a60",
+        "confidence_threshold": 0.3683683683683684,
+        "nms_iou": 0.5
+      },
+      "clipper_fused": true,
+      "cvs_max_last_60s": {
+        "c1": 0.6176906824111938,
+        "c2": 0.029835036024451256,
+        "c3": 0.029301779344677925
+      },
+      "cvs_simultaneous_confirmed_last_60s": false
+    },
+    "general": {
+      "model": "surgclip_b_slam_head_v1",
+      "head": "full",
+      "head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+      "checkpoint_sha256": "a6d33c4550f5876bd5494bc1fc7513b0fec9b61a4c82faf3fa9722845008bcf6",
+      "action": "UseClipper",
+      "label_plain": "Clip applying",
+      "prob": 0.9347374161857799,
+      "zero_shot_action": "UseClipper",
+      "stable": "UseClipper",
+      "stable_label_plain": "Clip applying",
+      "stable_prob": 0.9347374161857799,
+      "t_scored": 6.76,
+      "status": "ready",
+      "display_label_plain": "Clip applying",
+      "display_visible": true,
+      "display_tau": 0.6,
+      "training_note": "trained by us on SLAM (4,097 clips, 24 training patients)",
+      "action_probs": {
+        "AbdominalEntry": 0.0009832173868228496,
+        "HookCut": 0.0054956313336436404,
+        "LocPanoView": 0.017567179145316594,
+        "Needle": 0.003470731624452261,
+        "PanoView": 0.003308436376264163,
+        "Suction": 0.03443738794772071,
+        "UseClipper": 0.9347374161857799
+      },
+      "zero_shot_probs": {
+        "AbdominalEntry": 0.15065182745456696,
+        "HookCut": 0.15117619931697845,
+        "LocPanoView": 0.14778362214565277,
+        "Needle": 0.13270355761051178,
+        "PanoView": 0.11057057976722717,
+        "Suction": 0.13864672183990479,
+        "UseClipper": 0.16846740245819092
+      },
+      "action_stable": "UseClipper",
+      "input_times": [
+        5.6,
+        5.64,
+        5.72,
+        5.8,
+        5.88,
+        5.96,
+        6.04,
+        6.12,
+        6.2,
+        6.28,
+        6.36,
+        6.44,
+        6.52,
+        6.6,
+        6.68,
+        6.76
+      ],
+      "window_start": 5.56,
+      "input_frame_count": 30,
+      "inference_ms": 207.76209999166895
+    },
+    "display_mode": "teaching",
+    "parse": {
+      "observation": "Grasper is retracting the gallbladder.",
+      "likely_goal": "Expose the hepatocystic triangle",
+      "confidence": "high"
+    },
+    "phase": {
+      "name": "Clipping and cutting",
+      "since": 5.96,
+      "method": "Task9 fixed causal estimates; revised after07/09 review",
+      "estimated": true
+    },
+    "next_step": {
+      "text": "Next: Gallbladder dissection",
+      "method": "standard-order rule estimate, not a trained predictor"
+    },
+    "cvs_checklist": [
+      {
+        "criterion": "c1",
+        "label": "Only two structures enter the gallbladder",
+        "state": "Not demonstrated in current view",
+        "raw_state": "Demonstrated",
+        "best_last_60s": 0.6176906824111938,
+        "confirm_threshold": 0.44,
+        "possible_threshold": 0.0909372940659523,
+        "missing_action": "Confirm only two structures enter the gallbladder (cystic duct and cystic artery)"
+      },
+      {
+        "criterion": "c2",
+        "label": "Hepatocystic triangle cleared",
+        "state": "Not demonstrated in current view",
+        "raw_state": "Unclear in current view",
+        "best_last_60s": 0.029835036024451256,
+        "confirm_threshold": 0.44,
+        "possible_threshold": 0.020805126056075096,
+        "missing_action": "Clear the hepatocystic triangle"
+      },
+      {
+        "criterion": "c3",
+        "label": "Lower gallbladder off the liver bed (cystic plate)",
+        "state": "Not demonstrated in current view",
+        "raw_state": "Not demonstrated in current view",
+        "best_last_60s": 0.029301779344677925,
+        "confirm_threshold": 0.44,
+        "possible_threshold": 0.04226354509592056,
+        "missing_action": "Separate the lower third of the gallbladder from the liver bed to expose the cystic plate"
+      }
+    ],
+    "safety": {
+      "cvs_seen_last_60s": false,
+      "cvs_seen_at": null,
+      "status_text": "CVS not fully demonstrated (AI detected 1/3) - all three required before clipping",
+      "checklist_hysteresis_sec": 2,
+      "clinical_decision": false,
+      "pending_alert": null,
+      "suppressed_trigger_count": 0,
+      "suppressed_triggers": []
+    },
+    "flags": [
+      {
+        "type": "review",
+        "level": "ANTICIPATORY",
+        "title": "Clip applier detected - insufficient CVS evidence",
+        "rule": "safety_task9",
+        "text": "The AI has not detected sufficient CVS evidence in recent frames. Before clipping, verify any criteria not yet demonstrated:",
+        "actions": [
+          "Confirm only two structures enter the gallbladder (cystic duct and cystic artery)",
+          "Clear the hepatocystic triangle",
+          "Separate the lower third of the gallbladder from the liver bed to expose the cystic plate"
+        ],
+        "trigger": "fused clip applier entry",
+        "trigger_time": 3.96,
+        "window_start": 3.96,
+        "display_mode": "teaching",
+        "reason": "Recent joint CVS model evidence is insufficient",
+        "guideline": "SAGES/multi-society 2020 (expert opinion): a momentary pause to confirm CVS before clipping or transecting ductal structures is suggested as best practice. If CVS cannot be achieved and anatomy remains uncertain, consider an alternative or bail-out approach based on surgeon judgment.",
+        "bailout_guidance": "If CVS cannot be achieved and anatomy remains uncertain, consider an alternative or bail-out approach based on surgeon judgment.",
+        "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+        "evidence": {
+          "cvs_seen_last_60s": false,
+          "cvs_seen_at": null,
+          "cvs_max_last_60s": {
+            "c1": 0.0,
+            "c2": 0.0,
+            "c3": 0.0
+          },
+          "confirm_thresholds": {
+            "c1": 0.44,
+            "c2": 0.44,
+            "c3": 0.44
+          },
+          "thresholds": {
+            "c1": 0.44,
+            "c2": 0.44,
+            "c3": 0.44
+          },
+          "triplet_stable": {
+            "class_id": 17,
+            "instrument": "grasper",
+            "verb": "retract",
+            "target": "gallbladder"
+          },
+          "clipper_fused": true,
+          "evidence_times": []
+        },
+        "duration_sec": 6,
+        "t_video": 7.0,
+        "merge_delay_sec": 3.04,
+        "evidence_frame_files": [
+          "alert_7.000_evidence_1.jpg",
+          "alert_7.000_evidence_2.jpg",
+          "alert_7.000_evidence_3.jpg"
+        ],
+        "evidence_times": [
+          4.96,
+          5.96,
+          7.0
+        ]
+      }
+    ],
+    "procedure": {
+      "selected": "cholecystectomy",
+      "suggested": null,
+      "suggested_score": null
+    },
+    "timings_ms": {
+      "specialist": 57.11619999783579,
+      "rdv_network_preprocess": 52.98550000588875,
+      "boxes": 3.9302999939536676,
+      "detector": 9.669799997936934,
+      "general": 207.76209999166895,
+      "general_result_age": 240.00000000000023,
+      "parse_rules": 7.306100000278093,
+      "overlay_jpeg": 59.36729999666568
+    }
+  }
+}

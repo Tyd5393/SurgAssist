@@ -1,0 +1,29 @@
+{
+  "latest_user_scope": "Finish core changes quickly; user will test and record videos. No further validation or recording. Chinese web UI requested; English report.",
+  "implemented": [
+    "localhost real-upload application",
+    "Chinese three-tab web presentation",
+    "quiz saved-TEST AI comparison preserving original answers",
+    "causal phase retention and estimated labels",
+    "configurable case limits / causal alert merge / suppressed summary",
+    "reviewed English model wording with Chinese display",
+    "source repackaging and manual recording guidance"
+  ],
+  "deliberately_not_run": [
+    "three full v6 runs",
+    "new full-video phase accuracy / alert lists",
+    "v6 overlays/browser video preparation",
+    "screen capture and highlights rebuild",
+    "fresh-install app-start rerun",
+    "browser manual validation after Chinese localization"
+  ],
+  "already_completed_before_scope_change": [
+    "4 app endpoint tests initially passed",
+    "one complete1325-row real upload",
+    "core suite93passed/1app409connection failure",
+    "failed409test and tokenizer regression2passed after fixes",
+    "safety/merge tests11passed",
+    "15second real model smoke and actual preview inspection"
+  ],
+  "gui": "Computer-use skill initialized, but no browser interaction or recording was performed after user cancellation."
+}

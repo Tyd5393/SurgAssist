@@ -60,7 +60,16 @@ def window_frames(frames,t_video,window_sec=1.2):
         return None
     return selected
 
+def inference_import_compatibility():
+    # Pinned transformers4.57.6 optionally imports sklearn for text-generation
+    # candidate selection, which this BERT encoder never uses. The inherited
+    # global sklearn->pandas->pyarrow stack crashes on this host; do not load it.
+    from transformers.utils import import_utils
+    import_utils._sklearn_available = False
+
+
 def load_local_tokenizer():
+    inference_import_compatibility()
     from collections import OrderedDict
     from surgclip.bert_tokenizer import BertTokenizer,BasicTokenizer,load_vocab
     class CompatibleTokenizer(BertTokenizer):
@@ -79,6 +88,7 @@ class GeneralModule(Module):
 
     def __init__(self,device=None,head_root=ROOT/'models/slam_head'):
         import torch
+        inference_import_compatibility()
         import surgclip
         from transformers import BertModel
         super().__init__('general_action',rate_hz=1.0)

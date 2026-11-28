@@ -1,0 +1,121 @@
+{
+  "title": "Critical View of Safety (CVS) Frame Quiz",
+  "criterion_order": [
+    {
+      "code": "C1",
+      "en": "Two Structures",
+      "zh": "两条管状结构"
+    },
+    {
+      "code": "C2",
+      "en": "Hepatocystic Triangle Dissection",
+      "zh": "肝胆三角清理"
+    },
+    {
+      "code": "C3",
+      "en": "Cystic Plate",
+      "zh": "胆囊板暴露"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "CVS01",
+      "image": "174_22950.jpg",
+      "source_video_id": 174,
+      "source_frame_id": 174022950,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 1,
+      "C2": 1,
+      "C3": 1,
+      "answer_summary": "C1, C2, C3",
+      "explanation": "At this frame, the expert annotations indicate that all three CVS criteria are met: C1 (only two structures enter the gallbladder), C2 (hepatocystic triangle cleared), and C3 (lower gallbladder separated from liver bed with cystic plate exposed)."
+    },
+    {
+      "question_id": "CVS02",
+      "image": "194_24175.jpg",
+      "source_video_id": 194,
+      "source_frame_id": 194024175,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 1,
+      "C2": 1,
+      "C3": 1,
+      "answer_summary": "C1, C2, C3",
+      "explanation": "At this frame, the expert annotations indicate that all three CVS criteria are met: C1 (only two structures enter the gallbladder), C2 (hepatocystic triangle cleared), and C3 (lower gallbladder separated from liver bed with cystic plate exposed)."
+    },
+    {
+      "question_id": "CVS03",
+      "image": "196_36025.jpg",
+      "source_video_id": 196,
+      "source_frame_id": 196036025,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 1,
+      "C2": 1,
+      "C3": 1,
+      "answer_summary": "C1, C2, C3",
+      "explanation": "At this frame, the expert annotations indicate that all three CVS criteria are met: C1 (only two structures enter the gallbladder), C2 (hepatocystic triangle cleared), and C3 (lower gallbladder separated from liver bed with cystic plate exposed)."
+    },
+    {
+      "question_id": "CVS04",
+      "image": "176_13425.jpg",
+      "source_video_id": 176,
+      "source_frame_id": 176013425,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 1,
+      "C2": 1,
+      "C3": 1,
+      "answer_summary": "C1, C2, C3",
+      "explanation": "At this frame, the expert annotations indicate that all three CVS criteria are met: C1 (only two structures enter the gallbladder), C2 (hepatocystic triangle cleared), and C3 (lower gallbladder separated from liver bed with cystic plate exposed)."
+    },
+    {
+      "question_id": "CVS05",
+      "image": "163_52175.jpg",
+      "source_video_id": 163,
+      "source_frame_id": 163052175,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "answer_summary": "None",
+      "explanation": "At this frame, the expert annotations indicate that none of the three CVS criteria is met. This is a frame-level teaching label, not a judgement that the whole operation failed to achieve CVS."
+    },
+    {
+      "question_id": "CVS06",
+      "image": "186_25250.jpg",
+      "source_video_id": 186,
+      "source_frame_id": 186025250,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "answer_summary": "None",
+      "explanation": "At this frame, the expert annotations indicate that none of the three CVS criteria is met. This is a frame-level teaching label, not a judgement that the whole operation failed to achieve CVS."
+    },
+    {
+      "question_id": "CVS07",
+      "image": "190_37550.jpg",
+      "source_video_id": 190,
+      "source_frame_id": 190037550,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 0,
+      "C2": 0,
+      "C3": 1,
+      "answer_summary": "C3",
+      "explanation": "At this frame, the expert annotations indicate that only C3 is met. The other criteria are not yet demonstrated in this frame. This is a frame-level teaching label."
+    },
+    {
+      "question_id": "CVS08",
+      "image": "164_2825.jpg",
+      "source_video_id": 164,
+      "source_frame_id": 16402825,
+      "question": "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.",
+      "C1": 1,
+      "C2": 1,
+      "C3": 0,
+      "answer_summary": "C1, C2",
+      "explanation": "At this frame, the expert annotations indicate that only C1, C2 is met. The other criteria are not yet demonstrated in this frame. This is a frame-level teaching label."
+    }
+  ],
+  "source": "Endoscapes-CVS201 test images and original expert annotations",
+  "license": "CC BY-NC-SA 4.0",
+  "teaching_note": "Scores are frame-level expert labels. Do not present them as real-time clinical clearance or a whole-operation safety judgement."
+}

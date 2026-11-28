@@ -11,61 +11,75 @@ def sp(instrument=None,verb=None,target=None,fused=False,cvs=None,**extra):
             'triplet_stable':{'instrument':instrument,'verb':verb,'target':target} if instrument else None,**extra}
 def score(t,c1=.8,c2=.8,c3=.8):return dict(t_scored=t,c1=c1,c2=c2,c3=c3)
 
-def test_phase_forward_order_and_redissection_only():
-    p=PhaseTracker()
-    assert p.update(sp('hook','dissect','cystic_duct'),1)['name']==PHASES[1]
-    assert p.update(sp(),2)['since']==1
+def test_phase_two_second_entry_and_thirty_second_hold():
+    p=PhaseTracker();assert p.update(sp('hook','dissect','cystic_duct'),0)['name']==PHASES[1]
+    assert p.update(sp(fused=True),1)['name']==PHASES[1]
+    assert p.update(sp(fused=True),2.99)['name']==PHASES[1]
     assert p.update(sp(fused=True),3)['name']==PHASES[2]
-    assert p.update(sp('hook','dissect','gallbladder_neck'),4)['name']==PHASES[1]
-    p.update(sp('clipper','clip','cystic_duct'),5)
-    assert p.update(sp('hook','dissect','gallbladder'),6)['name']==PHASES[3]
-    assert p.update(sp('hook','dissect','cystic_duct'),7)['name']==PHASES[3]
-    assert p.update(sp(instrument_presence_detector={'specimen_bag':{'present':True}}),8)['name']==PHASES[4]
-    assert p.update(sp('irrigator','aspirate','liver'),9)['name']==PHASES[5]
-    assert p.update(sp('grasper','retract','gallbladder'),10)['name']==PHASES[6]
+    assert p.update(sp('hook','dissect','gallbladder'),4)['name']==PHASES[2]
+    assert p.update(sp('hook','dissect','gallbladder'),32.99)['name']==PHASES[2]
+    assert p.update(sp('hook','dissect','gallbladder'),33)['name']==PHASES[3]
+    assert p.update(sp('hook','dissect','cystic_duct'),34)['name']==PHASES[3]
+    assert p.update(sp(instrument_presence_detector={'specimen_bag':{'present':True}}),35)['name']==PHASES[4]
+    assert p.update(sp('irrigator','aspirate','liver'),36)['name']==PHASES[5]
+    assert p.update(sp('grasper','retract','gallbladder'),37)['name']=='Gallbladder retraction (removal)'
 
-def test_hysteresis_joint_confirmation_and_next_text():
+
+def test_phase_cut_remains_clipping_then_off_bed_dissection():
+    p=PhaseTracker();p.update(sp(fused=True),0);p.update(sp(fused=True),2)
+    assert p.update(sp('scissors','cut','cystic_duct'),3)['name']==PHASES[2]
+    assert p.update(sp('hook','retract','gallbladder'),4)['name']==PHASES[2]
+    assert p.update(sp('hook','dissect','gallbladder'),5)['name']==PHASES[3]
+
+
+def test_hysteresis_order_joint_and_exact_next_step():
+    from engine.safety import DEMONSTRATED,NOT_DEMONSTRATED,GUIDELINE
     s=SafetyController(CONFIRM,POSSIBLE)
-    v=s.update(sp('hook','dissect','cystic_duct',cvs=score(0)), 'cholecystectomy',0)
-    assert all(r['state']=='Not seen' for r in v['cvs_checklist'])
-    assert v['documentation_request']['t_scored']==0
-    v=s.update(sp(), 'cholecystectomy',1.99)
-    assert all(r['state']=='Not seen' for r in v['cvs_checklist'])
-    v=s.update(sp(),'cholecystectomy',2)
-    assert all(r['state']=='Seen' for r in v['cvs_checklist'])
-    assert 'requires CVS (3 of 3 seen)' in v['next_step']['text']
-    v=s.update(sp(fused=True),'cholecystectomy',3)
-    assert [f['level'] for f in v['flags']]==['OK']
-    v=s.update(sp(),'cholecystectomy',61)
-    assert not v['safety']['cvs_seen_last_60s']
-    with pytest.raises(ValueError,match='Future'):s.update(sp(cvs=score(70)),'cholecystectomy',62)
+    v=s.update(sp('hook','dissect','cystic_duct',cvs=score(0,.8,.1,.1)),'cholecystectomy',0)
+    assert [r['criterion'] for r in v['cvs_checklist']]==['c1','c2','c3']
+    assert all(r['state']==NOT_DEMONSTRATED for r in v['cvs_checklist'])
+    assert 'CVS not yet fully demonstrated (AI detected 1/3). Verify all three before clipping' in v['next_step']['text']
+    v=s.update(sp(),'cholecystectomy',2);assert v['cvs_checklist'][0]['state']==DEMONSTRATED
+    with pytest.raises(ValueError,match='Future'):s.update(sp(cvs=score(10)),'cholecystectomy',3)
 
-def test_independent_maxima_cannot_confirm():
+
+def test_independent_maxima_cannot_confirm_and_no_demonstrated_actions_listed():
     s=SafetyController(CONFIRM,POSSIBLE)
     for t,values in enumerate(((.8,0,0),(0,.8,0),(0,0,.8))):
-        v=s.update(sp(cvs=score(t,*values)),'cholecystectomy',t)
-        assert not v['safety']['cvs_seen_last_60s']
-    v=s.update(sp(fused=True),'cholecystectomy',5)
-    assert v['flags'][0]['level']=='ANTICIPATORY'
-    assert 'together in one view' in v['flags'][0]['text']
+        v=s.update(sp(cvs=score(t,*values)),'cholecystectomy',t);assert not v['safety']['cvs_seen_last_60s']
+    s.update(sp(fused=True),'cholecystectomy',3);v=s.update(sp(fused=True),'cholecystectomy',6)
+    assert v['flags'][0]['level']=='ANTICIPATORY' and v['flags'][0]['actions']==[]
+    assert 'not sufficiently' not in v['flags'][0]['text']  # exact reviewed anticipatory text
+
 
 @pytest.mark.parametrize('mode',['live','teaching'])
-def test_alert_triggers_cooldowns_structure_history_and_modes(mode):
+def test_causal_merge_and_case_limits_with_suppressed_summary(mode):
     s=SafetyController(CONFIRM,POSSIBLE,mode)
-    v=s.update(sp(fused=True),'cholecystectomy',0)
-    assert v['flags'][0]['level']=='ANTICIPATORY' and v['flags'][0]['display_mode']==mode
-    s.update(sp(),'cholecystectomy',1)
-    assert not s.update(sp(fused=True),'cholecystectomy',10)['flags']
-    s.update(sp(),'cholecystectomy',11)
-    assert s.update(sp(fused=True),'cholecystectomy',30)['flags'][0]['level']=='ANTICIPATORY'
-    v=s.update(sp('scissors','cut','cystic_duct'),'cholecystectomy',31)
-    assert [f['level'] for f in v['flags']]==['SEQUENCE','CRITICAL']
-    s.update(sp('clipper','clip','cystic_duct'),'cholecystectomy',32)
-    v=s.update(sp('scissors','cut','cystic_duct'),'cholecystectomy',62)
-    assert all(f['level']!='SEQUENCE' for f in v['flags'])
-    v=s.update(sp('scissors','cut','cystic_artery'),'cholecystectomy',63)
-    assert any(f['level']=='SEQUENCE' for f in v['flags'])
-    assert all(f['guideline_source'].startswith('https://www.sages.org') for f in v['flags'])
+    assert not s.update(sp(fused=True),'cholecystectomy',0)['flags']
+    assert not s.update(sp('clipper','clip','cystic_duct',fused=True),'cholecystectomy',.6)['flags']
+    assert not s.update(sp(),'cholecystectomy',2.99)['flags']
+    v=s.update(sp(),'cholecystectomy',3);assert [x['level'] for x in v['flags']]==['CRITICAL']
+    assert v['flags'][0]['trigger_time']==.6 and v['flags'][0]['t_video']==3
+    s.update(sp(),'cholecystectomy',10);s.update(sp(fused=True),'cholecystectomy',11)
+    s.update(sp('clipper','clip','cystic_artery'),'cholecystectomy',35)
+    assert len(s.alert_log)==1 and len(s.suppressed)>=3
+    assert ('suppressed_triggers' in v['safety'])==(mode=='teaching')
+    assert all(x['t_video']<=s.last_t for x in s.suppressed)
+
+
+def test_sequence_neutral_text_cooldown_and_positive_ok():
+    from engine.safety import TEXTS
+    s=SafetyController(CONFIRM,POSSIBLE,settings={'alerts':{'merge_window_sec':0}})
+    v=s.update(sp('scissors','cut','cystic_duct'),'cholecystectomy',0)
+    assert any(f['level']=='SEQUENCE' and f['text']==TEXTS['SEQUENCE'] for f in v['flags'])
+    s.update(sp(),'cholecystectomy',1);assert not any(f['level']=='SEQUENCE' for f in s.update(sp('scissors','cut','cystic_duct'),'cholecystectomy',10)['flags'])
+    s.update(sp('clipper','clip','cystic_duct'),'cholecystectomy',11)
+    assert not any(f['level']=='SEQUENCE' for f in s.update(sp('scissors','cut','cystic_duct'),'cholecystectomy',40)['flags'])
+    ok=SafetyController(CONFIRM,POSSIBLE,settings={'alerts':{'merge_window_sec':0}})
+    ok.update(sp(cvs=score(0)),'cholecystectomy',0)
+    v=ok.update(sp(fused=True),'cholecystectomy',1)
+    assert v['flags'][0]['text']=='CVS criteria appear demonstrated at 00:00 - verify the view directly. Proceed at surgeon judgment.'
+
 
 def test_other_procedure_does_not_emit_gallbladder_rules(tmp_path):
     s=SafetyController(CONFIRM,POSSIBLE)
@@ -106,3 +120,13 @@ def test_live_render_masks_model_numbers_and_keeps_checklist():
     assert pixels.shape==(1080,1920,3)
     assert 'LIVE' in calls and not any('123 ms' in x or 'confirm 0.44' in x for x in calls)
     assert any('CVS' in x for x in calls)
+
+
+def test_pending_prompt_refreshes_criteria_before_emission():
+    s=SafetyController(CONFIRM,POSSIBLE)
+    s.update(sp(fused=True),'cholecystectomy',0)
+    s.update(sp(fused=True,cvs=score(2,.8,0,0)),'cholecystectomy',2)
+    row=s.update(sp(fused=True),'cholecystectomy',3)
+    assert len(row['flags'][0]['actions'])==2
+    assert all('only two structures' not in a for a in row['flags'][0]['actions'])
+    assert row['flags'][0]['evidence']['cvs_max_last_60s']['c1']==.8

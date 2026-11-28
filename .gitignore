@@ -43,3 +43,11 @@ __pycache__/
 /results/task8_submission.json
 /results/task8_final_verification.json
 /results/task8_artifacts.csv
+
+# Task9 explicitly packages the licensed eight-question teaching quiz.
+!/teaching/cvs_quiz/
+!/teaching/cvs_quiz/**
+!/results/task9_*json
+/results/task9_report.md
+/results/task9_submission.json
+/results/task9_artifacts.csv

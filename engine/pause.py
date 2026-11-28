@@ -160,6 +160,11 @@ def make_pause_card(run_dir: str | Path, t: float, window_sec: float = 30) -> di
             "evidence_frame_files": evidence_files, "disclaimer": DISCLAIMER}
     if rows and 'display_mode' in rows[-1]:
         last=rows[-1]
+        from .safety import GUIDELINE
+        card['guideline']=GUIDELINE
+        if last.get('safety'):
+            card['explanation']=' '.join(citations+[last['safety']['status_text'],GUIDELINE])
+            card['safety_summary']=last['safety'].get('suppressed_triggers',[])
         card.update(display_mode=last['display_mode'],phase=last.get('phase'),next_step=last.get('next_step'),
                     safety=last.get('safety'),cvs_checklist=last.get('cvs_checklist'),general=last.get('general'))
     temporary = directory / f"pause_{token}.tmp"

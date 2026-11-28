@@ -172,8 +172,7 @@ def test_fused_detector_fields_replace_boxes_and_trigger_without_top_triplet(tmp
     assert specialist["boxes"][0]["method"]=="surgassist_yolo"
     assert specialist["boxes_attention"][0]["method"]=="rdv_cam_weak"
     assert specialist["detector"]["model"]=="mock_detector"
-    assert row["flags"][0]["rule"]=="safety_task8"
-    assert row["flags"][0]["level"]=="ANTICIPATORY"
-    assert "CVS not yet seen" in row["flags"][0]["text"]
-    assert row["flags"][0]["evidence"]["cvs_seen_last_60s"] is False
+    assert row["flags"] == []
+    assert row["safety"]["pending_alert"]["level"] == "ANTICIPATORY"
+    assert row["safety"]["pending_alert"]["trigger_time"] == row["t_video"]
     assert "detector" not in row

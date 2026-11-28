@@ -1,0 +1,130 @@
+{
+  "scores_source": "results/task7_scores_test.csv",
+  "scores_sha256": "e99b5819b5718fac5ba639b308f47c6635dd4ab4dbfe7f18a5f6913be6cb9841",
+  "original_backup": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\teaching\\cvs_quiz\\CVS_quiz_for_Build.original_task9.json",
+  "original_sha256": "40990034381799248c2241ec1ff139b1a7d06ca12eeb7af7b40b7ec337f55cd0",
+  "answers_and_explanations_unchanged": true,
+  "new_test_inference": false,
+  "questions": [
+    {
+      "question_id": "CVS01",
+      "image": "174_22950.jpg",
+      "expert": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "ai_scores": {
+        "C1": 0.5634238719940186,
+        "C2": 0.041012708097696304,
+        "C3": 0.035401154309511185
+      },
+      "ai_threshold": 0.44
+    },
+    {
+      "question_id": "CVS02",
+      "image": "194_24175.jpg",
+      "expert": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "ai_scores": {
+        "C1": 0.6168810129165649,
+        "C2": 0.05378946289420128,
+        "C3": 0.06748923659324646
+      },
+      "ai_threshold": 0.44
+    },
+    {
+      "question_id": "CVS03",
+      "image": "196_36025.jpg",
+      "expert": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "ai_scores": {
+        "C1": 0.922658383846283,
+        "C2": 0.9561994671821594,
+        "C3": 0.9799701571464539
+      },
+      "ai_threshold": 0.44
+    },
+    {
+      "question_id": "CVS04",
+      "image": "176_13425.jpg",
+      "expert": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "ai_scores": {
+        "C1": 0.15258896350860596,
+        "C2": 0.2380571961402893,
+        "C3": 0.5230934619903564
+      },
+      "ai_threshold": 0.44
+    },
+    {
+      "question_id": "CVS05",
+      "image": "163_52175.jpg",
+      "expert": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0
+      },
+      "ai_scores": {
+        "C1": 0.0012132301926612854,
+        "C2": 0.0013271201169118285,
+        "C3": 0.08773619681596756
+      },
+      "ai_threshold": 0.44
+    },
+    {
+      "question_id": "CVS06",
+      "image": "186_25250.jpg",
+      "expert": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0
+      },
+      "ai_scores": {
+        "C1": 0.002023218898102641,
+        "C2": 0.0006284153205342591,
+        "C3": 0.010265656746923923
+      },
+      "ai_threshold": 0.44
+    },
+    {
+      "question_id": "CVS07",
+      "image": "190_37550.jpg",
+      "expert": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1
+      },
+      "ai_scores": {
+        "C1": 0.10768627375364304,
+        "C2": 0.7383280992507935,
+        "C3": 0.9556576609611511
+      },
+      "ai_threshold": 0.44
+    },
+    {
+      "question_id": "CVS08",
+      "image": "164_2825.jpg",
+      "expert": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 0
+      },
+      "ai_scores": {
+        "C1": 0.5697375535964966,
+        "C2": 0.6661134362220764,
+        "C3": 0.6749871969223022
+      },
+      "ai_threshold": 0.44
+    }
+  ]
+}

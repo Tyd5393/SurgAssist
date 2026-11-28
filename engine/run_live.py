@@ -288,8 +288,9 @@ def run_live(source: VideoSource, run_id: str, rate: float = 2,
                     summary.update(procedure=procedure, model_device=model_device)
                     summary['display_mode']=display_mode
                     if specialist_enabled:
+                        safety.finish()
                         summary.update(cvs_documentation=safety.documentation,phase_transitions=safety.phase.events,
-                                       safety_alerts=safety.alert_log)
+                                       safety_alerts=safety.alert_log,safety_suppressed_triggers=safety.suppressed)
                     summary["module_latency_ms"] = {name: {"count": len(values), "median": float(np.median(values)),
                                                             "p95": float(np.percentile(values, 95)), "max": max(values)}
                                                     for name, values in timing_samples.items()}
