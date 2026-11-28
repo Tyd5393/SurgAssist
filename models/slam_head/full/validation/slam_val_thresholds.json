@@ -1,0 +1,953 @@
+{
+  "split": "val",
+  "clips": 369,
+  "patients": 5,
+  "model": {
+    "kind": "logistic_regression",
+    "C": 1.0,
+    "val_macro_f1": 0.7209886275057242
+  },
+  "frozen_head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+  "class_order": [
+    "AbdominalEntry",
+    "HookCut",
+    "LocPanoView",
+    "Needle",
+    "PanoView",
+    "Suction",
+    "UseClipper"
+  ],
+  "probabilities": "softmax of frozen multinomial logistic logits; uncalibrated",
+  "thresholds": [
+    {
+      "threshold": 0.0,
+      "total": 369,
+      "shown": 369,
+      "correct_shown": 302,
+      "wrong_shown": 67,
+      "hidden": 0,
+      "coverage": 1.0,
+      "accuracy_among_shown": 0.8184281842818428,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 30,
+          "wrong_shown_as_class": 1,
+          "class_support": 35,
+          "precision_among_shown": 0.9666666666666667,
+          "recall_with_hiding": 0.8285714285714286
+        },
+        "HookCut": {
+          "shown_as_class": 83,
+          "wrong_shown_as_class": 16,
+          "class_support": 68,
+          "precision_among_shown": 0.8072289156626506,
+          "recall_with_hiding": 0.9852941176470589
+        },
+        "LocPanoView": {
+          "shown_as_class": 16,
+          "wrong_shown_as_class": 4,
+          "class_support": 38,
+          "precision_among_shown": 0.75,
+          "recall_with_hiding": 0.3157894736842105
+        },
+        "Needle": {
+          "shown_as_class": 22,
+          "wrong_shown_as_class": 8,
+          "class_support": 26,
+          "precision_among_shown": 0.6363636363636364,
+          "recall_with_hiding": 0.5384615384615384
+        },
+        "PanoView": {
+          "shown_as_class": 23,
+          "wrong_shown_as_class": 14,
+          "class_support": 18,
+          "precision_among_shown": 0.391304347826087,
+          "recall_with_hiding": 0.5
+        },
+        "Suction": {
+          "shown_as_class": 111,
+          "wrong_shown_as_class": 8,
+          "class_support": 115,
+          "precision_among_shown": 0.9279279279279279,
+          "recall_with_hiding": 0.8956521739130435
+        },
+        "UseClipper": {
+          "shown_as_class": 84,
+          "wrong_shown_as_class": 16,
+          "class_support": 69,
+          "precision_among_shown": 0.8095238095238095,
+          "recall_with_hiding": 0.9855072463768116
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 74,
+          "wrong_shown": 10
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 60,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 98,
+          "wrong_shown": 15
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 114,
+          "wrong_shown": 30
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 23,
+          "wrong_shown": 12
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "total": 369,
+      "shown": 283,
+      "correct_shown": 258,
+      "wrong_shown": 25,
+      "hidden": 86,
+      "coverage": 0.7669376693766937,
+      "accuracy_among_shown": 0.911660777385159,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 28,
+          "wrong_shown_as_class": 1,
+          "class_support": 35,
+          "precision_among_shown": 0.9642857142857143,
+          "recall_with_hiding": 0.7714285714285715
+        },
+        "HookCut": {
+          "shown_as_class": 70,
+          "wrong_shown_as_class": 8,
+          "class_support": 68,
+          "precision_among_shown": 0.8857142857142857,
+          "recall_with_hiding": 0.9117647058823529
+        },
+        "LocPanoView": {
+          "shown_as_class": 3,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.07894736842105263
+        },
+        "Needle": {
+          "shown_as_class": 14,
+          "wrong_shown_as_class": 6,
+          "class_support": 26,
+          "precision_among_shown": 0.5714285714285714,
+          "recall_with_hiding": 0.3076923076923077
+        },
+        "PanoView": {
+          "shown_as_class": 5,
+          "wrong_shown_as_class": 5,
+          "class_support": 18,
+          "precision_among_shown": 0.0,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 91,
+          "wrong_shown_as_class": 1,
+          "class_support": 115,
+          "precision_among_shown": 0.989010989010989,
+          "recall_with_hiding": 0.782608695652174
+        },
+        "UseClipper": {
+          "shown_as_class": 72,
+          "wrong_shown_as_class": 4,
+          "class_support": 69,
+          "precision_among_shown": 0.9444444444444444,
+          "recall_with_hiding": 0.9855072463768116
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 73,
+          "wrong_shown": 9
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 60,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 69,
+          "wrong_shown": 5
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 74,
+          "wrong_shown": 9
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 7,
+          "wrong_shown": 2
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "total": 369,
+      "shown": 254,
+      "correct_shown": 235,
+      "wrong_shown": 19,
+      "hidden": 115,
+      "coverage": 0.6883468834688347,
+      "accuracy_among_shown": 0.9251968503937008,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 24,
+          "wrong_shown_as_class": 1,
+          "class_support": 35,
+          "precision_among_shown": 0.9583333333333334,
+          "recall_with_hiding": 0.6571428571428571
+        },
+        "HookCut": {
+          "shown_as_class": 64,
+          "wrong_shown_as_class": 8,
+          "class_support": 68,
+          "precision_among_shown": 0.875,
+          "recall_with_hiding": 0.8235294117647058
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 11,
+          "wrong_shown_as_class": 6,
+          "class_support": 26,
+          "precision_among_shown": 0.45454545454545453,
+          "recall_with_hiding": 0.19230769230769232
+        },
+        "PanoView": {
+          "shown_as_class": 1,
+          "wrong_shown_as_class": 1,
+          "class_support": 18,
+          "precision_among_shown": 0.0,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 84,
+          "wrong_shown_as_class": 1,
+          "class_support": 115,
+          "precision_among_shown": 0.9880952380952381,
+          "recall_with_hiding": 0.7217391304347827
+        },
+        "UseClipper": {
+          "shown_as_class": 70,
+          "wrong_shown_as_class": 2,
+          "class_support": 69,
+          "precision_among_shown": 0.9714285714285714,
+          "recall_with_hiding": 0.9855072463768116
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 73,
+          "wrong_shown": 9
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 59,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 58,
+          "wrong_shown": 3
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 62,
+          "wrong_shown": 7
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 2,
+          "wrong_shown": 0
+        }
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "total": 369,
+      "shown": 243,
+      "correct_shown": 226,
+      "wrong_shown": 17,
+      "hidden": 126,
+      "coverage": 0.6585365853658537,
+      "accuracy_among_shown": 0.9300411522633745,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 23,
+          "wrong_shown_as_class": 1,
+          "class_support": 35,
+          "precision_among_shown": 0.9565217391304348,
+          "recall_with_hiding": 0.6285714285714286
+        },
+        "HookCut": {
+          "shown_as_class": 64,
+          "wrong_shown_as_class": 8,
+          "class_support": 68,
+          "precision_among_shown": 0.875,
+          "recall_with_hiding": 0.8235294117647058
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 10,
+          "wrong_shown_as_class": 6,
+          "class_support": 26,
+          "precision_among_shown": 0.4,
+          "recall_with_hiding": 0.15384615384615385
+        },
+        "PanoView": {
+          "shown_as_class": 1,
+          "wrong_shown_as_class": 1,
+          "class_support": 18,
+          "precision_among_shown": 0.0,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 77,
+          "wrong_shown_as_class": 0,
+          "class_support": 115,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.6695652173913044
+        },
+        "UseClipper": {
+          "shown_as_class": 68,
+          "wrong_shown_as_class": 1,
+          "class_support": 69,
+          "precision_among_shown": 0.9852941176470589,
+          "recall_with_hiding": 0.9710144927536232
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 72,
+          "wrong_shown": 9
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 59,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 49,
+          "wrong_shown": 1
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 61,
+          "wrong_shown": 7
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 2,
+          "wrong_shown": 0
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "total": 369,
+      "shown": 216,
+      "correct_shown": 202,
+      "wrong_shown": 14,
+      "hidden": 153,
+      "coverage": 0.5853658536585366,
+      "accuracy_among_shown": 0.9351851851851852,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 17,
+          "wrong_shown_as_class": 0,
+          "class_support": 35,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.4857142857142857
+        },
+        "HookCut": {
+          "shown_as_class": 57,
+          "wrong_shown_as_class": 8,
+          "class_support": 68,
+          "precision_among_shown": 0.8596491228070176,
+          "recall_with_hiding": 0.7205882352941176
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 8,
+          "wrong_shown_as_class": 5,
+          "class_support": 26,
+          "precision_among_shown": 0.375,
+          "recall_with_hiding": 0.11538461538461539
+        },
+        "PanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 18,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 66,
+          "wrong_shown_as_class": 0,
+          "class_support": 115,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.5739130434782609
+        },
+        "UseClipper": {
+          "shown_as_class": 68,
+          "wrong_shown_as_class": 1,
+          "class_support": 69,
+          "precision_among_shown": 0.9852941176470589,
+          "recall_with_hiding": 0.9710144927536232
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 68,
+          "wrong_shown": 8
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 55,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 40,
+          "wrong_shown": 1
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 52,
+          "wrong_shown": 5
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 1,
+          "wrong_shown": 0
+        }
+      ]
+    },
+    {
+      "threshold": 0.75,
+      "total": 369,
+      "shown": 196,
+      "correct_shown": 186,
+      "wrong_shown": 10,
+      "hidden": 173,
+      "coverage": 0.5311653116531165,
+      "accuracy_among_shown": 0.9489795918367347,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 15,
+          "wrong_shown_as_class": 0,
+          "class_support": 35,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.42857142857142855
+        },
+        "HookCut": {
+          "shown_as_class": 53,
+          "wrong_shown_as_class": 8,
+          "class_support": 68,
+          "precision_among_shown": 0.8490566037735849,
+          "recall_with_hiding": 0.6617647058823529
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 4,
+          "wrong_shown_as_class": 2,
+          "class_support": 26,
+          "precision_among_shown": 0.5,
+          "recall_with_hiding": 0.07692307692307693
+        },
+        "PanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 18,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 57,
+          "wrong_shown_as_class": 0,
+          "class_support": 115,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.4956521739130435
+        },
+        "UseClipper": {
+          "shown_as_class": 67,
+          "wrong_shown_as_class": 0,
+          "class_support": 69,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.9710144927536232
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 68,
+          "wrong_shown": 8
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 52,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 31,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 44,
+          "wrong_shown": 2
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 1,
+          "wrong_shown": 0
+        }
+      ]
+    },
+    {
+      "threshold": 0.8,
+      "total": 369,
+      "shown": 167,
+      "correct_shown": 159,
+      "wrong_shown": 8,
+      "hidden": 202,
+      "coverage": 0.45257452574525747,
+      "accuracy_among_shown": 0.9520958083832335,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 13,
+          "wrong_shown_as_class": 0,
+          "class_support": 35,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.37142857142857144
+        },
+        "HookCut": {
+          "shown_as_class": 44,
+          "wrong_shown_as_class": 8,
+          "class_support": 68,
+          "precision_among_shown": 0.8181818181818182,
+          "recall_with_hiding": 0.5294117647058824
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 1,
+          "wrong_shown_as_class": 0,
+          "class_support": 26,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.038461538461538464
+        },
+        "PanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 18,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 44,
+          "wrong_shown_as_class": 0,
+          "class_support": 115,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.3826086956521739
+        },
+        "UseClipper": {
+          "shown_as_class": 65,
+          "wrong_shown_as_class": 0,
+          "class_support": 69,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.9420289855072463
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 66,
+          "wrong_shown": 8
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 50,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 22,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 29,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 0,
+          "wrong_shown": 0
+        }
+      ]
+    },
+    {
+      "threshold": 0.85,
+      "total": 369,
+      "shown": 147,
+      "correct_shown": 140,
+      "wrong_shown": 7,
+      "hidden": 222,
+      "coverage": 0.3983739837398374,
+      "accuracy_among_shown": 0.9523809523809523,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 10,
+          "wrong_shown_as_class": 0,
+          "class_support": 35,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.2857142857142857
+        },
+        "HookCut": {
+          "shown_as_class": 39,
+          "wrong_shown_as_class": 7,
+          "class_support": 68,
+          "precision_among_shown": 0.8205128205128205,
+          "recall_with_hiding": 0.47058823529411764
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 26,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "PanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 18,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 35,
+          "wrong_shown_as_class": 0,
+          "class_support": 115,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.30434782608695654
+        },
+        "UseClipper": {
+          "shown_as_class": 63,
+          "wrong_shown_as_class": 0,
+          "class_support": 69,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.9130434782608695
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 61,
+          "wrong_shown": 7
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 46,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 17,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 23,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 0,
+          "wrong_shown": 0
+        }
+      ]
+    },
+    {
+      "threshold": 0.9,
+      "total": 369,
+      "shown": 101,
+      "correct_shown": 94,
+      "wrong_shown": 7,
+      "hidden": 268,
+      "coverage": 0.27371273712737126,
+      "accuracy_among_shown": 0.9306930693069307,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 6,
+          "wrong_shown_as_class": 0,
+          "class_support": 35,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.17142857142857143
+        },
+        "HookCut": {
+          "shown_as_class": 27,
+          "wrong_shown_as_class": 7,
+          "class_support": 68,
+          "precision_among_shown": 0.7407407407407407,
+          "recall_with_hiding": 0.29411764705882354
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 26,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "PanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 18,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 22,
+          "wrong_shown_as_class": 0,
+          "class_support": 115,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.19130434782608696
+        },
+        "UseClipper": {
+          "shown_as_class": 46,
+          "wrong_shown_as_class": 0,
+          "class_support": 69,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.6666666666666666
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 46,
+          "wrong_shown": 7
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 34,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 9,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 12,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 0,
+          "wrong_shown": 0
+        }
+      ]
+    },
+    {
+      "threshold": 0.95,
+      "total": 369,
+      "shown": 41,
+      "correct_shown": 35,
+      "wrong_shown": 6,
+      "hidden": 328,
+      "coverage": 0.1111111111111111,
+      "accuracy_among_shown": 0.8536585365853658,
+      "per_class": {
+        "AbdominalEntry": {
+          "shown_as_class": 2,
+          "wrong_shown_as_class": 0,
+          "class_support": 35,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.05714285714285714
+        },
+        "HookCut": {
+          "shown_as_class": 15,
+          "wrong_shown_as_class": 6,
+          "class_support": 68,
+          "precision_among_shown": 0.6,
+          "recall_with_hiding": 0.1323529411764706
+        },
+        "LocPanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 38,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Needle": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 26,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "PanoView": {
+          "shown_as_class": 0,
+          "wrong_shown_as_class": 0,
+          "class_support": 18,
+          "precision_among_shown": null,
+          "recall_with_hiding": 0.0
+        },
+        "Suction": {
+          "shown_as_class": 6,
+          "wrong_shown_as_class": 0,
+          "class_support": 115,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.05217391304347826
+        },
+        "UseClipper": {
+          "shown_as_class": 18,
+          "wrong_shown_as_class": 0,
+          "class_support": 69,
+          "precision_among_shown": 1.0,
+          "recall_with_hiding": 0.2608695652173913
+        }
+      },
+      "per_patient": [
+        {
+          "patient": "403",
+          "total": 74,
+          "shown": 24,
+          "wrong_shown": 6
+        },
+        {
+          "patient": "406",
+          "total": 60,
+          "shown": 11,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "540",
+          "total": 98,
+          "shown": 3,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "729",
+          "total": 114,
+          "shown": 3,
+          "wrong_shown": 0
+        },
+        {
+          "patient": "792",
+          "total": 23,
+          "shown": 0,
+          "wrong_shown": 0
+        }
+      ]
+    }
+  ]
+}

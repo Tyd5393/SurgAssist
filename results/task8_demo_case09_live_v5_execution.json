@@ -1,0 +1,26 @@
+{
+  "command": [
+    "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\.venv\\Scripts\\python.exe",
+    "-u",
+    "-m",
+    "engine.run_live",
+    "--source",
+    "file",
+    "--path",
+    "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\demo_clips\\case09_clipping.mp4",
+    "--modules",
+    "rdv,det,cvs,general",
+    "--rate",
+    "5",
+    "--mode",
+    "live",
+    "--run-id",
+    "demo_case09_live_v5",
+    "--source-video",
+    "cholec80_video09",
+    "--source-offset-sec",
+    "1008.0"
+  ],
+  "returncode": 0,
+  "elapsed_sec": 283.07524289999856
+}

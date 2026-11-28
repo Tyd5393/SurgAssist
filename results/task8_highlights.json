@@ -1,0 +1,59 @@
+{
+  "path": "C:\\Users\\22091\\Desktop\\surgassist_demo_highlights.mp4",
+  "frames": 3750,
+  "fps": 25,
+  "duration_sec": 150.0,
+  "size": [
+    1920,
+    1080
+  ],
+  "codec": "h264_mf",
+  "bytes": 138937080,
+  "parts": [
+    {
+      "title": "1. Live instruments and actions",
+      "source": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5\\overlay.mp4",
+      "start_sec": 0,
+      "duration_sec": 30,
+      "title_sec": 2
+    },
+    {
+      "title": "2. Clip review prompt",
+      "source": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5\\overlay.mp4",
+      "start_sec": 57.760000000000005,
+      "duration_sec": 28,
+      "title_sec": 2
+    },
+    {
+      "title": "3. Safety view (CVS)",
+      "source": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5\\overlay.mp4",
+      "start_sec": 55.0,
+      "duration_sec": 25,
+      "title_sec": 2,
+      "checklist_change_included_sec": 59.16,
+      "selection_detail": "Contains the actual checklist change at59.16s (C2 becomes Not clear yet; C1 becomes Seen); no joint CVS confirmation."
+    },
+    {
+      "title": "4. General action",
+      "source": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5\\overlay.mp4",
+      "start_sec": 4.0,
+      "duration_sec": 25,
+      "title_sec": 2
+    },
+    {
+      "title": "5. Beyond gallbladder surgery",
+      "source": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\other_procedures_v5\\overlay.mp4",
+      "start_sec": 3.76,
+      "duration_sec": 20,
+      "title_sec": 2
+    },
+    {
+      "title": "6. Live OR mode",
+      "source": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_live_v5\\overlay.mp4",
+      "start_sec": 63,
+      "duration_sec": 10,
+      "title_sec": 2
+    }
+  ],
+  "selection": "first event/first display, never accuracy; CVS bars/checklist change is not a simultaneous confirmation"
+}

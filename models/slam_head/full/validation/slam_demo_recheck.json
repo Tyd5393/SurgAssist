@@ -1,0 +1,54 @@
+[
+  {
+    "demo_file": "01_gallbladder_clip_applier.mp4",
+    "source_file": "403/Clip_P403_V003_C2_UseClipper_part2.mp4",
+    "dataset_split": "val",
+    "procedure": "Cholecystectomy",
+    "ground_truth": "UseClipper",
+    "prediction": "UseClipper",
+    "softmax_score": 0.9811994945101731,
+    "display_at_0_60": true,
+    "max_probability_delta_from_scnet": 4.510173123861705e-09,
+    "compute_seconds_cpu": 3.452289199922234,
+    "sha256": "26a0412c259c0a03fdd4ed016b8e6aa2598276a6457037e2f50a7245ea67d81f"
+  },
+  {
+    "demo_file": "02_appendectomy_suction.mp4",
+    "source_file": "729/Clip_P729_V003_C1_Suction_part8.mp4",
+    "dataset_split": "val",
+    "procedure": "Appendectomy",
+    "ground_truth": "Suction",
+    "prediction": "Suction",
+    "softmax_score": 0.9643497762655162,
+    "display_at_0_60": true,
+    "max_probability_delta_from_scnet": 4.3734483812229996e-08,
+    "compute_seconds_cpu": 3.02546309994068,
+    "sha256": "e32a2bfa1324590d9aaa982630acf7540d708e7c9286ddce59768442d6087300"
+  },
+  {
+    "demo_file": "03_withheld_low_confidence.mp4",
+    "source_file": "729/Clip_P729_V003_C2_LocPanoView_part8.mp4",
+    "dataset_split": "val",
+    "procedure": "Appendectomy",
+    "ground_truth": "LocPanoView",
+    "prediction": "LocPanoView",
+    "softmax_score": 0.5601086211824056,
+    "display_at_0_60": false,
+    "max_probability_delta_from_scnet": 1.026993461522574e-07,
+    "compute_seconds_cpu": 2.9436432999791577,
+    "sha256": "eb5b568c60f899f1437ef59c88cea72ca99b042123f82796abb3d7d304195b63"
+  },
+  {
+    "demo_file": "04_high_confidence_failure.mp4",
+    "source_file": "403/Clip_P403_V003_C10_Suction_part1.mp4",
+    "dataset_split": "val",
+    "procedure": "Cholecystectomy",
+    "ground_truth": "Suction",
+    "prediction": "HookCut",
+    "softmax_score": 0.9850078378632642,
+    "display_at_0_60": true,
+    "max_probability_delta_from_scnet": 7.863264150920202e-09,
+    "compute_seconds_cpu": 3.0246114999754354,
+    "sha256": "ab6eb2161bbcbadfe80ec5512561aa286426c2fc7d9dcefcb6be2592e4400e00"
+  }
+]

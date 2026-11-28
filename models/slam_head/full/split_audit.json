@@ -1,0 +1,52 @@
+{
+  "official_patient_overlap": {
+    "train_val": 34,
+    "train_test": 34,
+    "val_test": 34
+  },
+  "method": "seed-0 patient-level 24/5/5",
+  "seed": 0,
+  "draw": 3,
+  "procedure_mapping": "Unique exact seven-class count matches between the release and Table 3. Nonmatches remain unknown.",
+  "procedure_matched_patients": 32,
+  "procedure_unmatched_patients": [
+    "956",
+    "978"
+  ],
+  "procedure_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12103523/#Tab3",
+  "sets": {
+    "train": {
+      "patients": 24,
+      "clips": 3198,
+      "procedures": {
+        "Cholecystectomy": 12,
+        "Radical Resection of Rectal Cancer": 1,
+        "Cholecystectomy with Appendectomy": 2,
+        "unknown": 2,
+        "Radical Resection of Sigmoid Colon Cancer": 1,
+        "Appendectomy": 2,
+        "Sigmoid Colectomy": 1,
+        "Splenectomy": 1,
+        "Resection of Gastric Stromal Tumor": 1,
+        "VATS for Lung Surgery": 1
+      }
+    },
+    "val": {
+      "patients": 5,
+      "clips": 369,
+      "procedures": {
+        "Cholecystectomy": 3,
+        "Appendectomy": 2
+      }
+    },
+    "test": {
+      "patients": 5,
+      "clips": 530,
+      "procedures": {
+        "Cholecystectomy": 3,
+        "Abdominal Wall Hernia Repair": 1,
+        "Resection of Gastric Stromal Tumor": 1
+      }
+    }
+  }
+}

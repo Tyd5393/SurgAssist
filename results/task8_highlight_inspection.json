@@ -1,0 +1,13 @@
+{
+  "looked": true,
+  "images": [
+    "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_highlight_checks\\70s.jpg",
+    "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_highlight_checks\\122s.jpg",
+    "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_highlight_checks\\145s.jpg"
+  ],
+  "observations": [
+    "CVS checklist values readable; included transition59.16s; no joint-confirm claim.",
+    "Other-procedure error is retained and visibly labeled Mismatch, with last completed clip ID/time and separate current true label.",
+    "Live clip has readable one-line anticipatory banner, boxes without scores, no teaching card."
+  ]
+}

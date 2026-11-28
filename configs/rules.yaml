@@ -1,0 +1,53 @@
+# Historical planning placeholders below were NOT fitted. Task4 defaults are at the end.
+# Values marked TBD are filled by T05 from val-set analysis and committed with the run id.
+rule_version: review_rule_v1
+
+cvs:
+  thresholds: {C1: TBD, C2: TBD, C3: TBD}   # per-criterion, picked on val (e.g. max F1)
+  joint_min_frames: 2                        # all three above threshold at the same frames, at least this many
+  evidence_expiry_sec: TBD                   # how long achieved CVS evidence stays valid
+
+actions:
+  triplet_threshold: TBD                     # picked on val by eye + SLAM check (T04)
+  merge_gap_sec: 3                           # join runs of the same triplet separated by <= this
+  min_duration_sec: 2                        # drop shorter runs
+
+review_trigger:
+  # Fires when a "commit" action is recognized while joint CVS evidence is missing or expired.
+  commit_triplets:                           # names must match the RDV label map (T04)
+    - [clipper, clip, cystic_duct]
+    - [clipper, clip, cystic_artery]
+    - [scissors, cut, cystic_duct]
+    - [scissors, cut, cystic_artery]
+  persistence_sec: 2
+  cooldown_sec: 30
+  message: >-
+    A clipping or cutting action on a cystic structure was recognized. Joint safety-view evidence
+    in the valid video window is insufficient; review is requested.
+  # If T05 finds that Endoscapes windows contain no commit actions, Stone decides the fallback
+  # trigger at the H8 checkpoint. Do not invent one in code.
+
+disclaimer: >-
+  Research prototype. Review hypotheses only; not a clinical injury predictor and not validated
+  against expert event labels.
+
+# Task-3 demo rule is separate from the unimplemented CVS rule above.
+demo_clip_review:
+  rule: clip_review_v1
+  procedure: cholecystectomy
+  stable_instrument: clipper
+  cooldown_sec: 30
+  wording_provisional: true
+  message: "Clipping recognized. Safety-view evidence is not available in this version; suggest reviewing."
+
+# Active task4 implementation: provisional defaults, no fitting on demo/test videos.
+demo_clip_review_v2:
+  rule: clip_review_v2
+  default_for: cholecystectomy
+  stable_instrument: clipper
+  evidence_window_sec: 60
+  cooldown_sec: 30
+  thresholds_from: configs/cvs.yaml
+  simultaneous_criteria_required: true
+  wording_provisional: true
+  unavailable_fallback: clip_review_v1

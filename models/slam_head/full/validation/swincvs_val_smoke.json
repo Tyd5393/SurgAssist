@@ -1,0 +1,54 @@
+{
+  "purpose": "Independent validation-split smoke check, stratified by label pattern; not a benchmark",
+  "model": "SwinCVS_frozen_ENDP_sd5_bestMAP.pt",
+  "weights_sha256": "970a63a60dde533c7632659e19c426a69bf87aca6b3ff507861fff5daad8ad52",
+  "dataset": "Endoscapes-CVS201 validation",
+  "val_annotation_sha256": "71ab04611210669d6a9b5ea6337094c63e64fa20391f2418f69cdc423fe3525f",
+  "split_annotated_total": 2331,
+  "device": "cpu",
+  "num_sequences": 32,
+  "num_videos": 18,
+  "frames_per_window": 5,
+  "label_patterns": {
+    "000": 4,
+    "001": 4,
+    "010": 4,
+    "011": 4,
+    "100": 4,
+    "101": 4,
+    "110": 4,
+    "111": 4
+  },
+  "threshold_checked": 0.5,
+  "descriptive_counts": {
+    "C1": {
+      "positive_labels": 16,
+      "predicted_positive": 10,
+      "true_positive": 7,
+      "false_positive": 3,
+      "false_negative": 9
+    },
+    "C2": {
+      "positive_labels": 16,
+      "predicted_positive": 4,
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_negative": 12
+    },
+    "C3": {
+      "positive_labels": 16,
+      "predicted_positive": 4,
+      "true_positive": 3,
+      "false_positive": 1,
+      "false_negative": 13
+    },
+    "all3": {
+      "positive_labels": 4,
+      "predicted_positive": 3,
+      "true_positive": 2,
+      "false_positive": 1,
+      "false_negative": 2
+    }
+  },
+  "median_decode_preprocess_inference_ms": 4302.7985
+}

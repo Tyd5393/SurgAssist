@@ -1,0 +1,134 @@
+{
+  "metrics": {
+    "n": 1799,
+    "criteria": {
+      "c1": {
+        "ap": 0.6725085320875399,
+        "tp": 335,
+        "fp": 344,
+        "fn": 88,
+        "tn": 1032,
+        "precision": 0.49337260677466865,
+        "recall": 0.7919621749408984,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.7709810874704492,
+        "threshold": 0.0909372940659523
+      },
+      "c2": {
+        "ap": 0.6188799826623022,
+        "tp": 251,
+        "fp": 427,
+        "fn": 51,
+        "tn": 1070,
+        "precision": 0.3702064896755162,
+        "recall": 0.8311258278145696,
+        "specificity": 0.7147628590514362,
+        "balanced_accuracy": 0.7729443434330029,
+        "threshold": 0.020805126056075096
+      },
+      "c3": {
+        "ap": 0.6639300910558884,
+        "tp": 407,
+        "fp": 404,
+        "fn": 94,
+        "tn": 894,
+        "precision": 0.5018495684340321,
+        "recall": 0.812375249500998,
+        "specificity": 0.6887519260400616,
+        "balanced_accuracy": 0.7505635877705299,
+        "threshold": 0.04226354509592056
+      }
+    },
+    "map": 0.6517728686019102,
+    "mean_balanced_accuracy": 0.7648296728913273,
+    "all_three_met": {
+      "tp": 115,
+      "fp": 364,
+      "fn": 21,
+      "tn": 1299,
+      "precision": 0.24008350730688935,
+      "recall": 0.8455882352941176,
+      "specificity": 0.7811184606133493,
+      "balanced_accuracy": 0.8133533479537335
+    }
+  },
+  "thresholds": {
+    "c1": 0.0909372940659523,
+    "c2": 0.020805126056075096,
+    "c3": 0.04226354509592056
+  },
+  "preprocessing": "live",
+  "scoring": {
+    "split": "test",
+    "preprocessing": "live",
+    "sequences": 1799,
+    "unique_images_encoded": 8995,
+    "batch_size": 8,
+    "fp32": true,
+    "elapsed_sec": 463.30268819999765,
+    "feature_cache": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_features_test_live.npz",
+    "checkpoint_sha256": "970a63a60dde533c7632659e19c426a69bf87aca6b3ff507861fff5daad8ad52",
+    "causal_input_check": "passed",
+    "feature_batching_note": "backbone encodes images independently in eval mode; each LSTM window uses only its five past/current images and starts afresh"
+  },
+  "test_invocations": 1,
+  "test_used_for_selection": false,
+  "secondary_metrics_at_fixed_historical_0_5": {
+    "n": 1799,
+    "criteria": {
+      "c1": {
+        "ap": 0.6725085320875399,
+        "tp": 236,
+        "fp": 100,
+        "fn": 187,
+        "tn": 1276,
+        "precision": 0.7023809523809523,
+        "recall": 0.557919621749409,
+        "specificity": 0.9273255813953488,
+        "balanced_accuracy": 0.7426226015723789,
+        "threshold": 0.5
+      },
+      "c2": {
+        "ap": 0.6188799826623022,
+        "tp": 101,
+        "fp": 29,
+        "fn": 201,
+        "tn": 1468,
+        "precision": 0.7769230769230769,
+        "recall": 0.3344370860927152,
+        "specificity": 0.9806279225116901,
+        "balanced_accuracy": 0.6575325043022027,
+        "threshold": 0.5
+      },
+      "c3": {
+        "ap": 0.6639300910558884,
+        "tp": 168,
+        "fp": 59,
+        "fn": 333,
+        "tn": 1239,
+        "precision": 0.7400881057268722,
+        "recall": 0.33532934131736525,
+        "specificity": 0.9545454545454546,
+        "balanced_accuracy": 0.6449373979314099,
+        "threshold": 0.5
+      }
+    },
+    "map": 0.6517728686019102,
+    "mean_balanced_accuracy": 0.6816975012686638,
+    "all_three_met": {
+      "tp": 41,
+      "fp": 26,
+      "fn": 95,
+      "tn": 1637,
+      "precision": 0.6119402985074627,
+      "recall": 0.3014705882352941,
+      "specificity": 0.9843656043295249,
+      "balanced_accuracy": 0.6429180962824095
+    }
+  },
+  "secondary_point_preregistered": "old0.5 cutoffs evaluated on same single predictions only for paper comparison; never selected fromtest",
+  "published_frozen_mean5seeds": {
+    "map": 0.6745,
+    "balanced_accuracy": 0.7025
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "teaching_inspected": true,
+  "live_inspected": true,
+  "method": "Opened actual final JPEG previews using view_image before and after render-only readability fixes",
+  "fixes": [
+    "Moved NOW below the top alert banner so its heading remains visible.",
+    "Drew green checkmarks as vector strokes because the font showed a missing-glyph square.",
+    "Increased and shortened the guideline paraphrase while retaining pause and bail-out context."
+  ],
+  "observations": [
+    "Both modes show a real anticipatory alert; the video is not paused.",
+    "Teaching retains scores, past evidence images and guideline/reason card.",
+    "Live hides instrument scores, general confidence, CVS probabilities and latency; pause review is disabled.",
+    "No overlap remains in NOW, goal, general block or the three CVS checklist entries.",
+    "Long one-line banners scroll inside their clipped six-second region.",
+    "No CVS-seen preview was fabricated; none occurred in the three final runs."
+  ],
+  "runtime_measurement_note": "Models/rules/predictions were not rerun for layout fixes. Original exports archived at archive/task8_layout_v1; final overlays redrawn from the same recorded outputs."
+}

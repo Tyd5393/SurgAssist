@@ -1,0 +1,133 @@
+{
+  "started_unix": 1795875289.2942703,
+  "steps": [
+    {
+      "step": "isolation",
+      "returncode": 0,
+      "seconds": 6.057517766952515,
+      "log": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_isolation_log.txt"
+    },
+    {
+      "step": "pytest",
+      "returncode": 1,
+      "seconds": 12.680697202682495,
+      "log": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_pytest_log.txt"
+    },
+    {
+      "step": "pytest_failed_contract_only",
+      "returncode": 0,
+      "seconds": 0.4635488986968994,
+      "log": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_pytest_failed_only_log.txt"
+    },
+    {
+      "step": "20s_demo",
+      "returncode": 0,
+      "seconds": 30.113106966018677,
+      "log": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_demo_log.txt",
+      "command": [
+        "C:\\Users\\22091\\Desktop\\surgassist_fresh_test\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "engine.demo",
+        "--video",
+        "C:\\Users\\22091\\Desktop\\surgassist_fresh_test\\data\\demo_clips\\case09_clipping.mp4",
+        "--max-seconds",
+        "20",
+        "--no-show",
+        "--run-id",
+        "fresh_task8_smoke",
+        "--port",
+        "18765"
+      ]
+    }
+  ],
+  "full_pytest_invocations": 1,
+  "problem": "Full suite87passed/1failed: legacy Task5 integration assertion still expected clip_review_v3/fallback identifier. Task8 intentionally replaces it with safety_task8/ANTICIPATORY. Updated this assertion to require the new real alert and missing-CVS evidence; retained all fusion/box assertions. Only this failed test was rerun.",
+  "health": {
+    "ok": true
+  },
+  "pause_api_success": true,
+  "demo_summary": {
+    "run_id": "fresh_task8_smoke",
+    "video_id": "case09_clipping",
+    "mode": "live_recorded",
+    "steps": 95,
+    "median_latency_ms": 95.0326919555664,
+    "p95_latency_ms": 167.03214645385742,
+    "dropped_frames": 404,
+    "actual_analysis_rate_hz": 4.749925188678872,
+    "elapsed_seconds": 20.0003149999975,
+    "requested_rate_hz": 5,
+    "source_fps": 25.0,
+    "error": null,
+    "procedure": "cholecystectomy",
+    "model_device": "cuda:0",
+    "display_mode": "teaching",
+    "cvs_documentation": [],
+    "phase_transitions": [],
+    "safety_alerts": [],
+    "module_latency_ms": {
+      "specialist": {
+        "count": 95,
+        "median": 22.412699996493757,
+        "p95": 67.12642000929918,
+        "max": 450.0335000047926
+      },
+      "rdv_network_preprocess": {
+        "count": 95,
+        "median": 20.18859999952838,
+        "p95": 64.94699999893783,
+        "max": 449.4141000031959
+      },
+      "boxes": {
+        "count": 95,
+        "median": 1.931099992361851,
+        "p95": 2.263389994914178,
+        "max": 6.681600003503263
+      },
+      "detector": {
+        "count": 95,
+        "median": 7.669200000236742,
+        "p95": 11.243469998589715,
+        "max": 183.1363999954192
+      },
+      "parse_rules": {
+        "count": 95,
+        "median": 0.0658999924780801,
+        "p95": 0.09154000290436666,
+        "max": 0.3902000025846064
+      },
+      "overlay_jpeg": {
+        "count": 95,
+        "median": 24.60189998964779,
+        "p95": 30.245080003805924,
+        "max": 34.59889999066945
+      },
+      "general": {
+        "count": 18,
+        "median": 205.53250000375556,
+        "p95": 219.26327500113985,
+        "max": 223.53580000344664
+      },
+      "general_result_age": {
+        "count": 18,
+        "median": 200.00000000000063,
+        "p95": 206.0000000000009,
+        "max": 240.00000000000023
+      },
+      "cvs": {
+        "count": 16,
+        "median": 74.08969999960391,
+        "p95": 218.43499999522464,
+        "max": 431.1580999928992
+      }
+    },
+    "general_head": "full",
+    "general_head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+    "general_submitted": 19,
+    "general_results_emitted": 18
+  },
+  "total_seconds_including_install": 1024.9920432567596,
+  "complete": true,
+  "finished_unix": 1795875383.0998075
+}

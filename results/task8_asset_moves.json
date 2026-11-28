@@ -1,0 +1,18 @@
+[
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\models\\surgclip",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\weights\\surgclip"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\models\\detector\\pretrained",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\weights\\detector_base"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\third_party\\rdv_runtime\\model\\cholect50_challenge.pth",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\weights\\rendezvous\\cholect50_challenge.pth"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\third_party\\swincvs\\weights\\SwinCVS_frozen_ENDP_sd5_bestMAP.pt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\weights\\swincvs\\SwinCVS_frozen_ENDP_sd5_bestMAP.pt"
+  }
+]

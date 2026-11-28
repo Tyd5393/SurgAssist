@@ -1,0 +1,4 @@
+# Provisional model-score thresholds. Not tuned on any test set.
+confidence:
+  high: 0.6
+  medium: 0.35

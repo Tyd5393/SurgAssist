@@ -1,0 +1,361 @@
+{
+  "videos": [
+    {
+      "case": 9,
+      "first_ground_truth_clipper_sec": 68.0,
+      "task4_v2_first_trigger_sec": 131.36,
+      "paired_current_run_v2_first_trigger_sec": 131.36,
+      "v3_first_trigger_sec": 67.96,
+      "v3_all_flags": [
+        {
+          "t_video": 67.96,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.7660097479820251,
+              "c2": 0.032417211681604385,
+              "c3": 0.049527574330568314
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        },
+        {
+          "t_video": 121.76,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.7660097479820251,
+              "c2": 0.12058404088020325,
+              "c3": 0.38901612162590027
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        },
+        {
+          "t_video": 179.16,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.45075827836990356,
+              "c2": 0.11642412841320038,
+              "c3": 0.5606468319892883
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        },
+        {
+          "t_video": 209.16,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.15614822506904602,
+              "c2": 0.11642412841320038,
+              "c3": 0.5606468319892883
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        }
+      ],
+      "paired_v2_all_flags": [
+        {
+          "t_video": 131.36,
+          "type": "review",
+          "rule": "clip_review_v2",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.624957799911499,
+              "c2": 0.12058404088020325,
+              "c3": 0.38901612162590027
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          }
+        },
+        {
+          "t_video": 180.16,
+          "type": "review",
+          "rule": "clip_review_v2",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.45075827836990356,
+              "c2": 0.11642412841320038,
+              "c3": 0.5606468319892883
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          }
+        }
+      ],
+      "change_decision": "Switch to fused presence explicitly proposed after Task4Case09delay; not a pristine prospective design",
+      "causal_fusion_and_replayed_rule_flags_match": true,
+      "detector_rows_with_boxes": 1024
+    },
+    {
+      "case": 7,
+      "first_ground_truth_clipper_sec": 66.0,
+      "task4_v2_first_trigger_sec": 67.16,
+      "paired_current_run_v2_first_trigger_sec": 67.16,
+      "v3_first_trigger_sec": 66.56,
+      "v3_all_flags": [
+        {
+          "t_video": 66.56,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.2937662601470947,
+              "c3": 0.48493218421936035
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        },
+        {
+          "t_video": 96.56,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.34533852338790894,
+              "c3": 0.48493218421936035
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        },
+        {
+          "t_video": 126.56,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.42769190669059753,
+              "c2": 0.34533852338790894,
+              "c3": 0.43616101145744324
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        },
+        {
+          "t_video": 156.6,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.42769190669059753,
+              "c2": 0.19135893881320953,
+              "c3": 0.27632540464401245
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        },
+        {
+          "t_video": 204.76,
+          "type": "review",
+          "rule": "clip_review_v3",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.1745447814464569,
+              "c2": 0.11136937886476517,
+              "c3": 0.3778151273727417
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          },
+          "trigger": "rdv_and_detector_stable_clipper_presence"
+        }
+      ],
+      "paired_v2_all_flags": [
+        {
+          "t_video": 67.16,
+          "type": "review",
+          "rule": "clip_review_v2",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.3219255208969116,
+              "c3": 0.48493218421936035
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          }
+        },
+        {
+          "t_video": 97.16,
+          "type": "review",
+          "rule": "clip_review_v2",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.34533852338790894,
+              "c3": 0.48493218421936035
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          }
+        },
+        {
+          "t_video": 127.16,
+          "type": "review",
+          "rule": "clip_review_v2",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.42769190669059753,
+              "c2": 0.34533852338790894,
+              "c3": 0.43616101145744324
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          }
+        },
+        {
+          "t_video": 157.2,
+          "type": "review",
+          "rule": "clip_review_v2",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.42769190669059753,
+              "c2": 0.12406916171312332,
+              "c3": 0.27632540464401245
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          }
+        },
+        {
+          "t_video": 194.96,
+          "type": "review",
+          "rule": "clip_review_v2",
+          "text": "Clipping started while the safety view (CVS) was not confirmed in the last 60 s. Suggest reviewing.",
+          "evidence": {
+            "cvs_max_last_60s": {
+              "c1": 0.19658909738063812,
+              "c2": 0.11136937886476517,
+              "c3": 0.3778151273727417
+            },
+            "simultaneous_all_met": false,
+            "window_sec": 60,
+            "thresholds": {
+              "c1": 0.5,
+              "c2": 0.5,
+              "c3": 0.5
+            }
+          }
+        }
+      ],
+      "change_decision": "Switch to fused presence explicitly proposed after Task4Case09delay; not a pristine prospective design",
+      "causal_fusion_and_replayed_rule_flags_match": true,
+      "detector_rows_with_boxes": 1083
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Provisional defaults, not fitted on these unseen videos or a test split.
+presence_threshold: 0.5
+cam_fraction: 0.5
+ema_alpha: 0.5
+presence_k: 3
+presence_n: 5
+presence_m: 3

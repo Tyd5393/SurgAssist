@@ -1,0 +1,58 @@
+{
+  "head": "full",
+  "head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+  "class_order": [
+    "AbdominalEntry",
+    "HookCut",
+    "LocPanoView",
+    "Needle",
+    "PanoView",
+    "Suction",
+    "UseClipper"
+  ],
+  "partner_formula_max_difference": 0.0,
+  "selective_tau": 0.6,
+  "tau_basis": "VAL-only: maximize coverage on partner threshold grid at >=92% accuracy among shown; results/task8_slam_selective_validation.json; retains initial fallback0.60",
+  "preprocess_difference_from_task6": "same temporal mean and FP32 L2 features; full partner classifier consumes FP32 normalized x directly, rather than pilot double renormalization",
+  "strict_model_check": "passed",
+  "sample": {
+    "model": "surgclip_b_slam_head_v1",
+    "head": "full",
+    "head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+    "checkpoint_sha256": "a6d33c4550f5876bd5494bc1fc7513b0fec9b61a4c82faf3fa9722845008bcf6",
+    "action": "HookCut",
+    "label_plain": "Hook cutting",
+    "prob": 0.6983446324873583,
+    "zero_shot_action": "HookCut",
+    "stable": null,
+    "stable_label_plain": null,
+    "stable_prob": null,
+    "t_scored": null,
+    "status": "ready",
+    "display_label_plain": "-",
+    "display_visible": false,
+    "display_tau": 0.6,
+    "training_note": "trained by us on SLAM (4,097 clips, 24 training patients)",
+    "action_probs": {
+      "AbdominalEntry": 0.01814264303148959,
+      "HookCut": 0.6983446324873583,
+      "LocPanoView": 0.07512546563975919,
+      "Needle": 0.004746369740120798,
+      "PanoView": 0.020424208976513175,
+      "Suction": 0.1365491734603689,
+      "UseClipper": 0.0466675066643896
+    },
+    "zero_shot_probs": {
+      "AbdominalEntry": 0.15469194948673248,
+      "HookCut": 0.16489839553833008,
+      "LocPanoView": 0.15349817276000977,
+      "Needle": 0.13365226984024048,
+      "PanoView": 0.1329784244298935,
+      "Suction": 0.13514448702335358,
+      "UseClipper": 0.12513630092144012
+    },
+    "action_stable": null
+  },
+  "initial_tau_basis": "predeclared fallback: neither VAL predictions nor local VAL clips available",
+  "validation_audit": "results/task8_slam_selective_validation.json"
+}

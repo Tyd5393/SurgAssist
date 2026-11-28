@@ -1,0 +1,335 @@
+{
+  "videos": [
+    {
+      "case": 9,
+      "run": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5",
+      "n_annotation_seconds": 272,
+      "methods": {
+        "rdv": {
+          "grasper": {
+            "tp": 188,
+            "fp": 19,
+            "fn": 4,
+            "support": 192,
+            "precision": 0.9082125603864735,
+            "recall": 0.9791666666666666,
+            "f1": 0.9423558897243107
+          },
+          "bipolar": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0.0
+          },
+          "hook": {
+            "tp": 69,
+            "fp": 1,
+            "fn": 6,
+            "support": 75,
+            "precision": 0.9857142857142858,
+            "recall": 0.92,
+            "f1": 0.9517241379310345
+          },
+          "scissors": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 17,
+            "support": 27,
+            "precision": 1.0,
+            "recall": 0.37037037037037035,
+            "f1": 0.5405405405405406
+          },
+          "clipper": {
+            "tp": 68,
+            "fp": 0,
+            "fn": 4,
+            "support": 72,
+            "precision": 1.0,
+            "recall": 0.9444444444444444,
+            "f1": 0.9714285714285714
+          },
+          "irrigator": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "detector": {
+          "grasper": {
+            "tp": 102,
+            "fp": 4,
+            "fn": 90,
+            "support": 192,
+            "precision": 0.9622641509433962,
+            "recall": 0.53125,
+            "f1": 0.6845637583892618
+          },
+          "bipolar": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          "hook": {
+            "tp": 65,
+            "fp": 8,
+            "fn": 10,
+            "support": 75,
+            "precision": 0.8904109589041096,
+            "recall": 0.8666666666666667,
+            "f1": 0.8783783783783784
+          },
+          "scissors": {
+            "tp": 18,
+            "fp": 2,
+            "fn": 9,
+            "support": 27,
+            "precision": 0.9,
+            "recall": 0.6666666666666666,
+            "f1": 0.7659574468085106
+          },
+          "clipper": {
+            "tp": 65,
+            "fp": 1,
+            "fn": 7,
+            "support": 72,
+            "precision": 0.9848484848484849,
+            "recall": 0.9027777777777778,
+            "f1": 0.9420289855072463
+          },
+          "irrigator": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          "specimen_bag": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "fused": {
+          "clipper": {
+            "tp": 63,
+            "fp": 0,
+            "fn": 9,
+            "support": 72,
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333333333333333
+          }
+        }
+      },
+      "macro_f1_common_six": {
+        "rdv": 0.5676748566040762,
+        "detector": 0.5451547615138995
+      },
+      "macro_f1_supported": {
+        "rdv": 0.8515122849061143,
+        "detector": 0.8177321422708492
+      },
+      "clipper_false_positives": {
+        "rdv": {
+          "all_seconds": [],
+          "near_switch_seconds": []
+        },
+        "detector": {
+          "all_seconds": [
+            229.0
+          ],
+          "near_switch_seconds": []
+        },
+        "fused": {
+          "all_seconds": [],
+          "near_switch_seconds": []
+        }
+      }
+    },
+    {
+      "case": 7,
+      "run": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case07_v5",
+      "n_annotation_seconds": 360,
+      "methods": {
+        "rdv": {
+          "grasper": {
+            "tp": 95,
+            "fp": 90,
+            "fn": 14,
+            "support": 109,
+            "precision": 0.5135135135135135,
+            "recall": 0.8715596330275229,
+            "f1": 0.6462585034013606
+          },
+          "bipolar": {
+            "tp": 27,
+            "fp": 1,
+            "fn": 1,
+            "support": 28,
+            "precision": 0.9642857142857143,
+            "recall": 0.9642857142857143,
+            "f1": 0.9642857142857143
+          },
+          "hook": {
+            "tp": 52,
+            "fp": 17,
+            "fn": 2,
+            "support": 54,
+            "precision": 0.7536231884057971,
+            "recall": 0.9629629629629629,
+            "f1": 0.8455284552845529
+          },
+          "scissors": {
+            "tp": 30,
+            "fp": 5,
+            "fn": 14,
+            "support": 44,
+            "precision": 0.8571428571428571,
+            "recall": 0.6818181818181818,
+            "f1": 0.759493670886076
+          },
+          "clipper": {
+            "tp": 81,
+            "fp": 1,
+            "fn": 20,
+            "support": 101,
+            "precision": 0.9878048780487805,
+            "recall": 0.801980198019802,
+            "f1": 0.8852459016393442
+          },
+          "irrigator": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "detector": {
+          "grasper": {
+            "tp": 69,
+            "fp": 15,
+            "fn": 40,
+            "support": 109,
+            "precision": 0.8214285714285714,
+            "recall": 0.6330275229357798,
+            "f1": 0.7150259067357513
+          },
+          "bipolar": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 7,
+            "support": 28,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "hook": {
+            "tp": 51,
+            "fp": 0,
+            "fn": 3,
+            "support": 54,
+            "precision": 1.0,
+            "recall": 0.9444444444444444,
+            "f1": 0.9714285714285714
+          },
+          "scissors": {
+            "tp": 22,
+            "fp": 1,
+            "fn": 22,
+            "support": 44,
+            "precision": 0.9565217391304348,
+            "recall": 0.5,
+            "f1": 0.6567164179104478
+          },
+          "clipper": {
+            "tp": 73,
+            "fp": 0,
+            "fn": 28,
+            "support": 101,
+            "precision": 1.0,
+            "recall": 0.7227722772277227,
+            "f1": 0.8390804597701149
+          },
+          "irrigator": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          },
+          "specimen_bag": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "fused": {
+          "clipper": {
+            "tp": 71,
+            "fp": 0,
+            "fn": 30,
+            "support": 101,
+            "precision": 1.0,
+            "recall": 0.7029702970297029,
+            "f1": 0.8255813953488372
+          }
+        }
+      },
+      "macro_f1_common_six": {
+        "rdv": 0.6834687075828413,
+        "detector": 0.6732323688312905
+      },
+      "macro_f1_supported": {
+        "rdv": 0.8201624490994096,
+        "detector": 0.8078788425975485
+      },
+      "clipper_false_positives": {
+        "rdv": {
+          "all_seconds": [
+            216.0
+          ],
+          "near_switch_seconds": [
+            216.0
+          ]
+        },
+        "detector": {
+          "all_seconds": [],
+          "near_switch_seconds": []
+        },
+        "fused": {
+          "all_seconds": [],
+          "near_switch_seconds": []
+        }
+      }
+    }
+  ],
+  "sampling": "Latest completed row at or before each 1Hz GT annotation; six-class macro uses zero for absent classes. No neural inference/no tuning.",
+  "near_switch": "Union of inclusive +/-3 seconds around any change in full seven-tool GT set, segment-start excluded.",
+  "caveat": "Two short unseen segments, not an independent benchmark; RDV-trained identities excluded according to Task4 audit."
+}

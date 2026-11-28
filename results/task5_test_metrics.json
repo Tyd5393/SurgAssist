@@ -1,0 +1,63 @@
+{
+  "map50": 0.5849026303561409,
+  "map50_95": 0.2902486080577023,
+  "per_class": {
+    "0": {
+      "name": "Grasper",
+      "ap50": 0.7811680575135618,
+      "ap50_95": 0.4331451560010987,
+      "precision_at_validation_confidence": 0.5555010962114436,
+      "recall_at_validation_confidence": 0.8248673236203102
+    },
+    "1": {
+      "name": "Bipolar",
+      "ap50": 0.38239432965852976,
+      "ap50_95": 0.1509065229831254,
+      "precision_at_validation_confidence": 1.0,
+      "recall_at_validation_confidence": 0.27799092385105717
+    },
+    "2": {
+      "name": "Hook",
+      "ap50": 0.7514483549195252,
+      "ap50_95": 0.358509729964593,
+      "precision_at_validation_confidence": 0.7117323605793444,
+      "recall_at_validation_confidence": 0.6923076923076923
+    },
+    "3": {
+      "name": "Scissors",
+      "ap50": 0.498364251847224,
+      "ap50_95": 0.20617263870605074,
+      "precision_at_validation_confidence": 0.6372417271024255,
+      "recall_at_validation_confidence": 0.36363636363636365
+    },
+    "4": {
+      "name": "Clipper",
+      "ap50": 0.634054347963532,
+      "ap50_95": 0.31893164713717803,
+      "precision_at_validation_confidence": 0.6692818361216597,
+      "recall_at_validation_confidence": 0.22727272727272727
+    },
+    "5": {
+      "name": "Irrigator",
+      "ap50": 0.3575926381561846,
+      "ap50_95": 0.16359617167273346,
+      "precision_at_validation_confidence": 0.4918092796839764,
+      "recall_at_validation_confidence": 0.3418596136900858
+    },
+    "6": {
+      "name": "SpecimenBag",
+      "ap50": 0.6892964324344287,
+      "ap50_95": 0.40047838993913637,
+      "precision_at_validation_confidence": 0.7306795784387337,
+      "recall_at_validation_confidence": 0.5333333333333333
+    }
+  },
+  "reported_precision_recall_policy": "read confidence curves at frozen validation-selected operating point; do not use test-max-F1 summary",
+  "confidence": 0.3683683683683684,
+  "nms_iou": 0.5,
+  "weights_sha256": "cc047ac8b18b8db2a3390e35b3789b42c84db3f45b83fba11ea6b18ac9f47a60",
+  "invocations": 1,
+  "test_videos": [
+    "v07"
+  ]
+}

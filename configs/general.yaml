@@ -1,0 +1,10 @@
+model: SurgCLIP-B
+head_selection: full_if_present_else_pilot
+selective_display:
+  threshold: 0.6
+  selection: 'VAL-only: maximize coverage on partner threshold grid at >=92% accuracy
+    among shown; results/task8_slam_selective_validation.json; retains initial fallback0.60'
+  merge_names_only: true
+window_seconds: 1.2
+sampled_frames: 16
+rate_hz: 1.0

@@ -1,0 +1,854 @@
+[
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\00_check_env.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\00_check_env.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\01_check_network.sh",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\01_check_network.sh"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\02_download.sh",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\02_download.sh"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\03_remote_zip.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\03_remote_zip.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\04_unpack.sh",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\04_unpack.sh"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\05_cholec80_kaggle.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\05_cholec80_kaggle.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\06_complete_cholec80.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\06_complete_cholec80.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\archive_v1",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\archive_v1"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\bench_latency.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\bench_latency.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\check_live_run.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\check_live_run.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\download_cholec80_case.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\download_cholec80_case.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\mock_app.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\mock_app.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\resumable_archive.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\resumable_archive.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_compare.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_compare.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_downloads.ps1",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_downloads.ps1"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_fetch.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_fetch.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_overnight_downloads.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_overnight_downloads.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_prepare.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_prepare.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_reproduce.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_reproduce.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_validate_live.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_validate_live.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task2_write_report.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task2_write_report.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_artifact_index.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_artifact_index.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_case03_control.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_case03_control.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_finish_downloads.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_finish_downloads.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_packages.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_packages.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_validate.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_validate.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_verify_completed.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_verify_completed.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_wait_downloads.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_wait_downloads.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task3_write_report.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task3_write_report.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_analyze.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_analyze.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_endoscapes_probe.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_endoscapes_probe.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_finalize.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_finalize.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_finish_media.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_finish_media.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_package.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_package.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_preview.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_preview.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_probe_cvs.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_probe_cvs.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_run_demos.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_run_demos.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_segments.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_segments.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_verify.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_verify.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task4_write_report.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task4_write_report.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_after_training.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_after_training.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_analyze_live.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_analyze_live.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_compare.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_compare.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_gpu_witness.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_gpu_witness.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_package.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_package.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_prepare_data.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_prepare_data.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_setup.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_setup.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_train.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_train.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_verify.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_verify.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task5_write_report.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task5_write_report.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_after_weights.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_after_weights.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_analyze.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_analyze.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_finalize.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_finalize.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_package.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_package.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_probe.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_probe.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_resume.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_resume.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_setup.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_setup.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_verify.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_verify.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task6_write_report.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task6_write_report.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_after_validation.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_after_validation.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_analyze_live.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_analyze_live.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_extract.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_extract.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_finalize_artifacts.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_finalize_artifacts.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_metrics.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_metrics.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_package.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_package.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_prepare.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_prepare.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_prepare_full.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_prepare_full.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_replay.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_replay.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_score.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_score.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_verify.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_verify.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task7_write_report.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task7_write_report.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_after_other_download.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_after_other_download.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_before_after.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_before_after.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_final_runs.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_final_runs.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_full_head_check.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_full_head_check.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_highlights.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_highlights.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_other_download.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_other_download.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_other_prepare.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_other_prepare.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\task8_render_layout.py",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\task8_render_layout.py"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\scripts\\__pycache__",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\scripts\\__pycache__"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\third_party",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\third_party"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\app",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\app"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\schemas",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\schemas"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\submission",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\submission"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\tasks",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\tasks"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\webapp",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\webapp"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\codex_prompts",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\codex_prompts"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\.aris",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\.aris"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\assets_manifest.json",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\assets_manifest.json"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\endoscapes_download_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\endoscapes_download_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task2_reproduction_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task2_reproduction_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task3_completed_07_09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task3_completed_07_09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task3_packages_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task3_packages_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task3_validation_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task3_validation_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_camera_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_camera_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_case07_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_case07_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_case09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_case09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_cvs_probe_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_cvs_probe_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_endoscapes_probe_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_endoscapes_probe_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_finalize_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_finalize_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_finish_media_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_finish_media_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_finish_media_retry_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_finish_media_retry_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_jobs_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_jobs_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_package_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_package_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_preview_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_preview_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_report_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_report_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_segments_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_segments_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_smoke_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_smoke_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task4_verify_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task4_verify_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_actual_tests_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_actual_tests_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_after_training_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_after_training_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_analyze_live_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_analyze_live_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_compare_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_compare_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_gpu_witness_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_gpu_witness_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_gpu_witness_retry_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_gpu_witness_retry_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_live_case07_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_live_case07_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_live_case09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_live_case09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_m2cai_download_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_m2cai_download_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_package_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_package_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_prepare_data_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_prepare_data_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_prepare_data_retry_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_prepare_data_retry_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_render_case07_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_render_case07_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_render_case09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_render_case09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_report_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_report_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_select_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_select_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_setup_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_setup_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_smoke_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_smoke_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_test_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_test_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_training_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_training_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task5_verify_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task5_verify_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_after_weights_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_after_weights_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_analyze_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_analyze_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_api_final_pytest_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_api_final_pytest_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_finalize_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_finalize_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_final_pytest_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_final_pytest_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_gpu_probe_final_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_gpu_probe_final_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_gpu_probe_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_gpu_probe_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_gpu_probe_retry1_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_gpu_probe_retry1_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_gpu_probe_retry2_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_gpu_probe_retry2_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_initial_pytest_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_initial_pytest_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_live_case07_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_live_case07_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_live_case09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_live_case09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_package_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_package_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_pooling_pytest_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_pooling_pytest_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_render_case07_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_render_case07_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_render_case09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_render_case09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_resume_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_resume_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_setup_final_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_setup_final_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_setup_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_setup_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_smoke_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_smoke_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_transformers_compat_install_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_transformers_compat_install_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_verify_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_verify_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_weights_download_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_weights_download_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task6_weights_download_retry1_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task6_weights_download_retry1_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_after_validation_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_after_validation_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_analyze_live_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_analyze_live_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_extraction_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_extraction_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_extraction_retry2_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_extraction_retry2_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_extraction_retry_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_extraction_retry_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_finalize_artifacts_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_finalize_artifacts_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_final_pytest_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_final_pytest_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_live_case07_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_live_case07_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_live_case09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_live_case09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_old_score_replay_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_old_score_replay_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_package_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_package_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_prepare_full_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_prepare_full_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_prepare_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_prepare_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_render_case07_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_render_case07_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_render_case09_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_render_case09_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_single_test_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_single_test_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_smoke_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_smoke_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_val_score_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_val_score_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task7_verify_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task7_verify_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_after_other_download_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_after_other_download_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_before_after_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_before_after_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_before_after_retry1_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_before_after_retry1_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_cvs_operating_points_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_cvs_operating_points_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_demo_case07_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_demo_case07_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_demo_case09_live_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_demo_case09_live_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_demo_case09_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_demo_case09_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_evaluate_live_layout_retry_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_evaluate_live_layout_retry_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_evaluate_live_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_evaluate_live_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_final_runs_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_final_runs_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_full_head_check_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_full_head_check_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_highlights_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_highlights_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_other_download_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_other_download_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_other_live_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_other_live_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_other_prepare_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_other_prepare_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_render_demo_case07_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_render_demo_case07_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_render_demo_case09_live_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_render_demo_case09_live_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_render_demo_case09_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_render_demo_case09_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_render_layout_demo_case07_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_render_layout_demo_case07_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_render_layout_demo_case09_live_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_render_layout_demo_case09_live_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_render_layout_demo_case09_v5_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_render_layout_demo_case09_v5_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_render_layout_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_render_layout_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_safety_smoke_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_safety_smoke_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_slam_labels_fetch_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_slam_labels_fetch_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_switch_case13_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_switch_case13_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_vendor_install_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_vendor_install_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\docs\\PLAN.md",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\docs\\PLAN.md"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\docs\\SCNET_GUIDE.md",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\docs\\SCNET_GUIDE.md"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\docs\\archive_v1",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_legacy\\docs\\archive_v1"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_cuda_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_cuda_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_demo_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_demo_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_driver_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_driver_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_isolation_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_isolation_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_pytest_failed_only_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_pytest_failed_only_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_pytest_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_pytest_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_requirements_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_requirements_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_resume_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_resume_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_venv_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_venv_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_verify_driver_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_verify_driver_log.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\results\\task8_fresh_weights_log.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\logs\\task8_fresh_weights_log.txt"
+  }
+]

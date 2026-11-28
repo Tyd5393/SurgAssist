@@ -1,0 +1,2799 @@
+{
+  "runs": [
+    {
+      "case": 9,
+      "run_id": "demo_case09_v5",
+      "mode": "teaching",
+      "summary": {
+        "run_id": "demo_case09_v5",
+        "video_id": "case09_clipping",
+        "mode": "live_recorded",
+        "steps": 1347,
+        "median_latency_ms": 100.97479820251465,
+        "p95_latency_ms": 175.03652572631836,
+        "dropped_frames": 5453,
+        "actual_analysis_rate_hz": 4.94856118698854,
+        "elapsed_seconds": 272.2003323999961,
+        "requested_rate_hz": 5.0,
+        "source_fps": 25.0,
+        "error": null,
+        "source_video": "cholec80_video09",
+        "source_offset_sec": 1008.0,
+        "procedure": "cholecystectomy",
+        "model_device": "cuda:0",
+        "display_mode": "teaching",
+        "cvs_documentation": [],
+        "phase_transitions": [
+          {
+            "name": "Clipping and cutting",
+            "since": 67.76
+          },
+          {
+            "name": "Gallbladder dissection",
+            "since": 134.96
+          }
+        ],
+        "safety_alerts": [
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "teaching",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.7660097479820251,
+                "c2": 0.028523266315460205,
+                "c3": 0.049527574330568314
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                65.16,
+                66.16,
+                67.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 67.76,
+            "evidence_frame_files": [
+              "alert_67.760_evidence_1.jpg",
+              "alert_67.760_evidence_2.jpg",
+              "alert_67.760_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              65.76,
+              66.76,
+              67.76
+            ]
+          },
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "teaching",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.7660097479820251,
+                "c2": 0.10133706778287888,
+                "c3": 0.3168694078922272
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                119.2,
+                120.2,
+                121.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 121.96,
+            "evidence_frame_files": [
+              "alert_121.960_evidence_1.jpg",
+              "alert_121.960_evidence_2.jpg",
+              "alert_121.960_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              119.96,
+              120.96,
+              121.96
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.624957799911499,
+                "c2": 0.10133706778287888,
+                "c3": 0.3168694078922272
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 79,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                129.16,
+                130.16,
+                131.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 131.36,
+            "evidence_frame_files": [
+              "alert_131.360_evidence_1.jpg",
+              "alert_131.360_evidence_2.jpg",
+              "alert_131.360_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              129.36,
+              130.36,
+              131.36
+            ]
+          },
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Confirm only two structures enter the gallbladder",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "teaching",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.3193745017051697,
+                "c2": 0.1026105135679245,
+                "c3": 0.5606468319892883
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                177.16,
+                178.16,
+                179.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 179.16,
+            "evidence_frame_files": [
+              "alert_179.160_evidence_1.jpg",
+              "alert_179.160_evidence_2.jpg",
+              "alert_179.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              177.16,
+              178.16,
+              179.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.3193745017051697,
+                "c2": 0.1026105135679245,
+                "c3": 0.5606468319892883
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 79,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                178.16,
+                179.16,
+                180.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 180.16,
+            "evidence_frame_files": [
+              "alert_180.160_evidence_1.jpg",
+              "alert_180.160_evidence_2.jpg",
+              "alert_180.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              178.16,
+              179.16,
+              180.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.17810219526290894,
+                "c2": 0.10628823935985565,
+                "c3": 0.5606468319892883
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 69,
+                "instrument": "scissors",
+                "verb": "cut",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": false,
+              "evidence_times": [
+                220.16,
+                221.16,
+                222.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 222.96,
+            "evidence_frame_files": [
+              "alert_222.960_evidence_1.jpg",
+              "alert_222.960_evidence_2.jpg",
+              "alert_222.960_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              220.96,
+              221.96,
+              222.96
+            ]
+          }
+        ],
+        "module_latency_ms": {
+          "specialist": {
+            "count": 1347,
+            "median": 23.598400002811104,
+            "p95": 69.45509999495698,
+            "max": 345.48810000706
+          },
+          "rdv_network_preprocess": {
+            "count": 1347,
+            "median": 20.745500005432405,
+            "p95": 66.78812000609469,
+            "max": 345.02390000852756
+          },
+          "boxes": {
+            "count": 1347,
+            "median": 2.0973000064259395,
+            "p95": 4.641739997896367,
+            "max": 7.5994999933755025
+          },
+          "detector": {
+            "count": 1347,
+            "median": 7.438500004354864,
+            "p95": 13.257369995699266,
+            "max": 187.66579999646638
+          },
+          "parse_rules": {
+            "count": 1347,
+            "median": 0.11330000415910035,
+            "p95": 0.1661799993598834,
+            "max": 8.71180000831373
+          },
+          "overlay_jpeg": {
+            "count": 1347,
+            "median": 26.499400002649054,
+            "p95": 35.63891000376316,
+            "max": 103.4710000094492
+          },
+          "general": {
+            "count": 271,
+            "median": 206.23389999673236,
+            "p95": 222.27974999987055,
+            "max": 255.49149999278598
+          },
+          "general_result_age": {
+            "count": 271,
+            "median": 200.00000000000284,
+            "p95": 239.99999999999665,
+            "max": 240.0000000000091
+          },
+          "cvs": {
+            "count": 268,
+            "median": 72.94374999764841,
+            "p95": 136.46053999909776,
+            "max": 439.67290000000503
+          }
+        },
+        "general_head": "full",
+        "general_head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+        "general_submitted": 271,
+        "general_results_emitted": 271
+      },
+      "phase": {
+        "frames": 6800,
+        "accuracy": 0.3573529411764706,
+        "class_order": [
+          "Preparation",
+          "Calot triangle dissection",
+          "Clipping and cutting",
+          "Gallbladder dissection",
+          "Packaging",
+          "Cleaning/coagulation",
+          "Retraction"
+        ],
+        "per_phase_recall": {
+          "Preparation": null,
+          "Calot triangle dissection": 0.0,
+          "Clipping and cutting": 0.36923076923076925,
+          "Gallbladder dissection": 1.0,
+          "Packaging": null,
+          "Cleaning/coagulation": null,
+          "Retraction": null
+        },
+        "support": [
+          0,
+          1500,
+          4550,
+          750,
+          0,
+          0,
+          0
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            194,
+            0,
+            1680,
+            2676,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            750,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "source_file": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\cholec80_case09\\phase_annotations\\video09-phase.txt",
+        "alignment": "all source frames; hold latest row t_video<=frame time; initial Preparation, no unseen prehistory"
+      },
+      "first_gt_clipper_second": 68.0,
+      "first_gt_clipping_phase_second": 60.0,
+      "alerts": [
+        {
+          "t_video": 67.76,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "teaching",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.7660097479820251,
+              "c2": 0.028523266315460205,
+              "c3": 0.049527574330568314
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              65.16,
+              66.16,
+              67.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_67.760_evidence_1.jpg",
+            "alert_67.760_evidence_2.jpg",
+            "alert_67.760_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            65.76,
+            66.76,
+            67.76
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": -0.23999999999999488
+        },
+        {
+          "t_video": 121.96,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "teaching",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.7660097479820251,
+              "c2": 0.10133706778287888,
+              "c3": 0.3168694078922272
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              119.2,
+              120.2,
+              121.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_121.960_evidence_1.jpg",
+            "alert_121.960_evidence_2.jpg",
+            "alert_121.960_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            119.96,
+            120.96,
+            121.96
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 53.959999999999994
+        },
+        {
+          "t_video": 131.36,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.624957799911499,
+              "c2": 0.10133706778287888,
+              "c3": 0.3168694078922272
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 79,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              129.16,
+              130.16,
+              131.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_131.360_evidence_1.jpg",
+            "alert_131.360_evidence_2.jpg",
+            "alert_131.360_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            129.36,
+            130.36,
+            131.36
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 63.360000000000014
+        },
+        {
+          "t_video": 179.16,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Confirm only two structures enter the gallbladder",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "teaching",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.3193745017051697,
+              "c2": 0.1026105135679245,
+              "c3": 0.5606468319892883
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              177.16,
+              178.16,
+              179.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_179.160_evidence_1.jpg",
+            "alert_179.160_evidence_2.jpg",
+            "alert_179.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            177.16,
+            178.16,
+            179.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 111.16
+        },
+        {
+          "t_video": 180.16,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.3193745017051697,
+              "c2": 0.1026105135679245,
+              "c3": 0.5606468319892883
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 79,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              178.16,
+              179.16,
+              180.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_180.160_evidence_1.jpg",
+            "alert_180.160_evidence_2.jpg",
+            "alert_180.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            178.16,
+            179.16,
+            180.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 112.16
+        },
+        {
+          "t_video": 222.96,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.17810219526290894,
+              "c2": 0.10628823935985565,
+              "c3": 0.5606468319892883
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 69,
+              "instrument": "scissors",
+              "verb": "cut",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": false,
+            "evidence_times": [
+              220.16,
+              221.16,
+              222.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_222.960_evidence_1.jpg",
+            "alert_222.960_evidence_2.jpg",
+            "alert_222.960_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            220.96,
+            221.96,
+            222.96
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 154.96
+        }
+      ],
+      "alert_counts": {
+        "ANTICIPATORY": 3,
+        "CRITICAL": 3
+      },
+      "cvs_confirm_steps": [],
+      "general_raw_action_distribution": {
+        "HookCut": 29,
+        "Suction": 83,
+        "UseClipper": 146,
+        "LocPanoView": 13
+      },
+      "general_stable_action_distribution": {
+        "unstable": 12,
+        "HookCut": 26,
+        "Suction": 71,
+        "UseClipper": 149,
+        "LocPanoView": 13
+      },
+      "general_results": 271,
+      "general_display_visible_results": 99,
+      "general_display_coverage": 0.36531365313653136,
+      "causal_and_independent_rule_replay": "passed"
+    },
+    {
+      "case": 7,
+      "run_id": "demo_case07_v5",
+      "mode": "teaching",
+      "summary": {
+        "run_id": "demo_case07_v5",
+        "video_id": "case07_clipping",
+        "mode": "live_recorded",
+        "steps": 1783,
+        "median_latency_ms": 102.07676887512207,
+        "p95_latency_ms": 175.4286766052246,
+        "dropped_frames": 7217,
+        "actual_analysis_rate_hz": 4.950020514600769,
+        "elapsed_seconds": 360.20052739999664,
+        "requested_rate_hz": 5.0,
+        "source_fps": 25.0,
+        "error": null,
+        "source_video": "cholec80_video07",
+        "source_offset_sec": 524.0,
+        "procedure": "cholecystectomy",
+        "model_device": "cuda:0",
+        "display_mode": "teaching",
+        "cvs_documentation": [],
+        "phase_transitions": [
+          {
+            "name": "Calot triangle dissection",
+            "since": 5.96
+          },
+          {
+            "name": "Clipping and cutting",
+            "since": 66.56
+          },
+          {
+            "name": "Gallbladder dissection",
+            "since": 70.36
+          }
+        ],
+        "safety_alerts": [
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "teaching",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.6115055680274963,
+                "c2": 0.2937662601470947,
+                "c3": 0.5127439498901367
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                64.16,
+                65.16,
+                66.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 66.56,
+            "evidence_frame_files": [
+              "alert_66.560_evidence_1.jpg",
+              "alert_66.560_evidence_2.jpg",
+              "alert_66.560_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              64.56,
+              65.56,
+              66.56
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.6115055680274963,
+                "c2": 0.2937662601470947,
+                "c3": 0.5127439498901367
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 79,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                65.16,
+                66.16,
+                67.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 67.16,
+            "evidence_frame_files": [
+              "alert_67.160_evidence_1.jpg",
+              "alert_67.160_evidence_2.jpg",
+              "alert_67.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              65.16,
+              66.16,
+              67.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.6115055680274963,
+                "c2": 0.2937662601470947,
+                "c3": 0.5127439498901367
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 78,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_artery"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                95.16,
+                96.16,
+                97.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 97.16,
+            "evidence_frame_files": [
+              "alert_97.160_evidence_1.jpg",
+              "alert_97.160_evidence_2.jpg",
+              "alert_97.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              95.16,
+              96.16,
+              97.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "teaching",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.6115055680274963,
+                "c2": 0.2937662601470947,
+                "c3": 0.5127439498901367
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 78,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_artery"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                106.16,
+                107.16,
+                108.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 108.96,
+            "evidence_frame_files": [
+              "alert_108.960_evidence_1.jpg",
+              "alert_108.960_evidence_2.jpg",
+              "alert_108.960_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              106.96,
+              107.96,
+              108.96
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.42769190669059753,
+                "c2": 0.2720380127429962,
+                "c3": 0.3408428728580475
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 78,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_artery"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                125.2,
+                126.16,
+                127.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 127.16,
+            "evidence_frame_files": [
+              "alert_127.160_evidence_1.jpg",
+              "alert_127.160_evidence_2.jpg",
+              "alert_127.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              124.96,
+              126.16,
+              127.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed / Confirm only two structures enter the gallbladder",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "teaching",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.42769190669059753,
+                "c2": 0.21723316609859467,
+                "c3": 0.3408428728580475
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 78,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_artery"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                153.16,
+                154.16,
+                155.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 155.16,
+            "evidence_frame_files": [
+              "alert_155.160_evidence_1.jpg",
+              "alert_155.160_evidence_2.jpg",
+              "alert_155.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              153.16,
+              154.16,
+              155.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.42769190669059753,
+                "c2": 0.20817522704601288,
+                "c3": 0.27632540464401245
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 78,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_artery"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                155.16,
+                156.16,
+                157.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 157.16,
+            "evidence_frame_files": [
+              "alert_157.160_evidence_1.jpg",
+              "alert_157.160_evidence_2.jpg",
+              "alert_157.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              155.16,
+              156.16,
+              157.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.21095062792301178,
+                "c2": 0.11965319514274597,
+                "c3": 0.35882216691970825
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 69,
+                "instrument": "scissors",
+                "verb": "cut",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": false,
+              "evidence_times": [
+                185.16,
+                186.16,
+                187.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 187.16,
+            "evidence_frame_files": [
+              "alert_187.160_evidence_1.jpg",
+              "alert_187.160_evidence_2.jpg",
+              "alert_187.160_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              185.16,
+              186.16,
+              187.16
+            ]
+          },
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed / Confirm only two structures enter the gallbladder",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "teaching",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.21095062792301178,
+                "c2": 0.11965319514274597,
+                "c3": 0.35882216691970825
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                202.16,
+                203.16,
+                204.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 204.76,
+            "evidence_frame_files": [
+              "alert_204.760_evidence_1.jpg",
+              "alert_204.760_evidence_2.jpg",
+              "alert_204.760_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              202.56,
+              203.76,
+              204.76
+            ]
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "teaching",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.23419640958309174,
+                "c2": 0.10215883702039719,
+                "c3": 0.35882216691970825
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 68,
+                "instrument": "scissors",
+                "verb": "cut",
+                "target": "cystic_artery"
+              },
+              "clipper_fused": false,
+              "evidence_times": [
+                230.16,
+                231.16,
+                232.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 232.76,
+            "evidence_frame_files": [
+              "alert_232.760_evidence_1.jpg",
+              "alert_232.760_evidence_2.jpg",
+              "alert_232.760_evidence_3.jpg"
+            ],
+            "evidence_times": [
+              230.76,
+              231.76,
+              232.76
+            ]
+          }
+        ],
+        "module_latency_ms": {
+          "specialist": {
+            "count": 1783,
+            "median": 23.097600002074614,
+            "p95": 71.82789000653425,
+            "max": 260.96540001162793
+          },
+          "rdv_network_preprocess": {
+            "count": 1783,
+            "median": 20.6668000028003,
+            "p95": 68.96025000023653,
+            "max": 260.65810000000056
+          },
+          "boxes": {
+            "count": 1783,
+            "median": 1.9767000048886985,
+            "p95": 4.1151000041281804,
+            "max": 7.3847000021487474
+          },
+          "detector": {
+            "count": 1783,
+            "median": 7.4182000098517165,
+            "p95": 13.206249992072106,
+            "max": 145.09239999460988
+          },
+          "parse_rules": {
+            "count": 1783,
+            "median": 0.1142999972216785,
+            "p95": 0.17220000154338777,
+            "max": 7.010399989667349
+          },
+          "overlay_jpeg": {
+            "count": 1783,
+            "median": 28.345200000330806,
+            "p95": 37.948880002659266,
+            "max": 55.1011999923503
+          },
+          "general": {
+            "count": 359,
+            "median": 209.86040000570938,
+            "p95": 224.8370099972817,
+            "max": 282.73819999594707
+          },
+          "general_result_age": {
+            "count": 359,
+            "median": 200.00000000000017,
+            "p95": 240.0000000000091,
+            "max": 240.0000000000091
+          },
+          "cvs": {
+            "count": 356,
+            "median": 73.14120000955882,
+            "p95": 89.11970000553993,
+            "max": 411.82239999761805
+          }
+        },
+        "general_head": "full",
+        "general_head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+        "general_submitted": 359,
+        "general_results_emitted": 359
+      },
+      "phase": {
+        "frames": 9000,
+        "accuracy": 0.1801111111111111,
+        "class_order": [
+          "Preparation",
+          "Calot triangle dissection",
+          "Clipping and cutting",
+          "Gallbladder dissection",
+          "Packaging",
+          "Cleaning/coagulation",
+          "Retraction"
+        ],
+        "per_phase_recall": {
+          "Preparation": null,
+          "Calot triangle dissection": 0.9006666666666666,
+          "Clipping and cutting": 0.012969283276450512,
+          "Gallbladder dissection": 1.0,
+          "Packaging": null,
+          "Cleaning/coagulation": null,
+          "Retraction": null
+        },
+        "support": [
+          0,
+          1500,
+          7325,
+          175,
+          0,
+          0,
+          0
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            149,
+            1351,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            164,
+            95,
+            7066,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            175,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "source_file": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\cholec80_case07\\phase_annotations\\video07-phase.txt",
+        "alignment": "all source frames; hold latest row t_video<=frame time; initial Preparation, no unseen prehistory"
+      },
+      "first_gt_clipper_second": 66.0,
+      "first_gt_clipping_phase_second": 60.0,
+      "alerts": [
+        {
+          "t_video": 66.56,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "teaching",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.2937662601470947,
+              "c3": 0.5127439498901367
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              64.16,
+              65.16,
+              66.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_66.560_evidence_1.jpg",
+            "alert_66.560_evidence_2.jpg",
+            "alert_66.560_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            64.56,
+            65.56,
+            66.56
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 0.5600000000000023
+        },
+        {
+          "t_video": 67.16,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.2937662601470947,
+              "c3": 0.5127439498901367
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 79,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              65.16,
+              66.16,
+              67.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_67.160_evidence_1.jpg",
+            "alert_67.160_evidence_2.jpg",
+            "alert_67.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            65.16,
+            66.16,
+            67.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 1.1599999999999966
+        },
+        {
+          "t_video": 97.16,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.2937662601470947,
+              "c3": 0.5127439498901367
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 78,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_artery"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              95.16,
+              96.16,
+              97.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_97.160_evidence_1.jpg",
+            "alert_97.160_evidence_2.jpg",
+            "alert_97.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            95.16,
+            96.16,
+            97.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 31.159999999999997
+        },
+        {
+          "t_video": 108.96,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "teaching",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.6115055680274963,
+              "c2": 0.2937662601470947,
+              "c3": 0.5127439498901367
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 78,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_artery"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              106.16,
+              107.16,
+              108.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_108.960_evidence_1.jpg",
+            "alert_108.960_evidence_2.jpg",
+            "alert_108.960_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            106.96,
+            107.96,
+            108.96
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 42.959999999999994
+        },
+        {
+          "t_video": 127.16,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.42769190669059753,
+              "c2": 0.2720380127429962,
+              "c3": 0.3408428728580475
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 78,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_artery"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              125.2,
+              126.16,
+              127.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_127.160_evidence_1.jpg",
+            "alert_127.160_evidence_2.jpg",
+            "alert_127.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            124.96,
+            126.16,
+            127.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 61.16
+        },
+        {
+          "t_video": 155.16,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed / Confirm only two structures enter the gallbladder",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "teaching",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.42769190669059753,
+              "c2": 0.21723316609859467,
+              "c3": 0.3408428728580475
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 78,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_artery"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              153.16,
+              154.16,
+              155.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_155.160_evidence_1.jpg",
+            "alert_155.160_evidence_2.jpg",
+            "alert_155.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            153.16,
+            154.16,
+            155.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 89.16
+        },
+        {
+          "t_video": 157.16,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.42769190669059753,
+              "c2": 0.20817522704601288,
+              "c3": 0.27632540464401245
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 78,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_artery"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              155.16,
+              156.16,
+              157.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_157.160_evidence_1.jpg",
+            "alert_157.160_evidence_2.jpg",
+            "alert_157.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            155.16,
+            156.16,
+            157.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 91.16
+        },
+        {
+          "t_video": 187.16,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.21095062792301178,
+              "c2": 0.11965319514274597,
+              "c3": 0.35882216691970825
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 69,
+              "instrument": "scissors",
+              "verb": "cut",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": false,
+            "evidence_times": [
+              185.16,
+              186.16,
+              187.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_187.160_evidence_1.jpg",
+            "alert_187.160_evidence_2.jpg",
+            "alert_187.160_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            185.16,
+            186.16,
+            187.16
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 121.16
+        },
+        {
+          "t_video": 204.76,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed / Confirm only two structures enter the gallbladder",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "teaching",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.21095062792301178,
+              "c2": 0.11965319514274597,
+              "c3": 0.35882216691970825
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              202.16,
+              203.16,
+              204.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_204.760_evidence_1.jpg",
+            "alert_204.760_evidence_2.jpg",
+            "alert_204.760_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            202.56,
+            203.76,
+            204.76
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 138.76
+        },
+        {
+          "t_video": 232.76,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "teaching",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.23419640958309174,
+              "c2": 0.10215883702039719,
+              "c3": 0.35882216691970825
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 68,
+              "instrument": "scissors",
+              "verb": "cut",
+              "target": "cystic_artery"
+            },
+            "clipper_fused": false,
+            "evidence_times": [
+              230.16,
+              231.16,
+              232.16
+            ]
+          },
+          "duration_sec": 6,
+          "evidence_frame_files": [
+            "alert_232.760_evidence_1.jpg",
+            "alert_232.760_evidence_2.jpg",
+            "alert_232.760_evidence_3.jpg"
+          ],
+          "evidence_times": [
+            230.76,
+            231.76,
+            232.76
+          ],
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 166.76
+        }
+      ],
+      "alert_counts": {
+        "ANTICIPATORY": 4,
+        "CRITICAL": 6
+      },
+      "cvs_confirm_steps": [],
+      "general_raw_action_distribution": {
+        "HookCut": 45,
+        "UseClipper": 193,
+        "Suction": 107,
+        "LocPanoView": 3,
+        "AbdominalEntry": 11
+      },
+      "general_stable_action_distribution": {
+        "unstable": 4,
+        "UseClipper": 203,
+        "HookCut": 45,
+        "Suction": 92,
+        "AbdominalEntry": 15
+      },
+      "general_results": 359,
+      "general_display_visible_results": 175,
+      "general_display_coverage": 0.48746518105849584,
+      "causal_and_independent_rule_replay": "passed"
+    },
+    {
+      "case": 9,
+      "run_id": "demo_case09_live_v5",
+      "mode": "live",
+      "summary": {
+        "run_id": "demo_case09_live_v5",
+        "video_id": "case09_clipping",
+        "mode": "live_recorded",
+        "steps": 1333,
+        "median_latency_ms": 99.67684745788574,
+        "p95_latency_ms": 175.1916885375976,
+        "dropped_frames": 5467,
+        "actual_analysis_rate_hz": 4.897130759221792,
+        "elapsed_seconds": 272.20020570000634,
+        "requested_rate_hz": 5.0,
+        "source_fps": 25.0,
+        "error": null,
+        "source_video": "cholec80_video09",
+        "source_offset_sec": 1008.0,
+        "procedure": "cholecystectomy",
+        "model_device": "cuda:0",
+        "display_mode": "live",
+        "cvs_documentation": [],
+        "phase_transitions": [
+          {
+            "name": "Clipping and cutting",
+            "since": 67.96
+          },
+          {
+            "name": "Gallbladder dissection",
+            "since": 134.96
+          }
+        ],
+        "safety_alerts": [
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "live",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.7660097479820251,
+                "c2": 0.027546074241399765,
+                "c3": 0.051368311047554016
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                65.16,
+                66.16,
+                67.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 67.96
+          },
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "live",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.7660097479820251,
+                "c2": 0.12058404088020325,
+                "c3": 0.32578685879707336
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                119.2,
+                120.16,
+                121.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 121.76
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "live",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.624957799911499,
+                "c2": 0.12058404088020325,
+                "c3": 0.32578685879707336
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 79,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                129.16,
+                130.16,
+                131.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 131.36
+          },
+          {
+            "type": "review",
+            "level": "ANTICIPATORY",
+            "rule": "safety_task8",
+            "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Confirm only two structures enter the gallbladder",
+            "trigger": "fused clipper entry or transition to Clipping and cutting",
+            "display_mode": "live",
+            "reason": "No simultaneous all-three confirm step in the preceding window",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.3703700006008148,
+                "c2": 0.11642412841320038,
+                "c3": 0.5606468319892883
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 17,
+                "instrument": "grasper",
+                "verb": "retract",
+                "target": "gallbladder"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                177.16,
+                178.2,
+                179.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 179.16
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "live",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.3703700006008148,
+                "c2": 0.11642412841320038,
+                "c3": 0.5606468319892883
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 79,
+                "instrument": "clipper",
+                "verb": "clip",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": true,
+              "evidence_times": [
+                178.2,
+                179.16,
+                180.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 180.16
+          },
+          {
+            "type": "review",
+            "level": "CRITICAL",
+            "rule": "safety_task8",
+            "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+            "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+            "display_mode": "live",
+            "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+            "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+            "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+            "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+            "evidence": {
+              "cvs_seen_last_60s": false,
+              "cvs_seen_at": null,
+              "cvs_max_last_60s": {
+                "c1": 0.16839759051799774,
+                "c2": 0.11642412841320038,
+                "c3": 0.5606468319892883
+              },
+              "confirm_thresholds": {
+                "c1": 0.44,
+                "c2": 0.44,
+                "c3": 0.44
+              },
+              "triplet_stable": {
+                "class_id": 69,
+                "instrument": "scissors",
+                "verb": "cut",
+                "target": "cystic_duct"
+              },
+              "clipper_fused": false,
+              "evidence_times": [
+                220.16,
+                221.16,
+                222.16
+              ]
+            },
+            "duration_sec": 6,
+            "t_video": 222.96
+          }
+        ],
+        "module_latency_ms": {
+          "specialist": {
+            "count": 1333,
+            "median": 23.77179999893997,
+            "p95": 70.16436000412794,
+            "max": 300.7330000109505
+          },
+          "rdv_network_preprocess": {
+            "count": 1333,
+            "median": 20.782399995368905,
+            "p95": 67.15352000901474,
+            "max": 300.4170000058366
+          },
+          "boxes": {
+            "count": 1333,
+            "median": 2.087000000756234,
+            "p95": 4.62116001290269,
+            "max": 25.0199000001885
+          },
+          "detector": {
+            "count": 1333,
+            "median": 7.5372999999672174,
+            "p95": 13.224639996769836,
+            "max": 178.03640000056475
+          },
+          "parse_rules": {
+            "count": 1333,
+            "median": 0.112599998828955,
+            "p95": 0.16469998809043318,
+            "max": 0.6579000037163496
+          },
+          "overlay_jpeg": {
+            "count": 1333,
+            "median": 24.563999992096797,
+            "p95": 32.673780000186525,
+            "max": 46.90080000727903
+          },
+          "general": {
+            "count": 271,
+            "median": 206.40069998626132,
+            "p95": 223.96809999190737,
+            "max": 272.413200000301
+          },
+          "general_result_age": {
+            "count": 271,
+            "median": 200.00000000000284,
+            "p95": 240.000000000002,
+            "max": 240.0000000000091
+          },
+          "cvs": {
+            "count": 268,
+            "median": 73.20785000047181,
+            "p95": 147.15798999750402,
+            "max": 407.18989999732
+          }
+        },
+        "general_head": "full",
+        "general_head_sha256": "7f88f9bb778582300b695dc11870eb2322838b1604df61a93542110c1bae5c37",
+        "general_submitted": 271,
+        "general_results_emitted": 271
+      },
+      "phase": {
+        "frames": 6800,
+        "accuracy": 0.35661764705882354,
+        "class_order": [
+          "Preparation",
+          "Calot triangle dissection",
+          "Clipping and cutting",
+          "Gallbladder dissection",
+          "Packaging",
+          "Cleaning/coagulation",
+          "Retraction"
+        ],
+        "per_phase_recall": {
+          "Preparation": null,
+          "Calot triangle dissection": 0.0,
+          "Clipping and cutting": 0.36813186813186816,
+          "Gallbladder dissection": 1.0,
+          "Packaging": null,
+          "Cleaning/coagulation": null,
+          "Retraction": null
+        },
+        "support": [
+          0,
+          1500,
+          4550,
+          750,
+          0,
+          0,
+          0
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1500,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            199,
+            0,
+            1675,
+            2676,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            750,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "source_file": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\cholec80_case09\\phase_annotations\\video09-phase.txt",
+        "alignment": "all source frames; hold latest row t_video<=frame time; initial Preparation, no unseen prehistory"
+      },
+      "first_gt_clipper_second": 68.0,
+      "first_gt_clipping_phase_second": 60.0,
+      "alerts": [
+        {
+          "t_video": 67.96,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "live",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.7660097479820251,
+              "c2": 0.027546074241399765,
+              "c3": 0.051368311047554016
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              65.16,
+              66.16,
+              67.16
+            ]
+          },
+          "duration_sec": 6,
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": -0.04000000000000625
+        },
+        {
+          "t_video": 121.76,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Free the lower gallbladder from the liver bed",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "live",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.7660097479820251,
+              "c2": 0.12058404088020325,
+              "c3": 0.32578685879707336
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              119.2,
+              120.16,
+              121.16
+            ]
+          },
+          "duration_sec": 6,
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 53.760000000000005
+        },
+        {
+          "t_video": 131.36,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "live",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.624957799911499,
+              "c2": 0.12058404088020325,
+              "c3": 0.32578685879707336
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 79,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              129.16,
+              130.16,
+              131.16
+            ]
+          },
+          "duration_sec": 6,
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 63.360000000000014
+        },
+        {
+          "t_video": 179.16,
+          "type": "review",
+          "level": "ANTICIPATORY",
+          "rule": "safety_task8",
+          "text": "Clip applier in view - CVS not yet seen. Before clipping: Clear the hepatocystic triangle / Confirm only two structures enter the gallbladder",
+          "trigger": "fused clipper entry or transition to Clipping and cutting",
+          "display_mode": "live",
+          "reason": "No simultaneous all-three confirm step in the preceding window",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.3703700006008148,
+              "c2": 0.11642412841320038,
+              "c3": 0.5606468319892883
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 17,
+              "instrument": "grasper",
+              "verb": "retract",
+              "target": "gallbladder"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              177.16,
+              178.2,
+              179.16
+            ]
+          },
+          "duration_sec": 6,
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 111.16
+        },
+        {
+          "t_video": 180.16,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "live",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.3703700006008148,
+              "c2": 0.11642412841320038,
+              "c3": 0.5606468319892883
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 79,
+              "instrument": "clipper",
+              "verb": "clip",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": true,
+            "evidence_times": [
+              178.2,
+              179.16,
+              180.16
+            ]
+          },
+          "duration_sec": 6,
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 112.16
+        },
+        {
+          "t_video": 222.96,
+          "type": "review",
+          "level": "CRITICAL",
+          "rule": "safety_task8",
+          "text": "Clipping/cutting without CVS seen - consider a time-out (SAGES)",
+          "trigger": "stable clipper-clip or scissors-cut on cystic duct/artery",
+          "display_mode": "live",
+          "reason": "Recognized ductal/arterial action lacks recent joint CVS model evidence",
+          "guideline": "SAGES 2020 (expert opinion, paraphrase): briefly pause to verify CVS before clipping or dividing ductal or arterial structures.",
+          "bailout_guidance": "If CVS remains unachievable and anatomy uncertain, consider an alternative strategy or bail-out with surgeon judgment.",
+          "guideline_source": "https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+          "evidence": {
+            "cvs_seen_last_60s": false,
+            "cvs_seen_at": null,
+            "cvs_max_last_60s": {
+              "c1": 0.16839759051799774,
+              "c2": 0.11642412841320038,
+              "c3": 0.5606468319892883
+            },
+            "confirm_thresholds": {
+              "c1": 0.44,
+              "c2": 0.44,
+              "c3": 0.44
+            },
+            "triplet_stable": {
+              "class_id": 69,
+              "instrument": "scissors",
+              "verb": "cut",
+              "target": "cystic_duct"
+            },
+            "clipper_fused": false,
+            "evidence_times": [
+              220.16,
+              221.16,
+              222.16
+            ]
+          },
+          "duration_sec": 6,
+          "ground_truth_phase": "Clipping and cutting",
+          "minus_first_gt_clipper_seconds": 154.96
+        }
+      ],
+      "alert_counts": {
+        "ANTICIPATORY": 3,
+        "CRITICAL": 3
+      },
+      "cvs_confirm_steps": [],
+      "general_raw_action_distribution": {
+        "HookCut": 31,
+        "Suction": 82,
+        "UseClipper": 145,
+        "LocPanoView": 13
+      },
+      "general_stable_action_distribution": {
+        "unstable": 11,
+        "HookCut": 30,
+        "UseClipper": 149,
+        "Suction": 68,
+        "LocPanoView": 13
+      },
+      "general_results": 271,
+      "general_display_visible_results": 99,
+      "general_display_coverage": 0.36531365313653136,
+      "causal_and_independent_rule_replay": "passed"
+    }
+  ],
+  "clinical_validation": false,
+  "phase_rules_tuned_on_these_segments": false,
+  "alignment_caveat": "frame-indexed log outputs, not exact browser availability time; E2E latency separately measured"
+}

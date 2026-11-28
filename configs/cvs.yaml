@@ -1,0 +1,26 @@
+# Task7 per-criterion thresholds retained as possible_thresholds, DISPLAY ONLY.
+model: swincvs_frozen
+rate_hz: 1.0
+thresholds:
+  c1: 0.44
+  c2: 0.44
+  c3: 0.44
+validation_status: validated on Endoscapes val, task 8 confirm
+sequence_frames: 5
+spacing_sec: 1.0
+max_sampling_lag_sec: 0.3
+criterion_names:
+  c1: Only two structures enter the gallbladder
+  c2: Hepatocystic triangle cleared
+  c3: Lower gallbladder off the liver bed (cystic plate)
+preprocessing: live
+validation_note: Released checkpoint already used val for epoch selection; val is
+  not fully independent; test held out
+possible_thresholds:
+  c1: 0.0909372940659523
+  c2: 0.020805126056075096
+  c3: 0.04226354509592056
+confirm_operating_point:
+  threshold: 0.44
+  objective: joint VAL F0.5
+  source: results/task8_cvs_operating_points.json

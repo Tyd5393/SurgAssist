@@ -1,0 +1,69 @@
+{
+  "path": "C:\\Users\\22091\\Desktop\\surgassist_before_after.mp4",
+  "frames": 2250,
+  "fps": 25,
+  "duration_sec": 90.0,
+  "parts": [
+    {
+      "title": "1. Instrument specificity and its trade-offs",
+      "source": "switch",
+      "start": 50.0,
+      "end": 80.0,
+      "speed": 2.0,
+      "seconds": 15.0,
+      "output_start_sec": 2.0,
+      "output_end_sec": 17.0,
+      "title_card_seconds": 2,
+      "method": "past-row replay; no new inference"
+    },
+    {
+      "title": "2. Review timing: earlier RDV rule vs fused presence",
+      "source": "case09",
+      "start": 60.0,
+      "end": 135.0,
+      "speed": 3.0,
+      "seconds": 25.0,
+      "output_start_sec": 19.0,
+      "output_end_sec": 44.0,
+      "title_card_seconds": 2,
+      "method": "past-row replay; no new inference"
+    },
+    {
+      "title": "3. CVS operating point: precision / recall trade-off",
+      "source": "case09",
+      "start": 61.0,
+      "end": 77.0,
+      "speed": 1.0,
+      "seconds": 16.0,
+      "output_start_sec": 46.0,
+      "output_end_sec": 62.0,
+      "title_card_seconds": 2,
+      "method": "past-row replay; no new inference"
+    },
+    {
+      "title": "4. Other procedures: zero-shot vs trained head",
+      "source": "other",
+      "start": 3.76,
+      "end": 29.759999999999998,
+      "speed": 1.0,
+      "seconds": 26.0,
+      "output_start_sec": 64.0,
+      "output_end_sec": 90.0,
+      "title_card_seconds": 2,
+      "method": "past-row replay; no new inference"
+    }
+  ],
+  "sources": {
+    "switch": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\task8_switch_case13\\live.jsonl",
+    "v2": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v1\\live.jsonl",
+    "v3": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v2\\live.jsonl",
+    "cvs": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v3\\live.jsonl",
+    "other": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\other_procedures_v5\\live.jsonl"
+  },
+  "honesty_notes": [
+    "RDV scores are instrument presence/secondary evidence, not necessarily top1.",
+    "Case13 is training-seen; fusion retains false-positive/recall limitations.",
+    "Earlier V2 and Task7 thresholds are custom earlier baselines under the requested comparison headings.",
+    "No future rows used; final clinical decisions are not automated."
+  ]
+}

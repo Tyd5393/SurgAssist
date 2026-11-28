@@ -1,0 +1,38 @@
+[
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5\\overlay.mp4",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case09_v5\\overlay.mp4"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5\\overlay.encoder.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case09_v5\\overlay.encoder.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_v5\\overlay.render.json",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case09_v5\\overlay.render.json"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case07_v5\\overlay.mp4",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case07_v5\\overlay.mp4"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case07_v5\\overlay.encoder.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case07_v5\\overlay.encoder.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case07_v5\\overlay.render.json",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case07_v5\\overlay.render.json"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_live_v5\\overlay.mp4",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case09_live_v5\\overlay.mp4"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_live_v5\\overlay.encoder.txt",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case09_live_v5\\overlay.encoder.txt"
+  },
+  {
+    "from": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\demo_case09_live_v5\\overlay.render.json",
+    "to": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\archive\\task8_layout_v1\\runs\\demo_case09_live_v5\\overlay.render.json"
+  }
+]

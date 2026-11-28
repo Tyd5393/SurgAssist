@@ -1,0 +1,21 @@
+model: yolov8s
+weights: models/detector/surgassist_yolo.pt
+weights_sha256: cc047ac8b18b8db2a3390e35b3789b42c84db3f45b83fba11ea6b18ac9f47a60
+confidence: 0.3683683683683684
+nms_iou: 0.5
+imgsz: 640
+presence_k: 3
+presence_n: 5
+presence_m: 3
+ema_alpha: 0.5
+selection_split: m2cai16-tool-locations video-disjoint validation videos only
+selection_objective: maximum macro box-F1 over confidence curve and NMS grid0.5/0.6/0.7
+inherited_settings: 3of5 causal votes and EMA0.5 required by Task5, not refit on07/09/13
+classes:
+- grasper
+- bipolar
+- hook
+- scissors
+- clipper
+- irrigator
+- specimen_bag

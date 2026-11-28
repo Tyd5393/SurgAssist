@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/LICENSE",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10061] \u7531\u4e8e\u76ee\u6807\u8ba1\u7b97\u673a\u79ef\u6781\u62d2\u7edd\uff0c\u65e0\u6cd5\u8fde\u63a5\u3002>"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/Swin-Transformer/main/LICENSE",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10061] \u7531\u4e8e\u76ee\u6807\u8ba1\u7b97\u673a\u79ef\u6781\u62d2\u7edd\uff0c\u65e0\u6cd5\u8fde\u63a5\u3002>"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/CAMMA-public/cholect50/master/LICENSE",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10061] \u7531\u4e8e\u76ee\u6807\u8ba1\u7b97\u673a\u79ef\u6781\u62d2\u7edd\uff0c\u65e0\u6cd5\u8fde\u63a5\u3002>"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/CAMMA-public/Endoscapes/main/LICENSE",
+    "status": "failed",
+    "error": "<urlopen error [WinError 10061] \u7531\u4e8e\u76ee\u6807\u8ba1\u7b97\u673a\u79ef\u6781\u62d2\u7edd\uff0c\u65e0\u6cd5\u8fde\u63a5\u3002>"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/microsoft/Swin-Transformer/main/LICENSE",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='raw.githubusercontent.com', port=443): Max retries exceeded with url: /microsoft/Swin-Transformer/main/LICENSE (Caused by NewConnectionError(\"HTTPSConnection(host='raw.githubusercontent.com', port=443): Failed to establish a new connection: [WinError 10061] \u7531\u4e8e\u76ee\u6807\u8ba1\u7b97\u673a\u79ef\u6781\u62d2\u7edd\uff0c\u65e0\u6cd5\u8fde\u63a5\u3002\"))"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/CAMMA-public/cholect50/master/LICENSE",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='raw.githubusercontent.com', port=443): Max retries exceeded with url: /CAMMA-public/cholect50/master/LICENSE (Caused by NewConnectionError(\"HTTPSConnection(host='raw.githubusercontent.com', port=443): Failed to establish a new connection: [WinError 10061] \u7531\u4e8e\u76ee\u6807\u8ba1\u7b97\u673a\u79ef\u6781\u62d2\u7edd\uff0c\u65e0\u6cd5\u8fde\u63a5\u3002\"))"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/CAMMA-public/Endoscapes/main/LICENSE",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='raw.githubusercontent.com', port=443): Max retries exceeded with url: /CAMMA-public/Endoscapes/main/LICENSE (Caused by NewConnectionError(\"HTTPSConnection(host='raw.githubusercontent.com', port=443): Failed to establish a new connection: [WinError 10061] \u7531\u4e8e\u76ee\u6807\u8ba1\u7b97\u673a\u79ef\u6781\u62d2\u7edd\uff0c\u65e0\u6cd5\u8fde\u63a5\u3002\"))"
+  },
+  {
+    "file": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\docs\\licenses\\Ultralytics-AGPL-3.0.txt",
+    "source": "installed official ultralytics8.4.220 distribution licenses/LICENSE",
+    "status": "copied"
+  },
+  {
+    "url": "https://api.github.com/repos/microsoft/Swin-Transformer/contents/LICENSE",
+    "status": "retrieved_api",
+    "file": "docs\\licenses\\Swin-Transformer-MIT.txt",
+    "sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+  },
+  {
+    "url": "https://api.github.com/repos/CAMMA-public/cholect50/contents/LICENSE",
+    "status": "retrieved_api",
+    "file": "docs\\licenses\\CholecT50-CC-BY-NC-SA-4.0.txt",
+    "sha": "8f65f5df4ba3666950192e1e4bb59f13cca39b96"
+  },
+  {
+    "url": "https://api.github.com/repos/CAMMA-public/Endoscapes/contents/LICENSE",
+    "status": "retrieved_api",
+    "file": "docs\\licenses\\Endoscapes-CC-BY-NC-SA-4.0.txt",
+    "sha": "e30f3363c54bc3a9d7e4b7b68c62593d6744c145"
+  }
+]

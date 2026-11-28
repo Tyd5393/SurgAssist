@@ -1,0 +1,1591 @@
+{
+  "model": "CAMMA Rendezvous / CholecT50 Challenge, ResNet-18, batch norm",
+  "model_source": "https://github.com/CAMMA-public/rendezvous",
+  "device": "CPU",
+  "torch_version": "2.12.0+cpu",
+  "checkpoint_sha256": "95a203caea3c6c8d845e98d6f90c647bcd33f2fc3349ae0c917088b9fe841e87",
+  "video": "video13_05m30s_to_07m00s.mp4",
+  "fps": 25.0,
+  "sample_every_s": 2,
+  "batch_size": 1,
+  "decoder": "OpenCV sequential exact frame index, BGR -> RGB -> PIL RGB",
+  "deviation": "Original teammate CLI failed because local FFmpeg lacked PNG encoder. Same timestamps and PIL transforms; OpenCV decoding and batch size 1 instead of FFmpeg PNG and batch size 8.",
+  "elapsed_s": 5.779292799998075,
+  "frames": [
+    {
+      "time_s": 0,
+      "frame_index": 0,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9962
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.3494
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0468
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9179,
+        "bipolar": 0.0002,
+        "hook": 0.9998,
+        "scissors": 0.0,
+        "clipper": 0.0,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 2,
+      "frame_index": 50,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9624
+        },
+        {
+          "class_id": 52,
+          "instrument": "hook",
+          "verb": "coagulate",
+          "target": "liver",
+          "score": 0.1082
+        },
+        {
+          "class_id": 63,
+          "instrument": "hook",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.037
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.082,
+        "bipolar": 0.0001,
+        "hook": 0.9952,
+        "scissors": 0.0001,
+        "clipper": 0.0001,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 4,
+      "frame_index": 100,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9285
+        },
+        {
+          "class_id": 52,
+          "instrument": "hook",
+          "verb": "coagulate",
+          "target": "liver",
+          "score": 0.1262
+        },
+        {
+          "class_id": 96,
+          "instrument": "hook",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.0493
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.0344,
+        "bipolar": 0.0001,
+        "hook": 0.9934,
+        "scissors": 0.0001,
+        "clipper": 0.0001,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 6,
+      "frame_index": 150,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9965
+        },
+        {
+          "class_id": 52,
+          "instrument": "hook",
+          "verb": "coagulate",
+          "target": "liver",
+          "score": 0.0174
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.016
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.0461,
+        "bipolar": 0.0001,
+        "hook": 0.9998,
+        "scissors": 0.0001,
+        "clipper": 0.0,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 8,
+      "frame_index": 200,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.977
+        },
+        {
+          "class_id": 52,
+          "instrument": "hook",
+          "verb": "coagulate",
+          "target": "liver",
+          "score": 0.0699
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0214
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.0454,
+        "bipolar": 0.0002,
+        "hook": 0.9987,
+        "scissors": 0.0001,
+        "clipper": 0.0,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 10,
+      "frame_index": 250,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9887
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.017
+        },
+        {
+          "class_id": 16,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "cystic_plate",
+          "score": 0.0122
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.0334,
+        "bipolar": 0.0002,
+        "hook": 0.9989,
+        "scissors": 0.0001,
+        "clipper": 0.0,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 12,
+      "frame_index": 300,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9911
+        },
+        {
+          "class_id": 16,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "cystic_plate",
+          "score": 0.0111
+        },
+        {
+          "class_id": 52,
+          "instrument": "hook",
+          "verb": "coagulate",
+          "target": "liver",
+          "score": 0.008
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.0347,
+        "bipolar": 0.0002,
+        "hook": 0.9995,
+        "scissors": 0.0001,
+        "clipper": 0.0,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 14,
+      "frame_index": 350,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.991
+        },
+        {
+          "class_id": 16,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "cystic_plate",
+          "score": 0.0186
+        },
+        {
+          "class_id": 94,
+          "instrument": "grasper",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.0062
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.0231,
+        "bipolar": 0.0001,
+        "hook": 0.9993,
+        "scissors": 0.0,
+        "clipper": 0.0,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 16,
+      "frame_index": 400,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9907
+        },
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9344
+        },
+        {
+          "class_id": 94,
+          "instrument": "grasper",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.0326
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9992,
+        "bipolar": 0.0005,
+        "hook": 0.999,
+        "scissors": 0.0001,
+        "clipper": 0.0007,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 18,
+      "frame_index": 450,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9984
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9906
+        },
+        {
+          "class_id": 12,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "specimen_bag",
+          "score": 0.01
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9993,
+        "bipolar": 0.0001,
+        "hook": 0.9996,
+        "scissors": 0.0,
+        "clipper": 0.0,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 20,
+      "frame_index": 500,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9973
+        },
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9899
+        },
+        {
+          "class_id": 57,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "cystic_artery",
+          "score": 0.026
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9991,
+        "bipolar": 0.0,
+        "hook": 0.9997,
+        "scissors": 0.0,
+        "clipper": 0.0,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 22,
+      "frame_index": 550,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9972
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9882
+        },
+        {
+          "class_id": 19,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "liver",
+          "score": 0.0269
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9986,
+        "bipolar": 0.0001,
+        "hook": 0.9996,
+        "scissors": 0.0,
+        "clipper": 0.0001,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 24,
+      "frame_index": 600,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9974
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9871
+        },
+        {
+          "class_id": 19,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "liver",
+          "score": 0.0106
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9577,
+        "bipolar": 0.0001,
+        "hook": 0.9992,
+        "scissors": 0.0,
+        "clipper": 0.0001,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 26,
+      "frame_index": 650,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.9989
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9883
+        },
+        {
+          "class_id": 19,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "liver",
+          "score": 0.0081
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9975,
+        "bipolar": 0.0001,
+        "hook": 0.9996,
+        "scissors": 0.0,
+        "clipper": 0.0,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 28,
+      "frame_index": 700,
+      "triplet_candidates": [
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.993
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9606
+        },
+        {
+          "class_id": 52,
+          "instrument": "hook",
+          "verb": "coagulate",
+          "target": "liver",
+          "score": 0.0219
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9923,
+        "bipolar": 0.0,
+        "hook": 0.9995,
+        "scissors": 0.0001,
+        "clipper": 0.0,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 30,
+      "frame_index": 750,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9124
+        },
+        {
+          "class_id": 96,
+          "instrument": "hook",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.5863
+        },
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.3723
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9941,
+        "bipolar": 0.0001,
+        "hook": 0.9837,
+        "scissors": 0.0002,
+        "clipper": 0.0098,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 32,
+      "frame_index": 800,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.7434
+        },
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.6535
+        },
+        {
+          "class_id": 96,
+          "instrument": "hook",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.1089
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.4597,
+        "bipolar": 0.0003,
+        "hook": 0.993,
+        "scissors": 0.0,
+        "clipper": 0.0001,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 34,
+      "frame_index": 850,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.974
+        },
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.8339
+        },
+        {
+          "class_id": 96,
+          "instrument": "hook",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.2165
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9966,
+        "bipolar": 0.0054,
+        "hook": 0.9975,
+        "scissors": 0.0001,
+        "clipper": 0.0005,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 36,
+      "frame_index": 900,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.989
+        },
+        {
+          "class_id": 12,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "specimen_bag",
+          "score": 0.0242
+        },
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.0215
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9997,
+        "bipolar": 0.003,
+        "hook": 0.0019,
+        "scissors": 0.0005,
+        "clipper": 0.1641,
+        "irrigator": 0.0003
+      }
+    },
+    {
+      "time_s": 38,
+      "frame_index": 950,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.974
+        },
+        {
+          "class_id": 94,
+          "instrument": "grasper",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.016
+        },
+        {
+          "class_id": 12,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "specimen_bag",
+          "score": 0.0137
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9999,
+        "bipolar": 0.0919,
+        "hook": 0.0063,
+        "scissors": 0.0002,
+        "clipper": 0.0769,
+        "irrigator": 0.0003
+      }
+    },
+    {
+      "time_s": 40,
+      "frame_index": 1000,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.995
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.123
+        },
+        {
+          "class_id": 94,
+          "instrument": "grasper",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.0151
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9999,
+        "bipolar": 0.001,
+        "hook": 0.005,
+        "scissors": 0.0002,
+        "clipper": 0.4736,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 42,
+      "frame_index": 1050,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9943
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9591
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.018
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9999,
+        "bipolar": 0.0002,
+        "hook": 0.0006,
+        "scissors": 0.0029,
+        "clipper": 0.9901,
+        "irrigator": 0.0003
+      }
+    },
+    {
+      "time_s": 44,
+      "frame_index": 1100,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9913
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.958
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.0736
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9974,
+        "bipolar": 0.0005,
+        "hook": 0.0001,
+        "scissors": 0.0003,
+        "clipper": 0.9922,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 46,
+      "frame_index": 1150,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9843
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.4655
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.0811
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9994,
+        "bipolar": 0.0758,
+        "hook": 0.001,
+        "scissors": 0.0022,
+        "clipper": 0.9751,
+        "irrigator": 0.0005
+      }
+    },
+    {
+      "time_s": 48,
+      "frame_index": 1200,
+      "triplet_candidates": [
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9847
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9699
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0792
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9986,
+        "bipolar": 0.0,
+        "hook": 0.0001,
+        "scissors": 0.0001,
+        "clipper": 0.9981,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 50,
+      "frame_index": 1250,
+      "triplet_candidates": [
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9931
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9808
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.068
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9989,
+        "bipolar": 0.0001,
+        "hook": 0.0002,
+        "scissors": 0.0003,
+        "clipper": 0.9971,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 52,
+      "frame_index": 1300,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9854
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9133
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0195
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.999,
+        "bipolar": 0.001,
+        "hook": 0.0001,
+        "scissors": 0.0043,
+        "clipper": 0.9885,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 54,
+      "frame_index": 1350,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9922
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9866
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0141
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9984,
+        "bipolar": 0.0001,
+        "hook": 0.0001,
+        "scissors": 0.0002,
+        "clipper": 0.9991,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 56,
+      "frame_index": 1400,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9895
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9247
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0416
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9992,
+        "bipolar": 0.0,
+        "hook": 0.0002,
+        "scissors": 0.0003,
+        "clipper": 0.9993,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 58,
+      "frame_index": 1450,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9939
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9286
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.0289
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9979,
+        "bipolar": 0.0002,
+        "hook": 0.0002,
+        "scissors": 0.0035,
+        "clipper": 0.9921,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 60,
+      "frame_index": 1500,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9981
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9713
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.0539
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9998,
+        "bipolar": 0.0001,
+        "hook": 0.0,
+        "scissors": 0.0001,
+        "clipper": 0.9982,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 62,
+      "frame_index": 1550,
+      "triplet_candidates": [
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9684
+        },
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9189
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.0341
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.7683,
+        "bipolar": 0.0001,
+        "hook": 0.006,
+        "scissors": 0.0003,
+        "clipper": 0.997,
+        "irrigator": 0.0002
+      }
+    },
+    {
+      "time_s": 64,
+      "frame_index": 1600,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9964
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.9881
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.0369
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9998,
+        "bipolar": 0.0,
+        "hook": 0.0006,
+        "scissors": 0.0004,
+        "clipper": 0.9993,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 66,
+      "frame_index": 1650,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9974
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.9681
+        },
+        {
+          "class_id": 6,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "cystic_plate",
+          "score": 0.0272
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9999,
+        "bipolar": 0.0002,
+        "hook": 0.0007,
+        "scissors": 0.0026,
+        "clipper": 0.9936,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 68,
+      "frame_index": 1700,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9254
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.8958
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.1898
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9269,
+        "bipolar": 0.0,
+        "hook": 0.0007,
+        "scissors": 0.0007,
+        "clipper": 0.9937,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 70,
+      "frame_index": 1750,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.983
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.9772
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0494
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9985,
+        "bipolar": 0.0001,
+        "hook": 0.0003,
+        "scissors": 0.0001,
+        "clipper": 0.9977,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 72,
+      "frame_index": 1800,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9923
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.9649
+        },
+        {
+          "class_id": 6,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "cystic_plate",
+          "score": 0.023
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9996,
+        "bipolar": 0.0001,
+        "hook": 0.0066,
+        "scissors": 0.0001,
+        "clipper": 0.9976,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 74,
+      "frame_index": 1850,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9748
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.971
+        },
+        {
+          "class_id": 6,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "cystic_plate",
+          "score": 0.0263
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9923,
+        "bipolar": 0.0002,
+        "hook": 0.0001,
+        "scissors": 0.0027,
+        "clipper": 0.9864,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 76,
+      "frame_index": 1900,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9968
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.9737
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.0271
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9998,
+        "bipolar": 0.0,
+        "hook": 0.0007,
+        "scissors": 0.0043,
+        "clipper": 0.9873,
+        "irrigator": 0.0
+      }
+    },
+    {
+      "time_s": 78,
+      "frame_index": 1950,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9965
+        },
+        {
+          "class_id": 78,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_artery",
+          "score": 0.8442
+        },
+        {
+          "class_id": 79,
+          "instrument": "clipper",
+          "verb": "clip",
+          "target": "cystic_duct",
+          "score": 0.102
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9997,
+        "bipolar": 0.0002,
+        "hook": 0.0034,
+        "scissors": 0.0035,
+        "clipper": 0.9768,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 80,
+      "frame_index": 2000,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.998
+        },
+        {
+          "class_id": 12,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "specimen_bag",
+          "score": 0.0614
+        },
+        {
+          "class_id": 60,
+          "instrument": "hook",
+          "verb": "dissect",
+          "target": "gallbladder",
+          "score": 0.0233
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9998,
+        "bipolar": 0.0002,
+        "hook": 0.0015,
+        "scissors": 0.0042,
+        "clipper": 0.0041,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 82,
+      "frame_index": 2050,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9986
+        },
+        {
+          "class_id": 12,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "specimen_bag",
+          "score": 0.083
+        },
+        {
+          "class_id": 94,
+          "instrument": "grasper",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.0193
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9992,
+        "bipolar": 0.0008,
+        "hook": 0.06,
+        "scissors": 0.0004,
+        "clipper": 0.0003,
+        "irrigator": 0.0002
+      }
+    },
+    {
+      "time_s": 84,
+      "frame_index": 2100,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.987
+        },
+        {
+          "class_id": 17,
+          "instrument": "grasper",
+          "verb": "retract",
+          "target": "gallbladder",
+          "score": 0.0713
+        },
+        {
+          "class_id": 94,
+          "instrument": "grasper",
+          "verb": "null_verb",
+          "target": "null_target",
+          "score": 0.0692
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9949,
+        "bipolar": 0.0002,
+        "hook": 0.0649,
+        "scissors": 0.0002,
+        "clipper": 0.0002,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 86,
+      "frame_index": 2150,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9515
+        },
+        {
+          "class_id": 69,
+          "instrument": "scissors",
+          "verb": "cut",
+          "target": "cystic_duct",
+          "score": 0.9366
+        },
+        {
+          "class_id": 71,
+          "instrument": "scissors",
+          "verb": "cut",
+          "target": "liver",
+          "score": 0.0792
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9999,
+        "bipolar": 0.0007,
+        "hook": 0.0027,
+        "scissors": 0.9816,
+        "clipper": 0.0019,
+        "irrigator": 0.0001
+      }
+    },
+    {
+      "time_s": 88,
+      "frame_index": 2200,
+      "triplet_candidates": [
+        {
+          "class_id": 7,
+          "instrument": "grasper",
+          "verb": "grasp",
+          "target": "gallbladder",
+          "score": 0.9873
+        },
+        {
+          "class_id": 69,
+          "instrument": "scissors",
+          "verb": "cut",
+          "target": "cystic_duct",
+          "score": 0.8934
+        },
+        {
+          "class_id": 68,
+          "instrument": "scissors",
+          "verb": "cut",
+          "target": "cystic_artery",
+          "score": 0.0425
+        }
+      ],
+      "instrument_scores": {
+        "grasper": 0.9993,
+        "bipolar": 0.0001,
+        "hook": 0.0004,
+        "scissors": 0.9999,
+        "clipper": 0.002,
+        "irrigator": 0.0
+      }
+    }
+  ]
+}
