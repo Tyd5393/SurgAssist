@@ -1,0 +1,33 @@
+{
+  "arguments": {
+    "data": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\m2cai16_tool_locations\\yolo\\dataset.yaml",
+    "epochs": 60,
+    "patience": 15,
+    "imgsz": 640,
+    "batch": 8,
+    "device": 0,
+    "workers": 2,
+    "seed": 42,
+    "deterministic": true,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "lrf": 0.01,
+    "cache": false,
+    "amp": false,
+    "plots": true,
+    "val": true,
+    "save": true,
+    "save_period": 10,
+    "project": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\detector",
+    "name": "task5_yolov8s_v1",
+    "exist_ok": false
+  },
+  "pretrained": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\models\\detector\\pretrained\\yolov8s.pt",
+  "pretrained_sha256": "268e5bb54c640c96c3510224833bc2eeacab4135c6deb41502156e39986b562d",
+  "ultralytics": "8.4.220",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "test_evaluation_during_training": false,
+  "precision_reason": "FP32 avoids downloading an unrelated model for AMP check; safe batch based on actual GPU memory",
+  "hyperparameter_policy": "task-mandated architecture/size/epoch budget; prespecified seed/default-style settings, best epoch and operating thresholds chosen only on validation"
+}

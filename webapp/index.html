@@ -1,622 +1,467 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SurgAssist · 手术视频教学与回顾</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SurgAssist 手术视频分析</title>
 <style>
-  :root{
-    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240; --text:#e6edf3; --muted:#8b949e;
-    --green:#2ea043; --amber:#d29922; --red:#da3633; --blue:#58a6ff; --teal:#39c5bb;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-  header{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid var(--line);background:#0b0f14}
-  header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
-  header h1 span{color:var(--muted);font-weight:400}
-  .spacer{flex:1}
-  .btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
-  .btn:hover{border-color:var(--blue)}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-  .seg button{background:transparent;color:var(--muted);border:0;padding:7px 14px;font-size:13px;cursor:pointer}
-  .seg button.on{background:var(--blue);color:#0b0f14;font-weight:600}
-  .disclaimer{font-size:12px;color:var(--muted)}
-  main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;padding:14px 18px;height:calc(100% - 54px - 96px)}
-  #stage{position:relative;background:#000;border-radius:10px;overflow:hidden;min-height:300px}
-  #stage video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
-  #boxes{position:absolute;inset:0;pointer-events:none}
-  #banner{position:absolute;left:14px;max-width:66%;top:14px;border-radius:10px;padding:12px 16px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.45)}
-  #banner .t{font-weight:700;font-size:20px;letter-spacing:.2px}
-  #banner .x{font-size:16px;margin-top:4px}
-  #banner ul{margin:6px 0 0 18px;padding:0;font-size:15px}
-  #banner.anticipatory,#banner.review{background:rgba(210,153,34,.94);color:#1b1300}
-  #banner.critical,#banner.sequence{background:rgba(218,54,51,.95);color:#fff}
-  #banner.ok,#banner.info{background:rgba(46,160,67,.92);color:#04140a}
-  #banner .g{font-size:12px;margin-top:6px;opacity:.85}
-  .live #banner .t{font-size:26px}
-  .live #banner .x{font-size:20px}
-  #empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:20px}
-  #empty b{color:var(--text)}
-  aside{display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:2px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-  .card h3{margin:0 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .big{font-size:19px;font-weight:650;line-height:1.3}
-  .mid{font-size:15px;line-height:1.35}
-  .small{font-size:12px;color:var(--muted)}
-  .chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
-  .chip.high{border-color:var(--green);color:var(--green)} .chip.medium{border-color:var(--amber);color:var(--amber)} .chip.low{border-color:var(--red);color:var(--red)}
-  .next{margin-top:6px;font-size:14px;color:var(--blue)}
-  .next .req{color:var(--amber)}
-  .ck{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px}
-  .ck .ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
-  .ck.seen .ic{background:var(--green);color:#04140a} .ck.unclear .ic{background:var(--amber);color:#1b1300} .ck.not_seen .ic{background:#30363d;color:#8b949e}
-  .ck .st{margin-left:auto;font-size:12px;color:var(--muted)}
-  .ck.seen .st{color:var(--green)} .ck.unclear .st{color:var(--amber)}
-  .cvsline{margin-top:6px;font-size:13px}
-  .cvsline.ok{color:var(--green)} .cvsline.no{color:var(--muted)}
-  .teach{display:block} .live .teach{display:none}
-  .bars .row{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}
-  .bars .row .nm{width:118px;white-space:nowrap;color:var(--muted)} .bars .row .bg{flex:1;height:7px;background:#21262d;border-radius:4px;overflow:hidden}
-  .bars .row .fg{height:100%;background:var(--blue)} .bars .row .v{width:78px;white-space:nowrap;text-align:right;color:var(--muted)}
-  .why p{margin:4px 0;font-size:13px;line-height:1.4}
-  .why .gl{color:var(--muted);font-size:12px;border-left:3px solid var(--line);padding-left:8px;margin-top:6px}
-  .ev{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap} .ev img{width:31%;border-radius:6px;border:1px solid var(--line);cursor:pointer}
-  footer{height:96px;padding:6px 18px 10px}
-  #tlwrap{position:relative;height:56px;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer}
-  #tl{width:100%;height:100%;display:block}
-  .tlmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
-  #pausecard{position:absolute;right:14px;bottom:14px;width:min(420px,60%);background:rgba(22,27,34,.97);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:none;max-height:70%;overflow:auto}
-  #pausecard h4{margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
-  #pausecard li{font-size:13px;margin:2px 0}
-  .live #pausecard{display:none !important}
-  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-  input[type=file]{display:none}
-  .view{display:none} .view.on{display:block}
-  #reviewView.on{display:contents}
-  #anabar{display:none;align-items:center;gap:10px;padding:8px 18px;border-bottom:1px solid var(--line);background:#0f141b;font-size:13px}
-  body.analyze #anabar{display:flex}
-  body.analyze main{height:calc(100% - 54px - 96px - 52px)}
-  body.quiz header .reviewonly, body.analyze header .reviewonly{display:none}
-  #anastate{color:var(--muted)} #anastate.run{color:var(--amber)} #anastate.done{color:var(--green)} #anastate.err{color:var(--red)}
-  #quizView{padding:18px;max-width:1200px;margin:0 auto}
-  .qgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px}
-  .qimg{width:100%;border-radius:10px;border:1px solid var(--line);background:#000}
-  .qopt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer;font-size:15px;background:var(--panel)}
-  .qopt input{width:18px;height:18px}
-  .qopt.right{border-color:var(--green);background:rgba(46,160,67,.12)} .qopt.wrong{border-color:var(--red);background:rgba(218,54,51,.12)}
-  .qopt .ans{margin-left:auto;font-size:12px;font-weight:600}
-  .qexp{margin-top:10px;font-size:14px;line-height:1.45;display:none}
-  .qbtns{display:flex;gap:10px;margin-top:12px}
-  .btn.primary{background:var(--blue);color:#0b0f14;border-color:var(--blue);font-weight:600}
-  .qprog{font-size:13px;color:var(--muted);margin-bottom:8px}
-  .qscore{font-size:28px;font-weight:700;margin:10px 0}
-</style>
-</head>
-<body class="teaching review">
-<header>
-  <h1>SurgAssist</h1>
-  <div class="seg" id="tabSeg"><button data-v="review" class="on">Review a run</button><button data-v="analyze">Analyze new video</button><button data-v="quiz">CVS quiz</button></div>
-  <label class="btn reviewonly" for="pickdir" title="Choose a run folder that contains live.jsonl and video.mp4">Open run folder</label>
-  <input id="pickdir" type="file" webkitdirectory directory multiple>
-  <label class="btn reviewonly" for="pickfiles" title="Or choose video.mp4 + live.jsonl (+ pause/evidence files)">Open files</label>
-  <input id="pickfiles" type="file" multiple>
-  <div class="seg" id="modeSeg"><button data-m="live">Live OR mode</button><button data-m="teaching" class="on">Teaching mode</button></div>
-  <span id="status" class="small"></span>
-  <div class="spacer"></div>
-  <span class="disclaimer">Research prototype - not for clinical decisions. Surgeon decides.</span>
-</header>
-<div id="anabar">
-  <label class="btn" for="anafile">Choose an MP4 video</label><input id="anafile" type="file" accept="video/*">
-  <span id="ananame" class="small">no file</span>
-  <select id="anamode" class="btn"><option value="teaching">Teaching mode</option><option value="live">Live OR mode</option></select>
-  <button class="btn primary" id="anago" disabled>Start live analysis</button>
-  <span id="anastate">Start the local app with scripts/run_app.ps1, then open http://127.0.0.1:8765</span>
-</div>
 
-<main id="mainView">
-  <section id="stage">
-    <video id="vid" playsinline></video>
-    <canvas id="boxes"></canvas>
-    <div id="banner"><div class="t"></div><div class="x"></div><ul></ul><div class="g"></div></div>
-    <div id="pausecard"></div>
-    <div id="empty">
-      <div style="font-size:42px">&#9654;</div>
-      <div><b>Open a run folder</b> (for example <code>runs/demo_case09_v5</code> with <code>video.mp4</code> inside),<br>or choose <code>video.mp4</code> and <code>live.jsonl</code> with "Open files".</div>
-      <div class="small">Everything stays on this computer. Space = play/pause, arrows = +/-5 s.</div>
-    </div>
-  </section>
+:root{--bg:#141b27;--panel:#1b2433;--surface:#222d3f;--ink:#dbe4ee;--muted:#8593a7;--line:#303c50;--teal:#318cce;--sand:#302b23;--video:#070b11}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.55 'Microsoft YaHei UI','PingFang SC',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #5ca9e1;outline-offset:3px}a{color:#65b4e7}.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.top{height:60px;background:#1a2231;border-bottom:1px solid #344055;display:flex;align-items:center;gap:35px;padding:0 24px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#e7eef7}.brand-mark{color:#6eadd7;display:flex}.brand-mark .icon{width:24px;height:24px}.brand strong{font:600 22px 'Bahnschrift',sans-serif;letter-spacing:.3px}.brand small{border-left:1px solid #435065;padding-left:14px;margin-left:8px;font-size:12px;color:#9baabe}.console-session{color:#8296ad;font-size:11px;display:flex;align-items:center;gap:7px}.connection-dot,.dot{width:6px;height:6px;background:#4a9f8b;border-radius:50%;display:inline-block;flex:none}.top-tools{margin-left:auto;display:flex;align-items:center;gap:28px}.header-time{display:flex;align-items:center;gap:13px}.header-time>span{font-size:11px;color:#8292a7}.header-time strong{font:25px 'Bahnschrift','Consolas',monospace;letter-spacing:1px;color:#59a6e1}.quiet{border:0;background:none;color:#90a7bd;font-size:12px;padding:4px 0;display:inline-flex;align-items:center;gap:6px}.quiet:hover{color:#69b3e7}.console{height:calc(100dvh - 60px);display:grid;grid-template-columns:158px minmax(0,1fr);max-width:2400px;margin:auto}.source-rail{background:#192131;border-right:1px solid #303c50;padding:20px 12px;display:flex;flex-direction:column;min-height:0}.rail-label{color:#8392a7;font-size:11px;margin:0 7px 12px}.source-button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 11px;margin:0 0 8px;background:#263145;border:1px solid #354258;border-radius:2px;color:#afbdd0;font-size:12px;text-align:left;white-space:nowrap}.source-button .icon{width:15px;height:15px}.source-button:hover{background:#2d3e57}.source-button.active{background:#2377b5;border-color:#318ac8;color:#fff;box-shadow:inset 2px 0 #64c5ff}.source-button.secondary{background:#222b3e;color:#9aaec4}.rail-divider{height:1px;background:#303b50;margin:16px 6px 18px}.source-file{font-size:11px;line-height:1.8;word-break:break-all;color:#b4c1d1;padding:0 7px;max-height:120px;overflow:auto}.source-meta{font-size:11px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px 3px;margin:18px 7px 0}.source-meta dt,.source-meta dd{margin:0}.source-meta dt{color:#72859e}.source-meta dd{color:#a3b4c7;word-break:break-word}.rail-bottom{font-size:10px;color:#6f859e;margin:30px 7px 0;line-height:1.7;display:block;padding-top:15px;margin-top:auto}.rail-bottom>.connection-dot{margin-right:7px}.rail-bottom>div{margin-top:9px;color:#475e79;font:12px 'Bahnschrift',sans-serif}.main{min-width:0;min-height:0;padding:0 18px 16px;display:flex;flex-direction:column}.heading{display:flex;align-items:center;gap:18px;min-height:55px;flex:none;border-bottom:1px solid #2d394c;margin-bottom:14px}.video-identity{display:flex;align-items:center;gap:16px;min-width:0}.viewport-label{font-size:12px;color:#87a1ba;white-space:nowrap;border-left:2px solid #3a95d1;padding-left:9px}.heading h1{font-size:13px;font-weight:400;max-width:50vw;color:#c4d1df;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}.subtitle{margin-left:auto;font-size:11px;color:#71869f;white-space:nowrap;flex:none}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;min-height:0;flex:1}.viewer{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(200px,1fr) auto 150px;align-content:stretch}.player{background:var(--video);min-height:0;display:flex;flex-direction:column;border:1px solid #313e51;border-radius:2px;overflow:hidden}.screen{position:relative;flex:1;min-height:0;background:#070b11;overflow:hidden}.screen video,.fallback{height:100%;width:100%;object-fit:contain;display:block}.screen canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.welcome{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:#0c111b}.emblem{color:#405973;margin-bottom:15px}.emblem .icon{width:40px;height:40px;stroke-width:1}.welcome h2{font-size:18px;font-weight:400;color:#a9bacd;letter-spacing:1px;margin:0 0 10px}.welcome p{font-size:12px;color:#566d87;margin:0 0 25px}.btn{border:1px solid #42546c;border-radius:3px;padding:8px 14px;color:#becee0;background:#2a364b;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none}.btn .icon{width:15px;height:15px}.btn:hover{background:#34465e}.btn.primary{border-color:#3189c7;background:#257ab6;color:#f0f8ff}.btn.primary:hover{background:#2c8bcb}.source-tag{position:absolute;left:13px;top:12px;display:flex;align-items:center;gap:7px;padding:4px 8px;background:#172231dc;color:#a9bfd3;border:1px solid #5a728033;border-radius:2px;font-size:10px}.source-tag .dot{width:5px;height:5px}.screen-msg{position:absolute;inset:0;background:#0b121ded;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;color:#b6c9db;padding:25px}.screen-msg strong{font-size:14px;font-weight:400}.screen-msg p{font-size:12px;color:#718aa4;max-width:380px;margin:0}.spinner{width:25px;height:25px;border:2px solid #304258;border-top-color:#6ea9d2;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.stage-alert{position:absolute;bottom:12px;left:13px;right:13px;background:#312a20ee;border:1px solid #a98445;border-radius:2px;color:#e4c18a;font-size:12px;padding:9px 11px;display:flex;align-items:center;gap:8px}.stage-alert>.icon{width:16px;height:16px}.stage-alert button{margin-left:auto;border:0;background:none;color:#e0bb7b;font-size:11px;white-space:nowrap}.controls{background:#1b2331;border-top:1px solid #303c4e;padding:11px 14px 10px;flex:none}.seek{position:relative;height:12px;display:flex;align-items:center;margin-bottom:8px}.seek input{width:100%;height:3px;margin:0;accent-color:#479bd1;cursor:pointer}.markers{position:absolute;inset:0;pointer-events:none}.markers i{position:absolute;top:1px;width:3px;height:10px;background:#c59d57;border-radius:0}.control-row{display:flex;align-items:center;gap:13px}.player-btn{border:0;background:none;color:#a9bad0;display:inline-flex;align-items:center;justify-content:center;padding:2px}.player-btn:hover{color:#eaf5ff}.player-btn .icon{width:17px;height:17px}.player-btn.play .icon{width:21px;height:21px}.clock{font:12px 'Bahnschrift','Consolas',monospace;letter-spacing:.3px;color:#88a1be;white-space:nowrap}.spacer{flex:1}.overlay-btn{border:0;background:none;color:#8ca4be;font-size:11px;display:flex;align-items:center;gap:6px}.switch{width:23px;height:12px;border-radius:8px;background:#34465e;position:relative}.switch:after{content:'';position:absolute;left:3px;top:3px;width:6px;height:6px;border-radius:50%;background:#7791ae}.overlay-btn[aria-pressed=true] .switch{background:#286d9f}.overlay-btn[aria-pressed=true] .switch:after{transform:translateX(10px);background:#b8e3ff}.status{display:flex;align-items:center;gap:7px;padding:5px 2px;color:#68839f;font-size:10px;min-height:24px;overflow:hidden}.status>.dot{width:4px;height:4px}.status.processing{color:#7da4c9}.status.processing .dot{background:#5aabdd}.status.error{color:#d29d77}.insight{display:flex;align-items:center;gap:15px;padding:9px 11px;background:#1c2738;border:1px solid #303e53;border-top:0;min-height:43px}.insight>.panel-label{font-size:11px;color:#718aa5;white-space:nowrap;flex:none;margin:0}.insight .panel-label .icon{display:none}.insight #liveInsight{display:flex;align-items:center;gap:17px;min-width:0;flex:1}.insight h2{font-size:13px;line-height:1.6;font-weight:400;color:#c4d7e6;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty-insight p{margin:0;font-size:12px;color:#536b84}.pills{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.pill{font-size:10px;color:#83b0cc;background:#243a4d;border:1px solid #35516b;border-radius:2px;padding:1px 5px;white-space:nowrap}.purpose,.general-note{display:none!important}.moments{min-height:0;padding-top:8px;display:flex;flex-direction:column}.section-head{display:flex;align-items:center;gap:12px;min-height:29px;margin-bottom:6px}.section-head h2{font-size:12px;color:#90a7bf;font-weight:400;margin:0}.meta{font-size:10px;color:#58718b;margin-left:auto}.section-head>.quiet{font-size:10px}.events{min-height:0;overflow:auto;border:1px solid #2c3a50;background:#192232;border-radius:2px;scrollbar-width:thin;scrollbar-color:#425872 #1a2332;flex:1}.event{display:flex;align-items:center;gap:14px;width:100%;min-width:0;text-align:left;border:0;border-bottom:1px solid #28364a;border-radius:0;background:transparent;padding:8px 12px}.event:last-child{border-bottom:0}.event:hover{background:#24364c}.event .when{display:block;width:43px;color:#6ca6d1;font:11px 'Consolas',monospace;white-space:nowrap}.event .what{display:block;font-size:11px;color:#a8bdd0}.event .kind{display:block;margin-left:auto;font-size:10px;color:#8298b0;white-space:nowrap}.empty-event{padding:19px 13px;font-size:11px;color:#526b85}.right{min-width:0;min-height:0;overflow:auto;background:#1b2535;border:1px solid #313e52;border-radius:2px;scrollbar-width:thin;scrollbar-color:#435873 #1b2535;display:flex;flex-direction:column}.panel.review{border:0;background:none;padding:14px 15px;flex:1}.review>.panel-label{font-size:13px;font-weight:500;color:#acbfd3;border-bottom:1px solid #334159;padding-bottom:11px;margin-bottom:12px;display:flex;align-items:center;gap:7px}.review>.panel-label>.icon{display:none}.review-state{padding:8px 9px;margin:0 0 12px;background:#222e41;color:#718ba6;border-left:2px solid #405a75;font-size:11px;line-height:1.6}.review-state.pending{background:#322d26;color:#d1b078;border-left-color:#b58b45}.review h3{font-size:12px;font-weight:400;color:#879db5;margin:0}.review>#reviewCopy{font-size:11px;color:#647e9a;margin:0}.review p{font-size:11px;color:#9aaec3;line-height:1.8;margin:0}.focus{padding:10px 11px;background:#2b2b2c;border:1px solid #60533b;border-radius:2px;margin-top:11px}.focus h4{font-size:12px;font-weight:400;color:#debc81;margin:0 0 5px}.focus p{color:#b4a58e;font-size:11px;line-height:1.8}.focus .quiet{color:#d8b578;font-size:11px;margin-top:7px}.focus>summary{color:#83b5d6!important;font-size:11px!important}.focus b{color:#9ccbe7!important}.explanation{margin-top:17px;padding-top:13px;border-top:1px solid #344257}.explanation>summary{display:flex;justify-content:space-between;list-style:none;cursor:pointer;font-size:12px;font-weight:500;color:#abc2d9}.explanation>summary:after{content:'+';color:#718daa}.explanation[open]>summary:after{content:'−'}.explain-body{padding-top:5px}.explain-body>.intro{display:none}.cvs-summary{font-size:10px;line-height:1.7;color:#6e88a3;margin:7px 0}.cvs-row{padding:11px 0;border-top:1px solid #2d3b51}.cvs-row-head{display:flex;justify-content:space-between;align-items:start;gap:6px}.cvs-row-head strong{font-size:11px;font-weight:400;color:#b0c1d4}.cvs-row-head>span{font-size:10px;white-space:nowrap}.model-positive{color:#63c4bc}.model-missing{color:#b5a483}.cvs-media{display:flex;gap:10px;margin-top:9px}.cvs-thumb{width:102px;flex:none;padding:0;border:1px solid #40506a;background:#131c2a;min-height:58px;border-radius:1px;overflow:hidden}.cvs-thumb:hover{border-color:#75a2c5}.cvs-thumb img{width:100px;height:57px;object-fit:cover;display:block}.cvs-thumb span{display:block;background:#202c3e;color:#8da8bf;font:10px/1.7 'Consolas',monospace;padding:2px}.cvs-action{flex:1;min-width:0}.human-state{color:#879eb5;font-size:10px;line-height:1.6}.cvs-action .quiet{color:#73a5cf;font-size:10px;padding:3px 0}.response-detail{font-size:10px;color:#5f7b98;margin-top:2px}.response-detail summary{cursor:pointer;color:#637f9a}.response-detail svg{display:block;width:100%;max-width:164px;height:28px}.response-detail small{font-size:9px;color:#5f7b98;line-height:1.7;display:block}.model-detail{font-size:10px;color:#647e9a;margin-top:15px}.model-detail>summary{cursor:pointer}.model-detail dl{display:grid;grid-template-columns:68px 1fr;gap:6px;font-size:10px;color:#708aa5;margin-top:11px}.model-detail dt,.model-detail dd{margin:0;word-break:break-word}.right-foot{border-top:1px solid #2b394f;color:#5b7692;padding:11px 15px;font-size:10px;line-height:1.8;margin-top:5px}.running-banner{background:#203347;border:1px solid #355773;color:#9ebbd1;font-size:11px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex:none}.running-banner button{border:0;background:none;color:#69acda;font-size:11px}.bottom{display:none}.veil{position:fixed;inset:0;background:#060b15b3;z-index:20;padding:22px;display:grid;place-items:center}.dialog{width:min(100%,500px);max-height:88vh;overflow:auto;background:#202c3e;border:1px solid #42536e;border-radius:4px;padding:25px;box-shadow:0 15px 60px #02071166;scrollbar-width:thin}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}.dialog h2{font-size:17px;font-weight:400;color:#cbd8e7;margin:0}.close{width:27px;height:27px;display:grid;place-items:center;border:0;background:none;color:#718aa6}.dialog p{font-size:12px;color:#8ba1b9;line-height:1.9}.selected-file{border:1px solid #3b4f68;background:#1b2739;padding:14px;display:flex;align-items:center;gap:11px;border-radius:2px;word-break:break-all}.selected-file>.icon{width:23px;height:23px;color:#799bbd}.selected-file strong{font-size:12px;color:#a6bdd3;font-weight:400;display:block}.selected-file small{font-size:11px;color:#637f9d}.form-label{display:block;font-size:12px;color:#9db1c8;margin:20px 0 7px}.dialog select{width:100%;border:1px solid #455a75;border-radius:2px;background:#182638;color:#a3bbd4;padding:10px}.form-hint{font-size:11px!important;color:#728ba6!important;margin:8px 0 19px!important}.dialog label:has(#reuseAnalysis){color:#94abc3!important;font-size:11px!important}.wide{width:100%;padding:11px}.form-error{font-size:12px;color:#e2ad8b;white-space:pre-line;margin-bottom:12px}.progress{height:3px;background:#354b65;border-radius:0;overflow:hidden;margin:16px 0 8px}.progress span{height:100%;display:block;width:0;background:#499bd0}.library-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid #344861;background:none;padding:13px 0}.library-row:hover{background:#26374b}.library-row img{width:80px;height:48px;object-fit:cover;border:1px solid #3a526e;background:#142233}.lib-name{display:block;font-size:12px;color:#9eb7cf;word-break:break-all}.lib-note{display:block;font-size:10px;color:#607f9d;margin-top:4px}.lib-time{margin-left:auto;color:#7091af;font-size:11px;white-space:nowrap}.drawer-veil{position:fixed;inset:0;background:#070d18bb;z-index:25}.drawer{position:absolute;right:0;top:0;bottom:0;width:min(100%,505px);overflow:auto;background:#202c3d;border-left:1px solid #4a5c75;padding:27px;box-shadow:-15px 0 50px #0207134d;scrollbar-width:thin}.eyebrow{font-size:11px;color:#6e8daa;margin:0}.drawer .at{font:12px 'Consolas',monospace;color:#73a6d0}.drawer h2{font-size:21px;font-weight:400;color:#c4d4e4;margin:10px 0}.drawer .context{font-size:13px;color:#9bb3ca;line-height:1.9;margin:0 0 20px;padding:0 0 17px;border-bottom:1px solid #3b4c62}.drawer .panel-label{font-size:11px;color:#6f8ca8}.drawer #evidenceObservation{color:#bdd0e2}.drawer #evidenceGoal{color:#799ab8!important}.evidence-grid{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.evidence-grid figure{margin:0;flex:1;min-width:110px}.evidence-grid img{width:100%;border:1px solid #45617e;border-radius:2px;display:block}.evidence-grid figcaption{font-size:10px;color:#7595b3;margin-top:5px}.notice{padding:12px;background:#1c3549;border:1px solid #34536c;color:#88acc8;border-radius:2px;font-size:11px;line-height:1.8}.drawer .actions{display:flex;gap:9px;margin:20px 0}.human-review{border-top:1px solid #3b4c63;padding-top:16px;margin-top:19px}.human-review h3{font-size:14px;font-weight:400;color:#b3c7da;margin:0 0 10px}.review-existing{font-size:11px;color:#7fa0bc;line-height:1.8;margin-bottom:10px}.human-review textarea{width:100%;resize:vertical;padding:9px;background:#182638;border:1px solid #405b76;color:#b8cde0;border-radius:2px;font:12px/1.8 'Microsoft YaHei UI',sans-serif}.human-review textarea::placeholder{color:#567593}.review-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.review-buttons .btn{font-size:11px;padding:7px 12px}.human-review>p{font-size:10px;color:#647f9b;margin-top:9px}.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;background:#274359;color:#bfddf2;border:1px solid #517b9a;padding:11px 19px;border-radius:3px;font-size:12px;max-width:90vw;box-shadow:0 10px 35px #02071166}.stagger{animation:none}
+@media(min-width:1800px){.console{grid-template-columns:172px minmax(0,1fr)}.workspace{grid-template-columns:minmax(0,1fr) 350px;gap:20px}.main{padding:0 22px 18px}.heading{min-height:62px}.viewer{grid-template-rows:minmax(260px,1fr) auto 156px}.panel.review{padding:17px 19px}.cvs-thumb{width:113px}.cvs-thumb img{width:111px;height:63px}.cvs-row-head strong{font-size:12px}.human-state,.cvs-action .quiet{font-size:11px}.review p,.focus p{font-size:12px}}
+@media(max-width:1200px){.console{grid-template-columns:132px minmax(0,1fr)}.source-rail{padding:17px 8px}.source-button{font-size:11px;padding:9px 8px;gap:7px}.main{padding:0 13px 12px}.workspace{grid-template-columns:minmax(0,1fr) 285px;gap:12px}.heading{min-height:52px;gap:10px}.subtitle{display:none}.heading h1{max-width:50vw}.panel.review{padding:12px}.cvs-thumb{width:86px}.cvs-thumb img{width:84px;height:49px}.cvs-media{gap:8px}.cvs-row-head{display:block}.cvs-row-head>span{display:block;margin-top:3px}.viewer{grid-template-rows:minmax(200px,1fr) auto 130px}.insight{gap:10px}.insight h2{font-size:12px}.pills{display:none}.brand small{font-size:11px}.console-session{display:none}}
+@media(max-width:900px){.top{height:54px;padding:0 15px;gap:12px}.brand strong{font-size:20px}.brand small{display:none}.header-time strong{font-size:22px}.header-time>span{display:none}.top-tools{gap:15px}.console{height:auto;min-height:calc(100dvh - 54px);grid-template-columns:105px minmax(0,1fr)}.source-rail{min-height:calc(100dvh - 54px)}.source-button{display:block;font-size:11px;padding:9px 7px}.source-button>.icon{display:none}.source-file{font-size:10px}.source-meta{display:block;margin-top:14px}.source-meta dt{margin-top:9px}.source-meta dd{margin-top:2px}.rail-label{margin-left:5px;font-size:10px}.workspace{display:block}.viewer{display:flex;flex-direction:column;min-height:0}.player{height:55vw;min-height:270px;max-height:62vh}.moments{height:142px;flex:none;margin-bottom:15px}.right{overflow:visible;max-height:none}.panel.review{padding:15px}.cvs-row-head{display:flex}.cvs-row-head>span{margin:0}.cvs-thumb{width:108px}.cvs-thumb img{width:106px;height:61px}.cvs-media{gap:12px}.response-detail svg{max-width:260px}.source-rail .rail-bottom{margin-top:auto}.heading h1{max-width:52vw}.video-identity{gap:10px}.viewport-label{font-size:11px}.controls{padding:10px}.control-row{gap:10px}.insight{min-height:42px}.source-tag{font-size:9px}.stage-alert{font-size:11px}.stage-alert>.icon{display:none}.status{font-size:10px;line-height:1.6;padding:7px 1px}.section-head{gap:10px}.section-head .meta{display:none}.section-head>.quiet{margin-left:auto}.cvs-action{max-width:300px}}
+@media(max-width:520px){.console{display:block}.source-rail{min-height:0;display:flex;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;border-right:0;border-bottom:1px solid #304056}.source-rail .rail-label,.source-file,.source-meta,.rail-divider,.rail-bottom{display:none}.source-button,.source-button.secondary{width:auto;flex:1;margin:0;text-align:center;font-size:11px;padding:8px 6px}.source-button>.icon{display:none}.main{padding:0 10px 15px}.heading h1{max-width:65vw;font-size:12px}.viewport-label{display:none}.heading{min-height:45px;margin-bottom:10px}.player{height:65vw;min-height:260px}.overlay-btn .toggle-label{display:none}.control-row{gap:10px}.screen-msg p{font-size:11px}.source-tag{left:8px;top:8px}.stage-alert{left:8px;right:8px;bottom:8px;padding:8px;font-size:10px;gap:5px}.stage-alert button{font-size:10px}.header-time strong{font-size:20px}.brand strong{font-size:19px}.drawer{padding:20px}.dialog{padding:22px}.insight .panel-label{font-size:10px}.insight h2{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-  <aside id="side">
-    <div class="card">
-      <h3>Phase (estimated)</h3>
-      <div class="big" id="phase">-</div>
-      <div class="next" id="next"></div>
-    </div>
-    <div class="card">
-      <h3>Now <span class="chip" id="conf"></span></h3>
-      <div class="big" id="now">-</div>
-      <div class="mid" style="margin-top:8px"><span class="small">Likely goal: </span><span id="goal">-</span></div>
-    </div>
-    <div class="card">
-      <h3>General action <span class="small" style="text-transform:none;letter-spacing:0">(any laparoscopic procedure)</span></h3>
-      <div class="big" id="gen">-</div>
-      <div class="small" id="gennote"></div>
-      <div class="teach bars" id="genbars" style="margin-top:6px"></div>
-    </div>
-    <div class="card">
-      <h3>Critical View of Safety <span class="small" style="text-transform:none;letter-spacing:0">(SAGES / Strasberg)</span></h3>
-      <div class="ck not_seen" id="ck1" title="Cystic duct and cystic artery only"><div class="ic">-</div><div>C1 Only two structures enter the gallbladder</div><div class="st"></div></div>
-      <div class="ck not_seen" id="ck2"><div class="ic">-</div><div>C2 Hepatocystic triangle cleared</div><div class="st"></div></div>
-      <div class="ck not_seen" id="ck3"><div class="ic">-</div><div>C3 Lower third of gallbladder off the liver bed (cystic plate exposed)</div><div class="st"></div></div>
-      <div class="cvsline no" id="cvsline">AI has not detected sufficient CVS evidence</div>
-      <div class="teach bars" id="cvsbars" style="margin-top:6px"></div>
-    </div>
-    <div class="card teach why" id="why" style="display:none">
-      <h3>Why this alert</h3>
-      <div id="whybody"></div>
-    </div>
-    <div class="card teach" id="safetySummary"><h3>Safety summary</h3><div id="suppressed" class="small" style="max-height:160px;overflow:auto">No suppressed triggers.</div></div>
-    <div class="card teach" id="docs" style="display:none">
-      <h3>CVS documentation frames</h3>
-      <div class="ev" id="docimgs"></div>
-    </div>
-  </aside>
-</main>
 
-<section id="quizView" class="view">
-  <div class="qprog" id="qprog"></div>
-  <div id="qload" class="card"><b>CVS quiz — prepared by our medical student</b><p class="small">Loads automatically when the app runs locally. Otherwise choose the quiz folder (it contains CVS_quiz_for_Build.json and the JPG images).</p>
-    <label class="btn" for="quizdir">Open quiz folder</label><input id="quizdir" type="file" webkitdirectory directory multiple></div>
-  <div class="qgrid" id="qbody" style="display:none">
-    <div><img id="qimg" class="qimg" alt="quiz frame"><div class="small" id="qsrc" style="margin-top:6px"></div></div>
-    <div class="card">
-      <h3>Question</h3>
-      <div class="mid" id="qtext"></div>
-      <div id="qopts"></div>
-      <div class="qbtns"><button class="btn primary" id="qsubmit">Submit</button><button class="btn" id="qnext" style="display:none">Next</button></div>
-      <div class="qexp" id="qexp"></div>
-    </div>
-  </div>
-  <div class="card" id="qdone" style="display:none"></div>
-  <p class="small" style="margin-top:14px">Frames: Endoscapes-CVS201 test set (CC BY-NC-SA 4.0), expert labels = mean of 3 raters. Questions and explanations prepared by our medical student. Frame-level teaching labels, not clinical decisions.</p>
+
+
+/* Analysis rail: keep the three CVS rows above supporting records. */
+.workspace { grid-template-columns:minmax(0,1fr) 350px; }
+.right { display:block; background:#1b222c; scrollbar-gutter:stable; }
+.lesson { padding:12px 14px 10px; border-bottom:1px solid #303a47; }
+.lesson-heading,.cvs-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.lesson-heading h2,.cvs-heading h2 { font-size:13px; font-weight:600; color:#d2dce7; margin:0; }
+#lessonState { font-size:11px; color:#9dabbc; }
+#lessonState[data-kind="candidate"] { color:#d9b07f; }
+.lesson-action { margin:4px 0 5px; color:#edf1f7; font-size:19px; line-height:1.4; font-weight:500; }
+.lesson-footer { display:flex; align-items:center; justify-content:space-between; gap:9px; }
+#lessonTime { color:#91a1b3; font-size:11px; font-variant-numeric:tabular-nums; }
+.lesson-footer .btn { background:#293340; border-color:#435063; padding:4px 9px; font-size:11px; }
+.lesson-comparison { margin-top:9px; padding-top:7px; border-top:1px solid #303a47; color:#b9c7d6; font-size:11px; }
+.lesson-comparison summary,.review-secondary summary { cursor:pointer; }
+.lesson-fields { display:grid; grid-template-columns:auto 1fr; gap:3px 10px; margin:7px 0 0; font-size:12px; }
+.lesson-fields dt { color:#9aaabc; }
+.lesson-fields dd { margin:0; color:#c8d7e8; }
+
+.panel.review { padding:11px 14px 10px; }
+.cvs-heading h2 small { margin-left:5px; font-size:11px; font-weight:400; color:#a3b1c2; }
+.cvs-heading .quiet { color:#a1b7ce; padding:0; font-size:11px; }
+.cvs-check .cvs-summary { margin:5px 0 7px; color:#a5b2c3; font-size:11px; line-height:1.5; }
+.cvs-item { display:grid; width:100%; grid-template-columns:54px minmax(0,1fr) auto; align-items:center; gap:8px;
+  padding:5px 0; min-height:48px; border:0; border-top:1px solid #303a47; background:none; text-align:left; }
+.cvs-item:not(:disabled):hover { background:#252e3a; }
+.cvs-item:disabled { color:inherit; opacity:1; cursor:default; }
+.cvs-image { display:block; width:54px; height:32px; background:#121820; overflow:hidden; }
+.cvs-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.cvs-item-info,.cvs-item-time { display:flex; flex-direction:column; min-width:0; }
+.cvs-item-label { font-size:12px; color:#d1dce7; }
+.cvs-item-state { font-size:10px; color:#9eacbd; }
+.cvs-item .model-positive { color:#88c4bb; }
+.cvs-item .model-weak { color:#c9b28e; }
+.cvs-item-time { text-align:right; color:#a2b5c9; font-size:10px; font-variant-numeric:tabular-nums; }
+.cvs-item-time span:empty { display:none; }
+.cvs-check .cvs-caption { margin-top:4px; color:#9baabd; font-size:10px; }
+.review-secondary { color:#9cacc0; border-top:1px solid #303a47; margin-top:9px; padding-top:7px; font-size:11px; }
+.review-secondary p { margin-top:6px; }
+.panel.review .model-detail { margin-top:9px; }
+.right-foot { margin-top:0; color:#93a3b7; padding:6px 14px; }
+.lesson-cues { display:flex; flex-wrap:wrap; column-gap:15px; row-gap:1px; padding:0 0 5px; }
+.lesson-cues .quiet { color:#a1b9d0; padding:1px 0; font-size:10px; }
+.lesson-cues .quiet:hover { text-decoration:underline; }
+.reference-dialog { width:min(100%,900px); }
+.reference-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.reference-pair figure { margin:0; }
+.reference-pair img { width:100%; aspect-ratio:16/10; object-fit:contain; display:block; background:#101824; }
+.reference-pair figcaption { font-size:12px; color:#b4c6da; margin-top:8px; }
+.reference-pair figcaption strong { color:#d9e7f3; margin-right:6px; }
+@media(max-width:1200px) and (min-width:901px) {
+  .workspace { grid-template-columns:minmax(0,1fr) 295px; }
+  .lesson { padding-left:12px; padding-right:12px; }
+}
+@media(max-height:680px) and (min-width:901px) {
+  .heading { min-height:42px; margin-bottom:10px; }
+  .lesson,.panel.review { padding-top:8px; padding-bottom:8px; }
+  .cvs-item { min-height:41px; padding:3px 0; }
+  .cvs-image { height:28px; }
+  .viewer { grid-template-rows:minmax(170px,1fr) auto 125px; }
+}
+@media(max-width:520px) { .reference-pair { grid-template-columns:1fr; } }
+</style></head><body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 16c0-7 5-10 14-10 0 9-3 13-9 13-3 0-5-2-5-3Z"/><path d="m5 20 9-9M9 16v-4m2 2h4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v5h16v-5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m9 5-5 4 5 4M4 9h9a7 7 0 1 1-6 11"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m15 5 5 4-5 4m5-4h-9a7 7 0 1 0 6 11"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="m17 9 4-3v12l-4-3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+</defs></svg>
+<header class="top"><a class="brand" href="/" aria-label="SurgAssist 首页"><span class="brand-mark"><svg class="icon"><use href="#i-video"/></svg></span><strong>SurgAssist</strong><small>手术视频工作站</small></a><div class="console-session"><span class="connection-dot"></span>本机工作站</div><div class="top-tools"><div class="header-time"><span>视频时间</span><strong id="headerClock">00:00</strong></div><button class="quiet" id="helpBtn">帮助</button></div></header>
+<div class="console"><nav class="source-rail" aria-label="视频来源"><div class="rail-label">视频源</div><button class="source-button active" id="uploadBtn"><svg class="icon"><use href="#i-upload"/></svg>本机视频</button><button class="source-button" id="liveInputBtn"><svg class="icon"><use href="#i-video"/></svg>采集设备</button><div class="rail-divider"></div><div class="rail-label">视频信息</div><div class="source-file" id="sourceFile">未导入</div><dl class="source-meta"><dt>术式</dt><dd id="sourceProcedure">—</dd><dt>时长</dt><dd id="sourceDuration">—</dd></dl><div class="rail-divider"></div><button class="source-button secondary" id="historyBtn"><svg class="icon"><use href="#i-clock"/></svg>分析记录</button><div class="rail-bottom"><span class="connection-dot"></span>本机存储<div>SurgAssist</div></div></nav><main class="main"><div class="running-banner" id="resumeBanner" hidden><span>有一段视频正在本机分析，刷新页面不会中断它。</span><button id="resumeBtn">继续查看 →</button></div>
+<div class="heading"><div class="video-identity"><span class="viewport-label">术野画面</span><h1 id="videoTitle">未选择视频</h1></div><div class="subtitle" id="videoSubtitle">本机视频 / 采集设备</div></div><div class="workspace"><section class="viewer stagger" aria-label="视频与回看时间线"><div class="player" id="player"><div class="screen" id="screen"><video id="video" playsinline muted preload="metadata" hidden></video><img class="fallback" id="fallback" alt="分析中的实际画面" hidden><canvas id="boxes" aria-hidden="true"></canvas>
+<div class="welcome" id="welcome"><div class="emblem"><svg class="icon"><use href="#i-video"/></svg></div><h2>未选择视频</h2><p>导入本机视频或连接采集设备</p><button class="btn primary" id="welcomeUpload"><svg class="icon"><use href="#i-upload"/></svg>选择文件</button></div>
+<span class="source-tag" id="sourceTag" hidden><span class="dot"></span><span id="sourceText">已保存的真实分析</span></span><div class="screen-msg" id="screenMsg" hidden><div class="spinner" id="loadingSpinner"></div><strong id="screenMsgTitle">正在准备画面</strong><p id="screenMsgNote">首次打开回放时，会为浏览器准备兼容副本，原片不会改变。</p></div><div class="stage-alert" id="stageAlert" hidden><svg class="icon"><use href="#i-eye"/></svg><span id="stageAlertText"></span><button id="stageEvidence">查看记录</button></div></div>
+<div class="controls"><div class="seek"><input id="seek" type="range" min="0" max="1" value="0" step="0.04" aria-label="视频进度" disabled><div class="markers" id="timelineMarkers"></div></div><div class="control-row"><button class="player-btn play" id="playBtn" aria-label="播放视频" disabled><svg class="icon"><use id="playIcon" href="#i-play"/></svg></button><button class="player-btn" id="backBtn" aria-label="后退5秒" disabled><svg class="icon"><use href="#i-back"/></svg></button><button class="player-btn" id="forwardBtn" aria-label="前进5秒" disabled><svg class="icon"><use href="#i-next"/></svg></button><span class="clock" id="clock">00:00 / 00:00</span><span class="spacer"></span><button class="quiet" id="stopCamera" style="color:#e0bc83;font-size:11px" hidden>结束采集</button><button class="overlay-btn" id="overlayBtn" aria-pressed="true"><span class="switch"></span><span class="toggle-label">器械标注</span></button><button class="player-btn" id="bookmarkBtn" aria-label="标记这一刻" title="标记这一刻" disabled><svg class="icon"><use href="#i-bookmark"/></svg></button><button class="player-btn" id="fullBtn" aria-label="全屏"><svg class="icon"><use href="#i-full"/></svg></button></div></div></div>
+<div class="status" id="statusLine" role="status"><span class="dot"></span><span id="statusText">本机视频与分析</span></div><div class="moments"><div class="section-head"><h2>片段记录</h2><span class="meta" id="eventCount"></span><button class="quiet" id="exportReview">导出复核记录</button></div><div class="lesson-cues" id="lessonCues" aria-label="定位已识别操作" hidden></div><div class="events" id="eventList"><div class="empty-event">暂无片段</div></div></div></section>
+<aside class="right" aria-label="操作讲解与证据">
+<section class="lesson" id="lessonPanel" aria-labelledby="lessonHeading">
+  <div class="lesson-heading"><h2 id="lessonHeading">操作识别</h2><span id="lessonState"></span></div>
+  <div id="lessonAction" class="lesson-action">等待视频输入</div>
+  <div class="lesson-footer"><span id="lessonTime"></span><button class="btn" id="explainFrame" disabled>暂停讲解</button></div>
+  <details class="lesson-comparison" id="trainedComparison" hidden>
+    <summary>同片段模型对照</summary><div id="comparisonBody"></div>
+  </details>
 </section>
-
-<footer id="footView">
-  <div id="tlwrap"><canvas id="tl"></canvas></div>
-  <div class="tlmeta"><span id="tnow">0:00 / 0:00</span>
-    <span class="legend" id="legend"></span>
-    <span id="lat"></span></div>
-</footer>
-
+<section class="panel review" id="reviewPanel">
+<section class="cvs-check" id="safetyExplain" aria-labelledby="cvsLabel" hidden>
+  <div class="cvs-heading">
+    <h2 id="cvsLabel">CVS <small>施夹前安全视野</small></h2>
+    <button class="quiet" id="referenceCVS" aria-label="对照专家标注画面">专家对照</button>
+  </div>
+  <p class="cvs-summary" id="cvsSummary">等待模型分析</p>
+  <div id="cvsEvidence"></div>
+  <p class="cvs-caption">点选条目回看原片。术者确认三项条件。</p>
+</section>
+<details class="review-secondary" id="reviewDetails">
+ <summary id="reviewState">复核记录</summary>
+ <div class="focus" id="reviewFocus" hidden><h4 id="focusTitle"></h4><p id="focusCopy"></p><button class="quiet" id="focusBtn">查看片段</button></div>
+ <p id="reviewCopy">暂无复核记录</p>
+</details><details class="model-detail" id="modelDetail" hidden><summary>分析详情</summary><dl id="technicalData"></dl></details></section><div class="right-foot">研究原型 · 临床判断由术者完成</div></aside></div></main></div>
+<footer class="bottom"><span></span><span></span></footer><input type="file" id="fileInput" accept="video/*,.mkv,.avi" hidden>
+<div class="veil" id="inputModal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="inputTitle"><div class="dialog-head"><h2 id="inputTitle">视频来源</h2><button class="close" data-close="inputModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><p>选择本机文件或采集设备。</p><button class="btn primary wide" id="inputFile">本机视频</button><p style="margin-bottom:25px">导入已有手术视频。</p><button class="btn wide" id="inputCamera">实时采集</button><p>连接采集卡或摄像头。</p></section></div>
+<div class="veil" id="cameraModal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="cameraTitle"><div class="dialog-head"><h2 id="cameraTitle">实时采集</h2><button class="close" data-close="cameraModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><p>将手术视频输出连接到本机采集卡。画面和分析会留存在当前电脑。</p><label class="form-label" for="cameraIndex">视频设备编号</label><select id="cameraIndex"><option value="0">设备 0（默认）</option><option value="1">设备 1</option><option value="2">设备 2</option><option value="3">设备 3</option></select><label class="form-label" for="cameraProcedure">手术类型</label><select id="cameraProcedure"><option value="cholecystectomy">胆囊手术</option><option value="other">其他腹腔镜手术</option></select><p class="form-hint">请确认已连接正确的视频源。录制仅包含视频，不包含声音。</p><div id="cameraError" class="form-error" hidden></div><button class="btn primary wide" id="cameraStart">连接并开始记录</button></section></div>
+<div class="veil" id="uploadModal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="uploadTitle"><div class="dialog-head"><h2 id="uploadTitle">导入视频</h2><button class="close" data-close="uploadModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><p>选择手术类型后开始。新视频在本机推理；同一视频可复用已有分析，页面会明确标注。</p><div class="selected-file"><svg class="icon"><use href="#i-video"/></svg><div><strong id="fileName"></strong><small id="fileSize"></small></div></div><label for="procedure" class="form-label">手术类型</label><select id="procedure"><option value="cholecystectomy">胆囊手术</option><option value="other">其他腹腔镜手术</option></select><p class="form-hint" id="procedureHint">识别器械、动作与组织关系，并整理施夹前的回看线索。</p><label style="display:flex;gap:9px;font-size:12px;line-height:1.8;margin:15px 0;color:#58764a"><input type="checkbox" id="reuseAnalysis" checked>同一视频已有分析时，直接回放真实记录</label><div class="form-error" id="uploadError" hidden></div><div id="uploadProgress" hidden><div class="progress"><span id="uploadFill"></span></div><p id="uploadProgressText">正在传送到本机分析进程…</p></div><button class="btn primary wide" id="startBtn">开始分析 <svg class="icon"><use href="#i-arrow"/></svg></button><p style="text-align:center;font-size:11px;margin-bottom:0">不调用云端接口 · 初次加载模型需要等待片刻</p></section></div>
+<div class="veil" id="libraryModal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="libraryTitle"><div class="dialog-head"><h2 id="libraryTitle">分析记录</h2><button class="close" data-close="libraryModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><p id="libraryIntro">继续查看本机记录，或选择一段已保存的真实分析。</p><div id="libraryList"></div></section></div>
+<div class="veil" id="helpModal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle">使用帮助</h2><button class="close" data-close="helpModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><p>从左侧导入视频并选择术式。复用已有结果时，画面会标注“分析回放”。</p><p>右侧显示当前操作和 CVS。点击“暂停讲解”可查看原片、可能目的及上下文，并保存点评。</p><p>胆囊手术的视频支持 CVS 候选画面留存。复核记录可展开查看，片段记录可在视频下方导出。</p></section></div>
+<div class="veil" id="referenceModal" hidden>
+  <section class="dialog reference-dialog" role="dialog" aria-modal="true" aria-labelledby="referenceTitle">
+    <div class="dialog-head"><h2 id="referenceTitle">CVS 参考画面</h2><button class="close" data-close="referenceModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="reference-pair">
+      <figure><img src="/quiz/164_2825.jpg" alt="专家标注仅满足两项的参考画面" loading="lazy"><figcaption><strong>2/3 项</strong> 胆囊板暴露未在此帧得到确认</figcaption></figure>
+      <figure><img src="/quiz/196_36025.jpg" alt="专家标注满足三项的参考画面" loading="lazy"><figcaption><strong>3/3 项</strong> 该帧三项均有专家标注</figcaption></figure>
+    </div>
+    <p>这是两个病例的单帧标注。左图可用于讨论缺哪项证据，无法据此评定整台手术。</p>
+    <p>Endoscapes-CVS201 · CC BY-NC-SA 4.0 · <a href="/quiz/LICENSE.txt" target="_blank" rel="noopener">素材许可</a></p>
+  </section>
+</div><div class="drawer-veil" id="evidenceModal" hidden><section class="drawer" role="dialog" aria-modal="true" aria-labelledby="evidenceTitle"><div class="dialog-head"><span class="eyebrow">操作复核</span><button class="close" data-close="evidenceModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><span class="at" id="evidenceTime"></span><h2 id="evidenceTitle"></h2><p class="context" id="evidenceContext"></p><div class="panel-label" style="margin-bottom:10px">识别记录</div><p id="evidenceObservation" style="font-size:16px;line-height:1.9"></p><p id="evidenceGoal" style="font-size:12px;color:#839178"></p><div class="evidence-grid" id="evidenceImages"></div><div class="notice" id="evidenceNotice"></div><div class="actions"><button class="btn primary" id="replayMoment">提前 3 秒回放</button><button class="btn" id="jumpMoment">停在这一刻</button></div><section class="human-review"><h3>人工点评与复核</h3><div id="reviewExisting" class="review-existing"></div><textarea id="reviewNote" rows="2" maxlength="2000" placeholder="填写对这个片段的点评或观察结果" aria-label="人工复核备注"></textarea><div class="review-buttons" id="reviewButtons"></div><p>记录保存在本机，与模型结果分开。</p></section><details class="model-detail"><summary>原始记录</summary><pre id="rawMessage" style="white-space:pre-wrap;font:11px/1.8 'Microsoft YaHei UI';color:#85927c"></pre></details></section></div><div class="toast" id="toast" role="status" hidden></div>
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const vid = $('vid'), cv = $('boxes'), ctx = cv.getContext('2d');
-  const tl = $('tl'), tctx = tl.getContext('2d');
-  let rows = [], times = [], alerts = [], phaseSegs = [], files = {}, pauseCards = [], docFrames = [];
-  let mode = 'teaching', currentRunPath = null;
+(()=>{'use strict';
+if(location.port==='8765'){location.replace('http://127.0.0.1:8766'+location.pathname+location.search);return;}
+const $=id=>document.getElementById(id),video=$('video'),canvas=$('boxes'),ctx=canvas.getContext('2d');
+const S={review:[],reviewLoaded:false,cvsSamples:[],cvsLast:-1,frameKeys:{},generalSegment:null,lastGeneralEvent:null,replay:false,rows:[],times:[],events:[],marks:[],run:null,title:'',procedure:'cholecystectomy',running:false,cursor:0,local:false,remote:false,started:false,waiting:false,userPaused:false,boxes:true,library:[],active:null,polling:false,timer:null,generation:0,selected:null,file:null,objectURL:null,lastRow:null,mediaVersion:0};
+const TOOLS={grasper:['抓钳','#70d1b3'],bipolar:['双极电凝钳','#c7b5e6'],hook:['电钩','#9ec3ed'],scissors:['剪刀','#e6adb4'],clipper:['施夹器','#e9c386'],irrigator:['冲洗吸引器','#b1d28e'],specimen_bag:['标本袋','#dfc4a0']};
+const VERBS={grasp:'夹持',retract:'牵拉',dissect:'分离',coagulate:'凝血',clip:'施夹于',cut:'切断',aspirate:'吸引',irrigate:'冲洗',pack:'装袋',null_verb:'暂未出现稳定动作'};
+const TARGETS={gallbladder:'胆囊',cystic_plate:'胆囊板',cystic_duct:'胆囊管',cystic_artery:'胆囊动脉',cystic_pedicle:'胆囊管区域',blood_vessel:'血管',fluid:'液体',abdominal_wall_cavity:'腹壁或腹腔',liver:'肝脏',adhesion:'粘连组织',omentum:'网膜',peritoneum:'腹膜',gut:'肠道',specimen_bag:'标本袋',null_target:''};
+const GENERAL={AbdominalEntry:'建立腹腔入路',HookCut:'电钩切割',LocPanoView:'局部视野观察',Needle:'缝合（持针）',PanoView:'全景观察',Suction:'吸引',UseClipper:'施夹'};
+const PHASE={Preparation:'准备阶段','Calot triangle dissection':'肝胆三角解剖','Clipping and cutting':'施夹与切断','Gallbladder dissection':'胆囊游离',Packaging:'标本装袋','Cleaning/coagulation':'清洗与凝血',Retraction:'胆囊取出','Gallbladder retraction (removal)':'胆囊取出'};
+const GOALS={'Clear the view':'让操作区域看得更清楚','Close or repair tissue':'闭合或修补组织','Control bleeding or coagulate tissue':'控制出血或凝固组织','Create a working channel for the scope or instruments':'为镜头或器械建立工作通道','Divide a structure after secure control':'在控制相关结构后进行分离或切断','Establish laparoscopic access':'建立腹腔镜入路','Expose the hepatocystic triangle':'牵开组织，让肝胆三角更容易辨认','Improve visualization of the dissection area':'改善分离区域的视野','Inspect a more localized region while retaining surrounding context':'在保留周围参照的同时，观察局部区域','Inspect anatomy before clipping':'在施夹前看清相关解剖','Open the peritoneal covering to expose anatomy':'分离表面腹膜，显露下方结构','Prepare to secure the identified duct':'准备处理已辨认的管道结构','Provide counter-traction and expose anatomy':'提供对向牵拉，暴露操作区域','Secure the cystic artery before division':'在切断前处理胆囊动脉','Secure the cystic duct before division':'在切断前处理胆囊管','Separate gallbladder from the liver bed':'将胆囊与肝床分离','Separate tissue planes':'沿组织间隙进行分离','Separate tissue to expose relevant anatomy':'分离组织以显露相关解剖','Stabilize tissue during another maneuver':'固定组织，配合另一项操作','Survey the operative field and orient anatomy':'巡视术野，辨认解剖方向'};
+const LEVEL={ANTICIPATORY:{title:'施夹前复核',copy:'触发：检测到施夹器。复核：施夹前的结构辨认及 CVS 三项证据。',short:'施夹前观察'},CRITICAL:{title:'施夹／切断复核',copy:'触发：识别到施夹或切断。复核：处理前的结构确认与操作过程。',short:'施夹／切断回顾'},SEQUENCE:{title:'操作顺序复核',copy:'触发：识别到切断，未记录到此前的施夹。复核原片中的操作顺序，识别可能遗漏。',short:'操作顺序回顾'},OK:{title:'CVS 候选证据',copy:'模型曾在同一时刻记录到三项线索。请直接查看画面，仍由术者判断。',short:'候选证据'},MARK:{title:'手动标记',copy:'这是保存在当前浏览器中的书签，可以随时返回查看。',short:'我的书签'}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clock=t=>{t=Math.max(0,Math.floor(Number(t)||0));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const duration=()=>Number.isFinite(video.duration)?video.duration:(S.times.at(-1)||0),show=(id,v=true)=>$(id).hidden=!v;
+let toastTimer,lastFocus;
+function toast(text){$('toast').textContent=text;show('toast');clearTimeout(toastTimer);toastTimer=setTimeout(()=>show('toast',false),4500)}
+function status(text,type=''){$('statusText').textContent=text;$('statusLine').className='status '+type}
+function message(title,note='',spin=true){$('screenMsgTitle').textContent=title;$('screenMsgNote').textContent=note;show('loadingSpinner',spin);show('screenMsg')}
+function source(text){show('sourceTag');$('sourceText').textContent=text}
+async function api(path,options){const r=await fetch(path,options);let j;try{j=await r.json()}catch{throw Error('本机应用返回了无法读取的信息')}if(!r.ok){const e=Error(j.error||'请求未能完成');e.status=r.status;throw e}return j}
+function modal(id){lastFocus=document.activeElement;document.querySelectorAll('.veil,.drawer-veil').forEach(e=>e.hidden=true);show(id);setTimeout(()=>$(id).querySelector('button,select,input')?.focus(),0)}
+function close(id){show(id,false);lastFocus?.focus?.()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));document.querySelectorAll('.veil,.drawer-veil').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)close(m.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.veil,.drawer-veil').forEach(m=>m.hidden=true);lastFocus?.focus?.()}if(e.code==='Space'&&!e.target.closest('input,textarea,select,button,summary')&&!document.querySelector('.veil:not([hidden]),.drawer-veil:not([hidden])')){e.preventDefault();togglePlay()}});
+function generalPresentation(g, hasRow) {
+  const stable = g?.display_visible && GENERAL[g.stable];
+  if (stable) return {label: stable, state: '稳定识别', kind: 'stable', time: g.t_scored};
+  const candidate = GENERAL[g?.action];
+  if (candidate) return {label: candidate, state: '候选 · 尚未稳定', kind: 'candidate', time: g.t_scored};
+  if (!hasRow) return {label: S.running ? '正在启动动作分析' : '等待动作分析记录', state: ''};
+  if (g?.status === 'warming_up') return {label: '正在积累视频帧', state: '尚无动作输出'};
+  return {label: '此处没有动作结果', state: ''};
+}
+function observation(row) {
+  const s = row?.specialist?.triplet_stable;
+  if (s) {
+    const tool = TOOLS[s.instrument]?.[0] || '器械';
+    if (s.verb === 'null_verb') return tool+'已进入画面，动作尚未稳定';
+    return tool+'正在'+(VERBS[s.verb]||'操作')+(TARGETS[s.target]||'');
+  }
+  const g = row?.general;
+  if (S.procedure === 'other') {
+    const result = generalPresentation(g, !!row);
+    return result.kind === 'candidate' ? '候选：'+result.label : result.label;
+  }
+  if (g?.display_visible && GENERAL[g.stable]) return GENERAL[g.stable];
+  return S.running ? '识别中' : '暂无稳定动作';
+}
+const GENERAL_GOALS={Needle:'通过针线完成组织缝合或修补',HookCut:'切开或分离组织，推进当前操作',UseClipper:'夹闭或控制目标结构',Suction:'移除液体，改善操作区域的可见性',AbdominalEntry:'建立后续腹腔镜操作的工作通道',PanoView:'巡视术野，重新辨认操作方向',LocPanoView:'观察局部区域，保留周围组织参照'};
+function rowAt(t){let l=0,h=S.times.length-1,k=-1;while(l<=h){const m=(l+h)>>1;if(S.times[m]<=t+1e-8){k=m;l=m+1}else h=m-1}return k<0?null:S.rows[k]}
 
-  const TOOL = {grasper:['抓钳','#39c5bb'], bipolar:['双极电凝钳','#a371f7'], hook:['电钩','#58a6ff'],
-    scissors:['剪刀','#f778ba'], clipper:['施夹器','#e3b341'], irrigator:['冲洗吸引器','#7ee787'], specimen_bag:['标本袋','#ffa657']};
-  const PHASE_COL = {'Preparation':'#6e7681','Calot triangle dissection':'#1f6feb','Clipping and cutting':'#d29922',
-    'Gallbladder dissection':'#2ea043','Packaging':'#a371f7','Cleaning/coagulation':'#39c5bb','Retraction':'#8b949e','Gallbladder retraction (removal)':'#8b949e'};
-  const ALERT_COL = {anticipatory:'#d29922', review:'#d29922', critical:'#da3633', sequence:'#da3633', ok:'#2ea043', info:'#2ea043'};
-  const ALERT_TITLE = {anticipatory:'Clip applier detected - insufficient CVS evidence', critical:'Clipping/cutting detected - consider a momentary pause',
-    sequence:'Cut detected - prior clip not detected', ok:'CVS criteria appear demonstrated - verify directly', info:'CVS criteria appear demonstrated - verify directly', review:'Safety check'};
-  const CK_ACTION = {c1:'Confirm only two structures enter the gallbladder (cystic duct and cystic artery)', c2:'Clear the hepatocystic triangle', c3:'Separate the lower third of the gallbladder from the liver bed to expose the cystic plate'};
+const ACTION_REVIEW={
+ Needle:{title:'缝合复核',short:'缝合操作复核',copy:'复核要点：进针与出针过程、针线可见性、组织对合。'},
+ HookCut:{title:'切割复核',short:'切割操作复核',copy:'复核要点：切割前的组织辨认、作用位置及邻近结构。'},
+ UseClipper:{title:'施夹复核',short:'施夹操作复核',copy:'复核要点：目标结构辨认、夹闭过程与后续操作顺序。'},
+ Suction:{title:'吸引过程复核',short:'吸引前后回顾',copy:'复核要点：吸引前后视野变化及后续操作。'},
+ AbdominalEntry:{title:'入路过程复核',short:'入路过程回顾',copy:'复核要点：建立入路及进入腹腔后的观察过程。'},
+ PanoView:{title:'全景观察',short:'视野观察节点',copy:'复核要点：视野调整、操作定位与后续衔接。'},
+ LocPanoView:{title:'局部观察',short:'局部观察节点',copy:'复核要点：局部观察区域与后续操作。'}
+};
+function eventInfo(e){return e.info||LEVEL[e.level]||LEVEL.ANTICIPATORY}
+function generalEvent(r){
+ if(S.procedure!=='other')return;
+ const g=r.general,k=g?.display_visible?g.stable:null,t=r.t_video;
+ if(!k||!ACTION_REVIEW[k]){if(S.generalSegment&&t-S.generalSegment.last>1)S.generalSegment=null;return}
+ let segment=S.generalSegment;
+ if(!segment||segment.key!==k||t-segment.last>1){segment=S.generalSegment={key:k,start:t,last:t,emitted:false,previous:S.lastGeneralEvent?.key};return}
+ segment.last=t;
+ if(segment.emitted||t-segment.start<.8)return;
+ segment.emitted=true;
+ if(S.lastGeneralEvent?.key===k&&t-S.lastGeneralEvent.t<15)return;
+ const info={...ACTION_REVIEW[k]};
+ const transition=segment.previous&&segment.previous!==k?'此前记录：'+(GENERAL[segment.previous]||segment.previous)+'；当前：'+GENERAL[k]+'。':'';
+ const reason=transition+'稳定显示“'+GENERAL[k]+'”持续 '+(t-segment.start).toFixed(1)+' 秒（'+clock(segment.start)+'–'+clock(t)+'），自动建立回看节点';
+ S.events.push({t,level:'GENERAL',row:r,info,reason});S.lastGeneralEvent={key:k,t};
+}
 
-  const fmt = s => { if (!isFinite(s)) return '0:00'; s = Math.max(0, s); const m = Math.floor(s/60), x = Math.floor(s%60); return m + ':' + String(x).padStart(2,'0'); };
-  const get = (o, path, d=null) => { let c = o; for (const k of path.split('.')) { if (c == null || typeof c !== 'object' || !(k in c)) return d; c = c[k]; } return c ?? d; };
 
-  // ---------- loading ----------
-  function setStatus(t){ $('status').textContent = t; }
-  async function ingest(fileList){
-    files = {};
-    for (const f of fileList) files[(f.webkitRelativePath || f.name).split('/').pop()] = f;
-    const jsonl = files['live.jsonl'];
-    const video = files['video.mp4'] || Object.values(files).find(f => /\.(mp4|webm|mov|m4v)$/i.test(f.name) && !/overlay/i.test(f.name))
-                  || Object.values(files).find(f => /\.(mp4|webm|mov|m4v)$/i.test(f.name));
-    if (!jsonl){ setStatus('live.jsonl not found'); return; }
-    if (!video){ setStatus('video file not found (put video.mp4 in the folder)'); }
-    const text = await jsonl.text();
-    parseRows(text);
-    pauseCards = [];
-    for (const [n,f] of Object.entries(files)){
-      const m = n.match(/^pause_([\d.]+)\.json$/); if (m) { try { pauseCards.push({t:+m[1], card: JSON.parse(await f.text())}); } catch(e){} }
+const CVS_NAMES={c1:'仅两条结构进入胆囊',c2:'肝胆三角已清除',c3:'胆囊下部已游离'};
+const HUMAN={confirmed:'人工确认',not_confirmed:'人工未确认',unassessable:'人工暂无法判断',reviewed:'已复核',attention:'需关注',unreviewed:'待复核'};
+function reviewAt(target,t,event=null){return S.review.filter(r=>r.target===target&&r.frame_time<=t+1e-8&&(target!=='event'||(Math.abs(r.event_time-event.t)<.001&&r.event_level===event.level))).at(-1)}
+function reviewBadge(e){const r=reviewAt('event',duration(),e);return r?HUMAN[r.status]:'待复核'}
+function activeReview(t){const prior=S.events.filter(e=>e.t<=t+1e-8);const pending=prior.filter(e=>!['reviewed'].includes(reviewAt('event',t,e)?.status));const safety=pending.filter(e=>['ANTICIPATORY','CRITICAL','SEQUENCE'].includes(e.level));return safety.at(-1)||pending.at(-1)||prior.at(-1)||null}
+function renderReviewState(t) {
+  const occurred = S.events.filter(event=>event.t<=t+1e-8);
+  const pending = occurred.filter(event=>reviewAt('event',t,event)?.status!=='reviewed');
+  $('reviewState').textContent = pending.length ? '复核记录 · '+pending.length+' 项待看' : '复核记录';
+}
+async function loadReview(){const version=S.generation;if(!S.run)return;try{const data=await api('/api/runs/'+encodeURIComponent(S.run)+'/review');if(version!==S.generation)return;S.review=data.records||[];S.reviewLoaded=true;S.lastRow=null;renderEvents()}catch{}}
+function collectCVS(r){const c=r.specialist?.cvs;if(!c||!Number.isFinite(c.t_scored)||c.t_scored<=S.cvsLast||c.t_scored>r.t_video+1e-8)return;if(['c1','c2','c3'].some(k=>!Number.isFinite(c[k])))return;S.cvsSamples.push({t:c.t_scored,c,arrived:r.t_video});S.cvsLast=c.t_scored}
+const CVS_KEYS = Object.keys(CVS_NAMES);
+function meetsCVS(sample, key) {
+  return sample.c[key] >= (sample.c.thresholds?.[key] ?? .44);
+}
+
+function cvsAt(time, includeCurrent=true) {
+  const arrived = S.cvsSamples.filter(sample => includeCurrent ? sample.arrived <= time + 1e-8 : sample.arrived < time - 1e-8);
+  const latest = arrived.at(-1);
+  const recent = arrived.filter(sample => sample.t >= time - 60);
+  const joint = recent.findLast(sample => CVS_KEYS.every(key => meetsCVS(sample,key)));
+  const retained = Object.fromEntries(CVS_KEYS.map(key => [key, arrived.findLast(sample => meetsCVS(sample,key))]));
+  return {latest, recent, joint, retained};
+}
+
+function frameURL(t){return '/api/runs/'+encodeURIComponent(S.run)+'/frame.jpg?t='+t.toFixed(3)}
+
+function renderCVS(row,t) {
+  if (S.procedure !== 'cholecystectomy') return;
+  const {latest, recent, joint, retained} = cvsAt(t);
+  $('cvsSummary').textContent = latest
+    ? '近 60 秒 · '+(joint ? '有三项联合候选 '+clock(joint.t) : '未检出三项联合候选')
+    : '等待模型分析';
+  const box = $('cvsEvidence');
+  if (!box.children.length) {
+    box.innerHTML = CVS_KEYS.map(key => `
+      <button class="cvs-item" type="button" data-criterion="${key}">
+        <span class="cvs-image"><img id="image_${key}" alt="" loading="lazy" hidden></span>
+        <span class="cvs-item-info">
+          <span class="cvs-item-label">${CVS_NAMES[key]}</span>
+          <span id="model_${key}" class="cvs-item-state"></span>
+        </span>
+        <span class="cvs-item-time"><span id="time_${key}"></span><span id="human_${key}"></span></span>
+      </button>`).join('');
+  }
+  for (const key of CVS_KEYS) {
+    const saved = retained[key];
+    const candidate = saved || recent.reduce((best,sample)=>!best||sample.c[key]>best.c[key]?sample:best,null);
+    const hit = latest && meetsCVS(latest,key);
+    const weak = latest && Number.isFinite(latest.c.possible_thresholds?.[key]) && latest.c[key] >= latest.c.possible_thresholds[key];
+    const marker = $('model_'+key);
+    marker.textContent = hit ? '当前检出' : weak ? '当前弱候选' : latest ? '当前未检出' : '待分析';
+    marker.className = 'cvs-item-state'+(hit ? ' model-positive' : weak ? ' model-weak' : '');
+    const human = reviewAt(key,t);
+    $('human_'+key).textContent = human ? HUMAN[human.status]+' '+clock(human.frame_time) : '';
+    const img = $('image_'+key);
+    if (!candidate) {
+      img.hidden = true;
+      delete S.frameKeys[key];
+    } else if (S.frameKeys[key] !== candidate.t) {
+      S.frameKeys[key] = candidate.t;
+      img.hidden = false;
+      img.onerror = ()=>{img.hidden=true};
+      img.src = frameURL(candidate.t);
     }
-    pauseCards.sort((a,b)=>a.t-b.t);
-    docFrames = Object.keys(files).filter(n => /^cvs_documentation_.*\.(jpg|png)$/i.test(n)).sort();
-    renderDocs();
-    if (video){ vid.src = URL.createObjectURL(video); $('empty').style.display = 'none'; }
-    let cfg = null; if (files['run_config.json']) { try { cfg = JSON.parse(await files['run_config.json'].text()); } catch(e){} }
-    if (cfg && ['live','teaching'].includes(cfg.display_mode || cfg.ui_mode)) setMode(cfg.display_mode || cfg.ui_mode);
-    setStatus(rows.length + ' analysis steps' + (video ? ' - ' + video.name : ''));
-    drawTimeline();
-  }
-  function parseRows(text){
-    const arr = [];
-    for (const line of text.split(/\r?\n/)) { if (!line.trim()) continue; try { arr.push(JSON.parse(line)); } catch(e){} }
-    setRows(arr);
-  }
-  function setRows(arr){
-    rows = arr;
-    rows.sort((a,b) => a.t_video - b.t_video);
-    times = rows.map(r => r.t_video);
-    alerts = [];
-    rows.forEach(r => (r.flags || []).forEach(f => {
-      const type = f.level ? f.level.toLowerCase() : (f.type === 'info' ? 'ok' : f.type);
-      alerts.push({t: typeof f.t === 'number' ? f.t : r.t_video, type, f, row: r});
-    }));
-    // phase segments
-    phaseSegs = []; let cur = null;
-    rows.forEach(r => { const p = get(r,'phase.name'); if (!p) return;
-      if (!cur || cur.name !== p){ if (cur) cur.end = r.t_video; cur = {name:p, start:r.t_video, end:r.t_video}; phaseSegs.push(cur); } else cur.end = r.t_video; });
-    const names = [...new Set(phaseSegs.map(s=>s.name))];
-    $('legend').innerHTML = names.map(n => `<span><i style="background:${PHASE_COL[n]||'#6e7681'}"></i>${n}</span>`).join('')
-      + (alerts.length ? '<span><i style="background:#d29922"></i>alert</span>' : '');
-  }
-  $('pickdir').addEventListener('change', e => ingest(e.target.files));
-  $('pickfiles').addEventListener('change', e => ingest(e.target.files));
-  // If served over http next to a run folder: ?run=runs/demo_case09_v5
-  (async () => {
-    const run = new URLSearchParams(location.search).get('run'); if (!run || location.protocol === 'file:') return;
-    try {
-      currentRunPath=run;
-      const response=await fetch(run + '/live.jsonl');if(!response.ok)throw Error(response.status);const t=await response.text();parseRows(t);
-      const cfg=await (await fetch(run+'/run_config.json')).json();if(cfg.display_mode)setMode(cfg.display_mode);
-      vid.src = run + '/video.mp4'; $('empty').style.display = 'none'; setStatus(rows.length + ' analysis steps'); drawTimeline();
-    } catch(e){ setStatus('could not load ' + run); }
-  })();
-
-  // ---------- mode ----------
-  function setMode(m){ mode = m; document.body.classList.remove('live','teaching'); document.body.classList.add(m); const am=document.getElementById('anamode'); if (am) am.value=m;
-    document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); update(true); }
-  document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
-
-  // ---------- lookup ----------
-  function rowAt(t){ // latest row with t_video <= t (past only)
-    let lo = 0, hi = times.length - 1, ans = -1;
-    while (lo <= hi){ const mid = (lo+hi) >> 1; if (times[mid] <= t + 1e-6){ ans = mid; lo = mid+1; } else hi = mid-1; }
-    return ans >= 0 ? rows[ans] : null;
-  }
-  function activeAlert(t){
-    const hold = 6; let best = null;
-    for (const a of alerts){ if (a.t <= t && t - a.t <= hold) { if (!best || a.t >= best.t) best = a; } }
-    return best;
-  }
-  function lastAlert(t){ let b = null; for (const a of alerts) if (a.t <= t) b = a; return b; }
-
-  // ---------- render ----------
-  function checklist(r){
-    const c = get(r,'cvs_checklist');
-    if (Array.isArray(c)) {
-      const names={'Demonstrated':'seen','Unclear in current view':'unclear','Not demonstrated in current view':'not_seen','Seen':'seen','Not clear yet':'unclear','Not seen':'not_seen'};
-      const out={};c.forEach(item=>out[item.criterion]=names[item.state]||'not_seen');
-      out.all_seen_at=get(r,'safety.cvs_seen_last_60s')?get(r,'safety.cvs_seen_at'):null;return out;
+    $('time_'+key).textContent = candidate ? (saved?'留存 ':'参考 ')+clock(candidate.t) : '—';
+    for (const button of box.querySelectorAll('[data-criterion="'+key+'"]')) {
+      button.disabled = !candidate;
+      button.onclick = ()=>openCriterion(key,candidate);
     }
-    if (c) return c;
-    // fallback for older runs: best value in last 60 s vs threshold (two states only)
-    const mx = get(r,'specialist.cvs_max_last_60s'), th = get(r,'specialist.cvs.thresholds');
-    if (!mx || !th) return null;
-    const st = k => (mx[k] != null && th[k] != null && mx[k] >= th[k]) ? 'seen' : 'not_seen';
-    return {c1:st('c1'), c2:st('c2'), c3:st('c3'), all_seen_at: get(r,'specialist.cvs_simultaneous_confirmed_last_60s') ? r.t_video : null};
   }
-  const ST = {seen:['&#10003;','Demonstrated'], unclear:['?','Unclear in current view'], not_seen:['-','Not demonstrated in current view']};
-  let lastRowId = null, lastAlertKey = null;
-  function update(force){
-    const t = vid.currentTime || 0;
-    $('tnow').textContent = fmt(t) + ' / ' + fmt(vid.duration || (times.length ? times[times.length-1] : 0));
-    const r = rowAt(t);
-    drawBoxes(r);
-    drawPlayhead();
-    if (!r) return;
-    if (r !== lastRowId || force){
-      lastRowId = r;
-      // phase + next
-      const ph = get(r,'phase');
-      $('phase').textContent = ph && ph.name ? ph.name : '-';
-      const nx = get(r,'next_step.text') || (ph && ph.next ? `Next: ${ph.next}` : '');
-      const rq = ph && ph.next_requirement ? ` <span class="req">- ${ph.next_requirement}</span>` : '';
-      $('next').textContent = nx;
-      const suppressed=get(r,'safety.suppressed_triggers',[]);
-      $('suppressed').innerHTML=suppressed.length?suppressed.map(item=>`<div>${fmt(item.t_video)} - ${item.title||item.level}<br><span>${item.reason}</span></div>`).join(''):'No suppressed triggers.';
-      // now
-      $('now').textContent = get(r,'parse.observation') || '-';
-      $('goal').textContent = get(r,'parse.likely_goal') || '-';
-      const cf = get(r,'parse.confidence'); const ce = $('conf'); ce.textContent = cf ? cf : ''; ce.className = 'chip ' + (cf||'');
-      // general
-      let gl;
-      if (r.general && 'display_label_plain' in r.general) gl = r.general.display_label_plain || '-';
-      else if (r.general && 'display_label' in r.general) gl = r.general.display_label || '-';
-      else gl = get(r,'general.stable_label_plain') || get(r,'general.label_plain') || '-';
-      $('gen').textContent = gl;
-      const head = get(r,'general.head');
-      $('gennote').textContent = head === 'full' ? 'Trained by us on SLAM (4,097 clips, 24 training patients)' : (head ? 'Trained by us on SLAM (' + head + ')' : '');
-      const ap = get(r,'general.action_probs');
-      $('genbars').innerHTML = ap ? Object.entries(ap).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v]) =>
-        `<div class="row"><span class="nm">${k}</span><span class="bg"><span class="fg" style="width:${(v*100).toFixed(0)}%;display:block"></span></span><span class="v">${(v*100).toFixed(0)}%</span></div>`).join('') : '';
-      // checklist
-      const c = checklist(r);
-      for (const k of ['c1','c2','c3']){
-        const el = $('ck' + k[1]); const s = c ? (c[k] || 'not_seen') : 'not_seen';
-        el.className = 'ck ' + s; el.querySelector('.ic').innerHTML = ST[s][0]; el.querySelector('.st').textContent = ST[s][1];
-      }
-      const cl = $('cvsline');
-      if (c && c.all_seen_at != null){ cl.className = 'cvsline ok'; cl.textContent = 'CVS criteria appear demonstrated at ' + fmt(c.all_seen_at) + ' - verify directly'; }
-      else { const n = c ? ['c1','c2','c3'].filter(k => c[k] === 'seen').length : 0; cl.className = 'cvsline no'; cl.textContent = 'CVS not fully demonstrated (AI detected ' + n + '/3) - all three required before clipping'; }
-      const cv1 = get(r,'specialist.cvs'), mx = get(r,'specialist.cvs_max_last_60s');
-      $('cvsbars').innerHTML = (cv1 && cv1.c1 != null) ? ['c1','c2','c3'].map(k => {
-        const v = cv1[k] || 0, m = mx ? mx[k] : null, th = get(cv1,'thresholds.'+k);
-        return `<div class="row"><span class="nm">${k.toUpperCase()} now${m!=null?' / best 60 s':''}</span><span class="bg"><span class="fg" style="width:${Math.min(100,v*100).toFixed(0)}%;display:block"></span></span><span class="v">${v.toFixed(2)}${m!=null?' / '+m.toFixed(2):''}</span></div>`;
-      }).join('') + `<div class="small">Thresholds: ${get(cv1,'threshold_status') || 'see configs/cvs.yaml'}</div>` : '';
-      $('lat').textContent = r.latency_ms ? 'analysis delay ' + Math.round(r.latency_ms) + ' ms' : '';
+}
+
+function priorCVSLine(time) {
+  const {joint, recent} = cvsAt(time,false);
+  if (joint) return '此前有三项联合候选（'+clock(joint.t)+'）。请结合原片核对术野。';
+  if (!recent.length) return '该时刻之前没有可用的 CVS 模型窗口。';
+  return '此前一分钟未检出三项联合候选。请回看原片，核对解剖与操作顺序。';
+}
+
+function openCriterion(k,best){if(!best)return;const cutoff=best.c.thresholds?.[k]??.44;const e={t:best.t,level:'CVS',target:k,row:rowAt(best.t),info:{title:CVS_NAMES[k],short:'CVS 人工核对',copy:'请根据这张候选画面及前后原片，判断该项是否能够确认。'},reason:'模型窗口 '+clock(best.t)+'，分值 '+best.c[k].toFixed(3)+'，确认阈值 '+cutoff.toFixed(2)};evidence(e);$('evidenceImages').innerHTML='<figure><img src="'+frameURL(best.t)+'" alt="所选CVS候选原始画面"><figcaption>原片候选画面 '+clock(best.t)+'，模型窗口终点</figcaption></figure>';$('evidenceNotice').textContent=best.c[k]>=cutoff?'该项达到模型确认阈值，仍需直接核对解剖。单项记录不能替代三项共同确认。':'该项未达到模型确认阈值。这是供人工查阅的候选画面，不能称为已满足条件。'}
+function prepareReview(e){$('reviewNote').value='';const target=e.target||'event',old=reviewAt(target,duration(),e);$('reviewExisting').textContent=old?(HUMAN[old.status]+' · 视频 '+clock(old.frame_time)+(old.note?' · '+old.note:'')):'尚无人工复核记录';const options=e.level==='TEACHING'?[['reviewed','保存点评'],['attention','标记需讨论']]:target==='event'?[['reviewed','已复核'],['attention','需关注'],['unreviewed','保持待复核']]:[['confirmed','能够确认'],['not_confirmed','不能确认'],['unassessable','暂无法判断']];$('reviewButtons').innerHTML=options.map(([k,v])=>'<button class="btn" data-review="'+k+'">'+v+'</button>').join('');$('reviewButtons').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>saveReview(e,b.dataset.review))}
+async function saveReview(e,state){if(!S.run)return;const run=S.run,version=S.generation;const payload={target:e.target||'event',status:state,frame_time:e.t,event_time:e.target?null:e.t,event_level:e.level,note:$('reviewNote').value.trim()};$('reviewButtons').querySelectorAll('button').forEach(b=>b.disabled=true);try{const data=await api('/api/runs/'+encodeURIComponent(run)+'/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(version!==S.generation)return;S.review.push(data.record);S.lastRow=null;renderEvents();prepareReview(e);toast(e.level==='TEACHING'?'已保存片段点评':'已保存人工复核记录')}catch(error){toast('未能保存：'+error.message);prepareReview(e)}}
+$('exportReview').onclick=()=>{if(!S.run||!S.rows.length){toast('暂无可导出的分析记录');return}const t=S.remote?S.times.at(-1):video.currentTime;const out=[['来源','视频时间（秒）','类型','状态','内容']];for(const e of S.events.filter(x=>x.t<=t+1e-8)){const r=reviewAt('event',t,e);out.push(['模型事件',e.t,eventInfo(e).short,r?HUMAN[r.status]:'待复核',eventInfo(e).copy])}for(const r of S.review.filter(x=>x.frame_time<=t+1e-8))out.push(['人工复核',r.frame_time,r.event_level==='TEACHING'?'片段点评':r.target==='event'?r.event_level:CVS_NAMES[r.target],HUMAN[r.status],r.note]);const csv='\uFEFF'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=S.title.replace(/\.[^.]+$/,'')+'_复核记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+function appendRows(rows,reset=false){if(reset){S.rows=[];S.times=[];S.events=[];S.cvsSamples=[];S.cvsLast=-1;S.generalSegment=null;S.lastGeneralEvent=null}for(const r of rows){if(!Number.isFinite(r.t_video))continue;if(S.times.length&&r.t_video<=S.times.at(-1))continue;S.rows.push(r);S.times.push(r.t_video);collectCVS(r);generalEvent(r);for(const f of r.flags||[]){const level=f.level||({review:'ANTICIPATORY',info:'OK'}[f.type])||'ANTICIPATORY';S.events.push({t:r.t_video,level,flag:f,row:r})}}renderEvents();renderLessonCues();S.lastRow=null}
+function loadMarks(){try{S.marks=JSON.parse(localStorage.getItem('surgassist:marks:'+S.run)||'[]')}catch{S.marks=[]}}
+function events(){return [...S.events,...S.marks.map(t=>({t,level:'MARK',row:rowAt(t)}))].sort((a,b)=>a.t-b.t)}
+function markers(){const d=duration();$('timelineMarkers').innerHTML=d>0?events().map(e=>'<i style="left:'+Math.min(100,e.t/d*100)+'%"></i>').join(''):''}
+function renderEvents(){const list=events();$('eventCount').textContent=list.length?list.length+' 条记录':'0 条记录';$('eventList').innerHTML=list.length?list.map((e,i)=>'<button class="event" data-event="'+i+'"><span class="when">'+clock(e.t)+'</span><span class="what">'+esc(eventInfo(e).short)+'</span><span class="kind">'+reviewBadge(e)+'</span></button>').join(''):'<div class="empty-event">'+(S.rows.length?'暂无复核事件':'暂无操作记录')+'</div>';$('eventList').querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>evidence(list[+b.dataset.event]));markers()}
+function renderLessonCues() {
+  const cues = [];
+  if (S.procedure==='cholecystectomy') {
+    const rows = S.rows.filter(row=>row.specialist?.triplet_stable);
+    const dissection = rows.find(row=>row.specialist.triplet_stable.verb==='dissect' && row.specialist.triplet_stable.target==='cystic_plate');
+    const clipping = rows.find(row=>row.specialist.triplet_stable.verb==='clip' && row.specialist.triplet_stable.target==='cystic_duct');
+    const cutting = rows.find(row=>row.specialist.triplet_stable.verb==='cut' && row.specialist.triplet_stable.target==='cystic_duct');
+    for (const [row,label] of [[dissection,'胆囊板游离'],[clipping,'胆囊管施夹'],[cutting,'胆囊管切断']]) {
+      if (row) cues.push({t:row.t_video,label});
     }
-    // alerts
-    const a = activeAlert(t), key = a ? a.t + a.type : null;
-    if (key !== lastAlertKey || force){ lastAlertKey = key; renderBanner(a); }
-    renderWhy(lastAlert(t));
+    if (cutting) cues.push({t:Math.max(0,Math.ceil(cutting.t_video)-4), label:'切断前后'});
+  } else {
+    const suture = S.events.find(event=>event.level==='GENERAL' && event.row.general?.stable==='Needle');
+    if (suture) cues.push({t:suture.t,label:'缝合片段'});
   }
-  function renderBanner(a){
-    const b = $('banner');
-    if (!a){ b.style.display = 'none'; return; }
-    const f = a.f;
-    b.className = a.type; b.style.display = 'block';
-    b.querySelector('.t').textContent = f.title || ALERT_TITLE[a.type] || 'Safety check';
-    let text = f.text || '';
-    if (!f.title && (a.type === 'ok')) text = text || 'Proceed per surgeon judgment.';
-    b.querySelector('.x').textContent = text;
-    let actions = f.actions;
-    if (!actions && a.type !== 'ok'){ // older runs: derive missing criteria from evidence
-      const mx = get(f,'evidence.cvs_max_last_60s'), th = get(f,'evidence.confirm_thresholds') || get(f,'evidence.thresholds');
-      if (mx && th) actions = ['c1','c2','c3'].filter(k => !(mx[k] >= th[k])).map(k => 'Verify: ' + CK_ACTION[k]);
-    }
-    b.querySelector('ul').innerHTML = (actions || []).map(x => `<li>${x}</li>`).join('');
-    b.querySelector('.g').textContent = mode === 'teaching' ? (f.guideline || '') : '';
+  const list = $('lessonCues');
+  const signature = cues.map(cue=>cue.t+cue.label).join('|');
+  if (list.dataset.cues===signature) return;
+  list.dataset.cues = signature;
+  show('lessonCues',!!cues.length);
+  list.replaceChildren();
+  cues.sort((a,b)=>a.t-b.t);
+  for (const cue of cues) {
+    const button = document.createElement('button');
+    button.className = 'quiet';
+    button.textContent = clock(cue.t)+' '+cue.label;
+    button.onclick = () => { video.pause(); S.userPaused = true; seek(cue.t); };
+    list.append(button);
   }
-  function renderWhy(a){
-    const box = $('why');
-    if (!a || mode === 'live'){ box.style.display = 'none'; return; }
-    box.style.display = 'block';
-    const f = a.f, ev = f.evidence || {}, mx = ev.cvs_max_last_60s, th = ev.confirm_thresholds || ev.thresholds;
-    let html = `<p><b>${f.title || ALERT_TITLE[a.type] || 'Alert'}</b> at ${fmt(a.t)}</p>`;
-    if (f.text) html += `<p>${f.text}</p>`;
-    if (mx && th) html += '<p class="small">Best CVS scores in the last 60 s (threshold): ' + ['c1','c2','c3'].map(k => `${k.toUpperCase()} ${(+mx[k]).toFixed(2)} (${(+th[k]).toFixed(2)})`).join(', ') + '</p>';
-    if (f.trigger || f.rule) html += `<p class="small">Trigger: ${f.trigger || ''} ${f.rule ? '- rule ' + f.rule : ''}</p>`;
-    html += `<div class="gl">${f.guideline || 'SAGES/multi-society 2020 (expert opinion): a momentary pause to confirm CVS before clipping or transecting ductal structures is suggested as best practice. If CVS cannot be achieved and anatomy remains uncertain, consider an alternative or bail-out approach based on surgeon judgment. The AI is a teaching prompt, not clearance.'}</div>`;
-    const pc = nearestPause(a.t);
-    if(currentRunPath && f.evidence_frame_files){html+='<div class="ev">'+f.evidence_frame_files.map(n=>`<img src="${currentRunPath+'/'+encodeURIComponent(n)}" alt="Past alert evidence">`).join('')+'</div>';}
-    if (pc){ const imgs = Object.keys(files).filter(n => n.startsWith('pause_' + pc.t + '_evidence') ).sort();
-      if (imgs.length) html += '<div class="ev">' + imgs.map(n => `<img src="${URL.createObjectURL(files[n])}" title="${n}">`).join('') + '</div>'; }
-    box.querySelector('#whybody').innerHTML = html;
-  }
-  function nearestPause(t){ let b = null; for (const p of pauseCards) if (p.t <= t && (!b || p.t > b.t)) b = p; return b; }
-  function renderDocs(){
-    const d = $('docs'); if (!docFrames.length){ d.style.display = 'none'; return; }
-    d.style.display = ''; $('docimgs').innerHTML = docFrames.map(n => `<img src="${URL.createObjectURL(files[n])}" title="${n}">`).join('');
-  }
+}
 
-  // ---------- pause card (teaching) ----------
-  function showPauseCard(){
-    const pc = $('pausecard'); if (mode !== 'teaching' || !rows.length){ pc.style.display = 'none'; return; }
-    const t = vid.currentTime, from = t - 30, segs = []; let cur = null;
-    for (const r of rows){ if (r.t_video < from || r.t_video > t) continue;
-      const o = get(r,'parse.observation') || '-'; if (!cur || cur.o !== o){ cur = {o, s:r.t_video, e:r.t_video}; segs.push(cur);} else cur.e = r.t_video; }
-    const recent = alerts.filter(a => a.t <= t && a.t >= from);
-    const r = rowAt(t);
-    let html = `<h4>Paused at ${fmt(t)} - last 30 s</h4><ul>` + segs.slice(-6).map(s => `<li>${fmt(s.s)}-${fmt(s.e)}: ${s.o}</li>`).join('') + '</ul>';
-    if (recent.length) html += '<div class="small" style="margin-top:6px">Alerts: ' + recent.map(a => `${fmt(a.t)} ${a.f.title || ALERT_TITLE[a.type]}`).join('; ') + '</div>';
-    if (r && get(r,'phase.name')) html += `<div class="small">Phase (estimated): ${r.phase.name}</div>`;
-    if(r&&r.safety)html+=`<div class="small">${r.safety.status_text}</div>`;
-    html += '<div class="small" style="margin-top:6px">Press play to continue.</div>';
-    pc.innerHTML = html; pc.style.display = 'block';
-  }
-  vid.addEventListener('pause', showPauseCard);
-  vid.addEventListener('play', () => { $('pausecard').style.display = 'none'; });
+function resetLesson() {
+  $('lessonAction').textContent = '等待读取分析结果';
+  $('lessonState').textContent = '';
+  $('lessonTime').textContent = '';
+  $('explainFrame').disabled = true;
+  show('trainedComparison', false);
+  $('trainedComparison').open = S.run === 'other_procedures_v5';
+  $('trainedComparison').dataset.key = '';
+}
 
-  // ---------- boxes ----------
-  function videoRect(){
-    const W = cv.clientWidth, H = cv.clientHeight, vw = vid.videoWidth || 16, vh = vid.videoHeight || 9;
-    const s = Math.min(W / vw, H / vh); return {x:(W - vw*s)/2, y:(H - vh*s)/2, s};
-  }
-  function drawBoxes(r){
-    const dpr = window.devicePixelRatio || 1;
-    if (cv.width !== cv.clientWidth*dpr || cv.height !== cv.clientHeight*dpr){ cv.width = cv.clientWidth*dpr; cv.height = cv.clientHeight*dpr; }
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cv.clientWidth,cv.clientHeight);
-    if (!r || !vid.videoWidth) return;
-    const bx = get(r,'specialist.boxes') || []; const R = videoRect();
-    ctx.font = (mode === 'live' ? '600 15px ' : '600 13px ') + 'Segoe UI, system-ui, sans-serif';
-    for (const b of bx){
-      const [x1,y1,x2,y2] = b.box_xyxy || []; if (x2 == null) continue;
-      const [name, col] = TOOL[b.instrument] || [b.instrument, '#58a6ff'];
-      const X = R.x + x1*R.s, Y = R.y + y1*R.s, w = (x2-x1)*R.s, h = (y2-y1)*R.s;
-      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.globalAlpha = .9; ctx.strokeRect(X, Y, w, h);
-      const label = mode === 'live' ? name : `${name} ${(+b.score).toFixed(2)}`;
-      const tw = ctx.measureText(label).width + 12;
-      ctx.globalAlpha = .92; ctx.fillStyle = col; ctx.fillRect(X, Math.max(0, Y - 22), tw, 20);
-      ctx.globalAlpha = 1; ctx.fillStyle = '#0b0f14'; ctx.fillText(label, X + 6, Math.max(14, Y - 7));
-    }
-    ctx.globalAlpha = 1;
-  }
+function teachingPoint(row) {
+  const triplet = row?.specialist?.triplet_stable;
+  if (triplet?.verb === 'clip') return '回看目标结构的辨认、夹的位置，以及施夹前的安全视野。';
+  if (triplet?.verb === 'cut') return '回看同一结构在切断之前的夹闭记录，并用原片核对顺序。';
+  if (triplet?.verb === 'dissect' && triplet.target === 'cystic_plate') return '观察电钩作用点、胆囊与肝床之间的界面，区分游离过程与最终的胆囊板显露。';
+  if (triplet?.verb === 'dissect') return '观察器械接触位置、组织层次与邻近结构。';
+  if (triplet?.verb === 'retract' || triplet?.verb === 'grasp') return '观察夹持点和牵引方向怎样改变术野。';
+  if (triplet?.verb === 'coagulate') return '回看器械作用点及邻近组织的变化。';
+  if (triplet?.verb === 'aspirate' || triplet?.verb === 'irrigate') return '对比处理前后，观察液体与术野的变化。';
+  if (triplet?.verb === 'pack') return '观察标本袋的开口、标本进入的过程与周围组织。';
+  const general = row?.general;
+  if (general?.display_visible) return ACTION_REVIEW[general.stable]?.copy.replace(/^复核要点：/,'') || '';
+  return '';
+}
 
-  // ---------- timeline ----------
-  function dur(){ return vid.duration || (times.length ? times[times.length-1] : 1) || 1; }
-  function drawTimeline(){
-    const dpr = window.devicePixelRatio || 1, W = tl.clientWidth, H = tl.clientHeight;
-    tl.width = W*dpr; tl.height = H*dpr; tctx.setTransform(dpr,0,0,dpr,0,0); tctx.clearRect(0,0,W,H);
-    const D = dur(), x = t => 8 + (W-16) * t / D;
-    tctx.fillStyle = '#21262d'; tctx.fillRect(8, 22, W-16, 14);
-    for (const s of phaseSegs){ tctx.fillStyle = PHASE_COL[s.name] || '#6e7681'; tctx.fillRect(x(s.start), 22, Math.max(1, x(s.end)-x(s.start)), 14); }
-    if (!phaseSegs.length && rows.length){ // fallback: colour by top instrument
-      for (let i=0;i<rows.length-1;i++){ const ins = get(rows[i],'specialist.triplet_stable.instrument'); if (!ins) continue;
-        tctx.fillStyle = (TOOL[ins]||[0,'#30363d'])[1]; tctx.globalAlpha = .55; tctx.fillRect(x(times[i]), 22, Math.max(1, x(times[i+1])-x(times[i])), 14); }
-      tctx.globalAlpha = 1;
-    }
-    for (const a of alerts){ const X = x(a.t); tctx.fillStyle = ALERT_COL[a.type] || '#d29922';
-      tctx.beginPath(); tctx.moveTo(X, 20); tctx.lineTo(X-6, 6); tctx.lineTo(X+6, 6); tctx.closePath(); tctx.fill(); }
-    drawPlayhead();
+function renderLesson(row) {
+  const triplet = row?.specialist?.triplet_stable;
+  const general = generalPresentation(row?.general, !!row);
+  $('lessonAction').textContent = triplet ? observation(row) : general.label;
+  $('lessonState').textContent = triplet ? '' : general.state;
+  $('lessonState').dataset.kind = triplet ? 'stable' : (general.kind || '');
+  const time = triplet ? row.t_video : general.time;
+  $('lessonTime').textContent = Number.isFinite(time) ? '视频 '+clock(time) : '';
+  $('explainFrame').disabled = !row;
+  const comparison = row?.completed_clip;
+  const compare = $('trainedComparison');
+  compare.hidden = !comparison;
+  if (comparison && String(comparison.t_scored) !== compare.dataset.key) {
+    compare.dataset.key = String(comparison.t_scored);
+    const label = k => esc(GENERAL[k] || k || '未给出');
+    $('comparisonBody').innerHTML = '<dl class="lesson-fields"><dt>原模型</dt><dd>'+label(comparison.zero_shot_action)+'</dd><dt>自训练头</dt><dd>'+label(comparison.predicted)+'</dd><dt>数据标注</dt><dd>'+label(comparison.true_label)+'</dd></dl>';
   }
-  function drawPlayhead(){
-    const W = tl.clientWidth, H = tl.clientHeight; if (!W) return;
-    const dpr = window.devicePixelRatio || 1;
-    const X = 8 + (W-16) * (vid.currentTime || 0) / dur();
-    tctx.save(); tctx.setTransform(dpr,0,0,dpr,0,0);
-    tctx.clearRect(0, 38, W, H-38); tctx.fillStyle = '#e6edf3'; tctx.fillRect(X-1, 40, 2, H-42);
-    tctx.fillStyle = '#8b949e'; tctx.font = '11px Segoe UI, system-ui, sans-serif'; tctx.fillText(fmt(vid.currentTime||0), Math.min(W-40, Math.max(2, X-14)), H-2);
-    tctx.restore();
-  }
-  $('tlwrap').addEventListener('click', e => { const r = tl.getBoundingClientRect(); const f = (e.clientX - r.left - 8) / (r.width - 16);
-    vid.currentTime = Math.max(0, Math.min(dur(), f * dur())); update(true); });
+}
 
-
-  // ---------- views ----------
-  function setView(v){
-    document.body.classList.remove('review','analyze','quiz'); document.body.classList.add(v);
-    document.querySelectorAll('#tabSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-    const q = v === 'quiz';
-    $('mainView').style.display = q ? 'none' : '';
-    $('footView').style.display = q ? 'none' : '';
-    $('quizView').classList.toggle('on', q);
-    if (q) quizInit();
-    if (v === 'analyze') appHealth();
-    drawTimeline(); update(true);
+function insight(row,t) {
+  if (row === S.lastRow) return;
+  S.lastRow = row;
+  renderLesson(row);
+  show('safetyExplain', !!row && S.procedure==='cholecystectomy');
+  show('modelDetail', !!row);
+  if (!row) {
+    show('reviewFocus',false);
+    return;
   }
-  document.querySelectorAll('#tabSeg button').forEach(b => b.onclick = () => setView(b.dataset.v));
-
-  // ---------- analyze a new video (needs the local app: engine/app.py) ----------
-  const served = location.protocol !== 'file:';
-  let anaFile = null, anaRun = null, anaNext = 0, anaState = 'idle', anaTimer = null, appOK = false, waitingForAnalysis = false;
-  function anaSet(text, cls){ const e = $('anastate'); e.textContent = text; e.className = cls || ''; }
-  async function appHealth(){
-    if (!served){ appOK = false; anaSet('Analysis needs the local app: run scripts/run_app.ps1, then open http://127.0.0.1:8765'); $('anago').disabled = true; return; }
-    try { const r = await fetch('/api/health'); const j = await r.json(); appOK = !!j.ok;
-      anaSet(appOK ? ('Ready - models: ' + (j.modules || []).join(', ') + (j.gpu ? ' - GPU: ' + j.gpu : '')) : 'App not ready', appOK ? '' : 'err');
-    } catch(e){ appOK = false; anaSet('Local app not reachable', 'err'); }
-    $('anago').disabled = !(appOK && anaFile);
+  $('technicalData').innerHTML='<dt>分析记录</dt><dd>'+esc(S.run)+'</dd><dt>视频时间</dt><dd>'+clock(t)+'</dd><dt>结果延迟</dt><dd>'+Math.round(row.latency_ms||0)+' 毫秒</dd>';
+  renderReviewState(t);
+  const last = activeReview(t);
+  show('reviewFocus', !!last);
+  show('reviewCopy', !last);
+  if (last) {
+    const info = eventInfo(last);
+    $('focusTitle').textContent=clock(last.t)+' · '+info.short;
+    $('focusCopy').textContent=info.copy+(last.reason?' 触发：'+last.reason:'');
+    $('focusBtn').onclick=()=>evidence(last);
   }
-  $('anafile').addEventListener('change', e => { anaFile = e.target.files[0] || null; $('ananame').textContent = anaFile ? anaFile.name : 'no file'; $('anago').disabled = !(appOK && anaFile); });
-  $('anamode').addEventListener('change', e => setMode(e.target.value));
-  $('anago').addEventListener('click', async () => {
-    if (!anaFile) return;
-    $('anago').disabled = true; anaSet('Uploading...', 'run');
-    const fd = new FormData(); fd.append('video', anaFile); fd.append('mode', $('anamode').value);
-    let j;
-    try { const r = await fetch('/api/analyze', {method:'POST', body: fd}); j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); }
-    catch(e){ anaSet('Could not start: ' + e.message, 'err'); $('anago').disabled = false; return; }
-    anaRun = j.run_id; currentRunPath='runs/'+anaRun; anaNext = 0; anaState = 'running'; files = {}; pauseCards = []; docFrames = []; renderDocs();
-    setRows([]); vid.src = URL.createObjectURL(anaFile); vid.pause(); $('empty').style.display = 'none';
-    anaSet('Analyzing live (run ' + anaRun + ')...', 'run');
-    if (anaTimer) clearInterval(anaTimer); anaTimer = setInterval(anaPoll, 400);
+  renderCVS(row,t);
+}
+
+function drawBoxes(row){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;if(canvas.width!==Math.round(r.width*dpr)||canvas.height!==Math.round(r.height*dpr)){canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);if(!S.boxes||!row)return;const vw=S.remote||video.hidden?$('fallback').naturalWidth:video.videoWidth,vh=S.remote||video.hidden?$('fallback').naturalHeight:video.videoHeight;if(!vw||!vh)return;const scale=Math.min(r.width/vw,r.height/vh),ox=(r.width-vw*scale)/2,oy=(r.height-vh*scale)/2;ctx.font='500 12px "Microsoft YaHei UI"';for(const b of row.specialist?.boxes||[]){if(!Array.isArray(b.box_xyxy))continue;const [a,c,d,e]=b.box_xyxy,[name,color]=TOOLS[b.instrument]||['器械','#afc7b4'];const x=ox+a*scale,y=oy+c*scale;ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.strokeRect(x,y,(d-a)*scale,(e-c)*scale);const w=ctx.measureText(name).width+13;ctx.fillStyle=color;ctx.fillRect(Math.max(0,x),Math.max(0,y-23),w,21);ctx.fillStyle='#173025';ctx.fillText(name,Math.max(0,x)+6,Math.max(14,y-8))}}
+function update(){const t=S.remote?(S.times.at(-1)||0):(video.currentTime||0),d=duration();$('headerClock').textContent=clock(t);$('clock').innerHTML=clock(t)+' <span style="opacity:.45">/ '+clock(d)+'</span>';$('seek').max=d||1;$('seek').value=t;$('playIcon').setAttribute('href',video.paused?'#i-play':'#i-pause');$('playBtn').setAttribute('aria-label',video.paused?'播放视频':'暂停视频');const row=rowAt(t);insight(row,t);drawBoxes(row);let active=null;if(S.running)for(const e of S.events)if(['ANTICIPATORY','CRITICAL','SEQUENCE'].includes(e.level)&&e.t<=t&&t-e.t<6)active=e;show('stageAlert',!!active);if(active){$('stageAlertText').textContent=clock(active.t)+' · '+eventInfo(active).title+' · '+reviewBadge(active);$('stageEvidence').onclick=()=>evidence(active)}requestAnimationFrame(update)}
+function controls(v){for(const id of ['playBtn','backBtn','forwardBtn','seek'])$(id).disabled=!v;$('bookmarkBtn').disabled=!S.rows.length}
+function togglePlay(){if(video.hidden)return;if(video.paused){S.userPaused=false;video.play().catch(()=>toast('请再点一次播放按钮'))}else{S.userPaused=true;video.pause()}}
+function seek(t){if(video.hidden){toast('当前是兼容预览，完成后可以自由回放');return}if(S.running&&t>(S.times.at(-1)||0)){t=S.times.at(-1)||0;toast('分析尚未到达后面的画面')}video.currentTime=Math.max(0,Math.min(duration(),t));S.lastRow=null}
+$('playBtn').onclick=togglePlay;video.onclick=togglePlay;$('backBtn').onclick=()=>seek(video.currentTime-5);$('forwardBtn').onclick=()=>seek(video.currentTime+5);$('seek').oninput=e=>seek(+e.target.value);$('overlayBtn').onclick=()=>{S.boxes=!S.boxes;$('overlayBtn').setAttribute('aria-pressed',String(S.boxes))};$('fullBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else $('player').requestFullscreen?.()};$('bookmarkBtn').onclick=()=>{if(!S.rows.length)return;const t=S.remote?S.times.at(-1):video.currentTime;if(S.marks.some(x=>Math.abs(x-t)<1)){toast('这一刻已经有书签了');return}S.marks.push(Math.round(t*25)/25);try{localStorage.setItem('surgassist:marks:'+S.run,JSON.stringify(S.marks))}catch{toast('当前浏览器无法保存书签')}renderEvents();toast('已记下 '+clock(t)+'，书签保存在当前浏览器')};
+function reset(title,run,procedure){S.generation++;clearTimeout(S.timer);S.polling=false;S.run=run;S.title=title;S.procedure=procedure;show('overlayBtn',procedure!=='other');resetLesson();S.review=[];S.reviewLoaded=false;S.frameKeys={};S.started=false;S.userPaused=false;S.remote=false;S.waiting=false;S.lastRow=null;video.pause();controls(false);show('safetyExplain',false);show('modelDetail',false);$('reviewState').textContent='复核记录';$('reviewDetails').open=false;show('reviewCopy');appendRows([],true);loadMarks();show('welcome',false);show('video');show('fallback',false);$('videoTitle').textContent=title;$('videoTitle').title=title;$('sourceFile').textContent=title;$('sourceFile').title=title;$('sourceProcedure').textContent=procedure==='other'?'其他腹腔镜':'胆囊手术';$('sourceDuration').textContent='读取中';$('uploadBtn').classList.toggle('active',!run.startsWith('upload_camera_'));$('liveInputBtn').classList.toggle('active',run.startsWith('upload_camera_'));$('videoSubtitle').textContent=procedure==='other'?'通用动作':'胆囊手术';show('resumeBanner',!!S.active&&S.active!==run);show('stageAlert',false);show('reviewFocus',false);show('sourceTag');show('stopCamera',run.startsWith('upload_camera_'));loadReview();return S.generation}
+function media(url,t=0){const id=++S.mediaVersion;S.remote=false;show('fallback',false);show('video');video.src=url;message('正在准备回放','首次打开会为浏览器准备兼容副本，原片保持不变。');video.onloadedmetadata=()=>{if(id!==S.mediaVersion)return;show('screenMsg',false);controls(true);if(t&&t<video.duration)video.currentTime=t;markers()};video.onerror=()=>{if(id!==S.mediaVersion)return;if(S.running){S.remote=true;show('video',false);show('fallback');show('screenMsg',false);controls(false);status('使用兼容预览，后台仍在实速分析，完成后可以回放。','processing');fallback()}else{message('这段视频暂时无法播放','浏览器兼容副本可能尚未就绪，可以稍后重新打开这条记录。',false);status('视频加载失败，已有分析记录仍可查看。','error')}}}
+function fallback(){if(S.remote&&S.run)$('fallback').src='/runs/'+encodeURIComponent(S.run)+'/latest.jpg?t='+Date.now()}
+async function poll(){if(!S.run||S.polling)return;const version=S.generation;S.polling=true;try{const data=await api('/api/runs/'+encodeURIComponent(S.run)+'/rows?from='+S.cursor);if(version!==S.generation)return;appendRows(data.rows||[]);if(!S.reviewLoaded)loadReview();S.cursor=data.next;S.running=data.state==='running';if(!S.running)show('stopCamera',false);$('bookmarkBtn').disabled=!S.rows.length;if(S.running){S.active=S.run;status('正在分析 · 已处理至 '+clock(S.times.at(-1)||0)+'，画面与结果持续更新。','processing');if(S.remote)fallback();if(S.local&&S.rows.length&&!S.started&&!S.userPaused&&!video.hidden){S.started=true;video.play().catch(()=>{})}if(S.local&&!video.hidden&&!video.paused&&video.currentTime>(S.times.at(-1)||0)+1.4){S.waiting=true;video.pause()}if(S.waiting&&video.currentTime<=(S.times.at(-1)||0)+.3&&!S.userPaused){S.waiting=false;video.play().catch(()=>{})}S.timer=setTimeout(poll,700)}else if(data.state==='done'){S.active=null;status('分析已完成，可以自由播放和回看。');source(S.replay?'分析回放 · 已保存记录':'本机真实模型分析');if(S.remote)media('/runs/'+encodeURIComponent(S.run)+'/video.mp4');loadLibrary(false)}else{S.active=null;status('这次分析未能完成，已有片段仍然保留。','error');toast('引擎返回：'+(data.message||'请查看本机日志'))}}catch(e){if(version===S.generation){status('正在重新连接本机分析进程…','processing');S.timer=setTimeout(poll,2000)}}finally{if(version===S.generation)S.polling=false}}
+async function selectRun(item){close('libraryModal');const version=reset(item.title,item.run_id,item.procedure||'cholecystectomy');S.local=false;S.running=item.state==='running';S.cursor=0;source('分析回放 · 已保存记录');renderLesson(null);status(S.running?'正在接续本机分析…':'正在读取已有记录…','processing');message('正在打开视频','读取这段视频已有的真实模型结果，不会重复运行模型。');try{const result=await api('/api/runs/'+encodeURIComponent(item.run_id)+'/rows?from=0');if(version!==S.generation)return;appendRows(result.rows||[],true);S.cursor=result.next;S.running=result.state==='running';$('bookmarkBtn').disabled=!S.rows.length;if(S.running){S.remote=true;show('video',false);show('fallback');show('screenMsg',false);controls(false);source('正在本机分析 · 兼容预览');fallback();poll()}else{media(item.video_url||('/runs/'+encodeURIComponent(item.run_id)+'/video.mp4'),(item.run_id==='other_procedures_v5'?23:item.start_sec)||0);status(result.state==='error'?'这条记录未完整完成，已有结果可以回顾。':'已打开保存的分析。点击播放，右侧会跟着画面更新。',result.state==='error'?'error':'')}try{history.replaceState(null,'','?run=runs/'+encodeURIComponent(item.run_id))}catch{}}catch(e){message('暂时无法打开这条记录','请稍后重试，或选择另一段视频。',false);status(e.message,'error')}}
+async function loadLibrary(render=true,onlyDemo=false){try{const data=await api('/api/library');S.library=data.items||[];S.active=S.library.find(x=>x.state==='running')?.run_id||null;show('resumeBanner',!!S.active&&S.active!==S.run);if(render)renderLibrary(onlyDemo)}catch{$('libraryList').innerHTML='<div class="empty-event">暂时无法读取记录，请确认本机应用已经启动。</div>'}}
+function renderLibrary(onlyDemo){const list=onlyDemo?S.library.filter(x=>x.kind==='demo'):S.library;$('libraryTitle').textContent=onlyDemo?'分析记录':'分析记录';$('libraryIntro').textContent=onlyDemo?'已保存的分析记录。':'选择一条记录继续查看。';$('libraryList').innerHTML=list.length?list.map((x,i)=>'<button class="library-row" data-lib="'+i+'"><img src="'+esc(x.thumbnail)+'" alt="视频缩略图" loading="lazy"><span><span class="lib-name">'+esc(x.title)+'</span><span class="lib-note">'+(x.kind==='demo'?'已保存分析记录':x.state==='running'?'正在本机分析':x.state==='error'?'未完整完成 · 结果保留':'本机分析记录')+'</span></span><span class="lib-time">'+(x.duration_sec?clock(x.duration_sec):'进行中')+'</span></button>').join(''):'<div class="empty-event">这里还没有视频记录。选择一段本机视频即可开始。</div>';$('libraryList').querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>selectRun(list[+b.dataset.lib]))}
+async function library(onlyDemo=false){modal('libraryModal');$('libraryList').innerHTML='<p>正在读取本机记录…</p>';await loadLibrary(true,onlyDemo)}
+$('historyBtn').onclick=()=>library();$('helpBtn').onclick=()=>modal('helpModal');$('resumeBtn').onclick=()=>{if(S.active)selectRun(S.library.find(x=>x.run_id===S.active)||{run_id:S.active,title:'正在分析的视频',state:'running'})};
+function chooseFile(){$('fileInput').value='';$('fileInput').click()}
+$('uploadBtn').onclick=chooseFile;$('liveInputBtn').onclick=()=>{$('inputCamera').click()};$('welcomeUpload').onclick=chooseFile;$('inputFile').onclick=()=>{close('inputModal');chooseFile()};$('inputCamera').onclick=()=>{if(S.active||S.running){toast('已有视频正在分析，请先完成当前记录');return}show('cameraError',false);modal('cameraModal')};
+$('fileInput').onchange=e=>{const file=e.target.files[0];if(!file)return;$('procedure').value=/03_|其他术式/.test(file.name)?'other':'cholecystectomy';$('procedure').onchange();if(file.size>2*1024**3-2048){toast('当前支持不超过 2 GB 的本机视频');return}S.file=file;$('fileName').textContent=file.name;$('fileSize').textContent=(file.size/1024/1024).toFixed(1)+' MB · 只保存在本机';show('uploadError',false);show('uploadProgress',false);$('startBtn').disabled=false;modal('uploadModal')};
+$('procedure').onchange=()=>{$('procedureHint').textContent=$('procedure').value==='other'?'通用动作识别与操作复核记录。':'器械、动作识别与 CVS 观察记录。'};
+$('startBtn').onclick=()=>{const file=S.file;if(!file)return;const procedure=$('procedure').value,body=new FormData();body.append('video',file);body.append('mode','teaching');body.append('procedure',procedure);body.append('reuse',String($('reuseAnalysis').checked));$('startBtn').disabled=true;show('uploadError',false);show('uploadProgress');const xhr=new XMLHttpRequest();xhr.open('POST','/api/analyze');xhr.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);$('uploadFill').style.width=p+'%';$('uploadProgressText').textContent=p<100?'正在传送到本机分析进程 · '+p+'%':'视频已接收，正在启动分析…'}};xhr.onload=()=>{let result;try{result=JSON.parse(xhr.responseText)}catch{result={error:'应用返回了无法读取的内容'}}if(xhr.status!==200){$('uploadError').textContent=xhr.status===409?'已有视频正在分析。请到“分析记录”继续查看，完成后再开始下一段。':'暂时无法开始分析：'+(result.error||'请稍后重试');show('uploadError');$('startBtn').disabled=false;return}close('uploadModal');if(result.replay){S.replay=true;selectRun({title:file.name,run_id:result.run_id,procedure:result.procedure,state:'done',start_sec:result.start_sec||0,kind:'replay'});return}S.replay=false;reset(file.name,result.run_id,procedure);S.local=true;S.running=true;renderLesson(null);S.active=result.run_id;S.cursor=0;source('本机推理');status('视频已接收，正在加载模型。第一条结果出现前需要等待片刻。','processing');if(S.objectURL)URL.revokeObjectURL(S.objectURL);S.objectURL=URL.createObjectURL(file);media(S.objectURL);poll();try{history.replaceState(null,'','?run=runs/'+result.run_id)}catch{}};xhr.onerror=()=>{$('uploadError').textContent='未能连接到本机应用，请确认启动命令仍在运行。';show('uploadError');$('startBtn').disabled=false};xhr.send(body)};
+$('cameraStart').onclick=async()=>{$('cameraStart').disabled=true;show('cameraError',false);try{const procedure=$('cameraProcedure').value,result=await api('/api/camera',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index:+$('cameraIndex').value,procedure})});close('cameraModal');reset('实时采集 · 设备 '+$('cameraIndex').value,result.run_id,procedure);S.running=true;renderLesson(null);S.active=result.run_id;S.cursor=0;S.local=false;S.remote=true;show('video',false);show('fallback');show('screenMsg',false);show('stopCamera');source('实时采集 · 本机记录');status('正在加载模型并连接设备，首帧出现前需要等待。','processing');poll()}catch(e){$('cameraError').textContent=e.status===409?'已有视频正在分析，请先完成当前记录。':'设备连接未开始：'+e.message;show('cameraError')}finally{$('cameraStart').disabled=false}};
+$('stopCamera').onclick=async()=>{if(!S.run?.startsWith('upload_camera_'))return;$('stopCamera').disabled=true;try{await api('/api/runs/'+encodeURIComponent(S.run)+'/stop',{method:'POST'});status('正在结束采集并保存本机视频，请稍候。','processing')}catch(e){toast(e.message)}finally{$('stopCamera').disabled=false}};
+$('referenceCVS').onclick = ()=>modal('referenceModal');
+
+$('explainFrame').onclick = () => {
+  const t = S.remote ? S.times.at(-1) : video.currentTime;
+  const row = rowAt(t);
+  if (!row) return;
+  video.pause();
+  S.userPaused = true;
+  const time = Math.min(t, S.times.at(-1));
+  const triplet = row.specialist?.triplet_stable;
+  const action = observation(row);
+  const point = teachingPoint(row) || '回看前后片段，由带教医生补充动作与组织关系。';
+  const preceding = rowAt(Math.max(0,time-4));
+  const before = preceding && observation(preceding);
+  const context = before && before !== action ? '前一画面：'+before+'。' : '';
+  const isCommit = triplet && ['clip','cut'].includes(triplet.verb) && ['cystic_duct','cystic_artery'].includes(triplet.target);
+  const firstCommit = isCommit && S.rows.findLast((sample,index)=>{
+    if (sample.t_video>time) return false;
+    const current = sample.specialist?.triplet_stable;
+    const previous = S.rows[index-1]?.specialist?.triplet_stable;
+    return current?.class_id===triplet.class_id && current.class_id!==previous?.class_id;
   });
-  async function anaPoll(){
-    if (!anaRun) return;
-    try {
-      const r = await fetch('/api/runs/' + encodeURIComponent(anaRun) + '/rows?from=' + anaNext); const j = await r.json();
-      if (j.rows && j.rows.length){ setRows(rows.concat(j.rows)); anaNext = j.next; drawTimeline(); }
-      anaState = j.state || anaState;
-      const lastT = times.length ? times[times.length-1] : 0;
-      if (rows.length && vid.paused && !waitingForAnalysis && vid.currentTime === 0) vid.play().catch(()=>{});
-      // never let the video run ahead of the analysis by more than 1.5 s
-      if (anaState === 'running' && vid.currentTime > lastT + 1.5 && !vid.paused){ waitingForAnalysis = true; vid.pause(); }
-      if (waitingForAnalysis && vid.currentTime <= lastT + 0.3){ waitingForAnalysis = false; vid.play().catch(()=>{}); }
-      const lat = rows.length ? Math.round(rows[rows.length-1].latency_ms || 0) : 0;
-      if (anaState === 'running') anaSet('Analyzing live: ' + rows.length + ' steps, up to ' + fmt(lastT) + (lat ? ', delay ' + lat + ' ms' : ''), 'run');
-      if (anaState === 'done'){ anaSet('Done: ' + rows.length + ' steps - run folder runs/' + anaRun, 'done'); clearInterval(anaTimer); waitingForAnalysis = false; if (vid.paused) vid.play().catch(()=>{}); }
-      if (anaState === 'error'){ anaSet('Engine error: ' + (j.message || 'see app log'), 'err'); clearInterval(anaTimer); }
-    } catch(e){ /* keep polling */ }
-  }
-
-  // ---------- CVS quiz ----------
-  let quiz = null, qi = 0, qscore = 0, qcrit = 0, qimgs = {}, qloaded = false;
-  const QNAME = {C1:'Only two structures enter the gallbladder (cystic duct and cystic artery)', C2:'Hepatocystic triangle cleared', C3:'Lower third of gallbladder off the liver bed (cystic plate exposed)'};
-  async function quizInit(){
-    if (qloaded) return;
-    if (served){ try { const r = await fetch('/quiz/CVS_quiz_for_Build.json'); if (r.ok){ quiz = await r.json(); qimgs = null; startQuiz(); } } catch(e){} }
-  }
-  $('quizdir').addEventListener('change', async e => {
-    qimgs = {}; let jf = null;
-    for (const f of e.target.files){ const n = f.name; if (n === 'CVS_quiz_for_Build.json') jf = f; if (/\.(jpg|jpeg|png)$/i.test(n)) qimgs[n] = f; }
-    if (!jf){ alert('CVS_quiz_for_Build.json not found in that folder'); return; }
-    quiz = JSON.parse(await jf.text()); startQuiz();
-  });
-  function qsrc(name){ return qimgs ? (qimgs[name] ? URL.createObjectURL(qimgs[name]) : '') : '/quiz/' + name; }
-  function startQuiz(){ qloaded = true; qi = 0; qscore = 0; qcrit = 0; $('qload').style.display = 'none'; $('qdone').style.display = 'none'; $('qbody').style.display = ''; showQ(); }
-  function showQ(){
-    const qs = quiz.questions, q = qs[qi];
-    $('qprog').textContent = (quiz.title || 'CVS quiz') + ' - question ' + (qi+1) + ' of ' + qs.length + ' - score ' + qscore + '/' + qi;
-    $('qimg').src = qsrc(q.image); $('qsrc').textContent = 'Frame ' + q.image + (q.source_video_id ? ' (Endoscapes video ' + q.source_video_id + ')' : '');
-    $('qtext').textContent = q.question || 'Which CVS criteria are met in this frame?';
-    $('qopts').innerHTML = ['C1','C2','C3'].map(k => `<label class="qopt" data-k="${k}"><input type="checkbox" value="${k}"><span>${QNAME[k]} <span class="small">(${k})</span></span><span class="ans"></span></label>`).join('');
-    $('qexp').style.display = 'none'; $('qsubmit').style.display = ''; $('qnext').style.display = 'none';
-  }
-  $('qsubmit').onclick = () => {
-    const q = quiz.questions[qi]; let allRight = true;
-    document.querySelectorAll('#qopts .qopt').forEach(el => {
-      const k = el.dataset.k, picked = el.querySelector('input').checked, truth = +q[k] === 1;
-      const ok = picked === truth; if (ok) qcrit++; else allRight = false;
-      el.classList.add(ok ? 'right' : 'wrong'); el.querySelector('input').disabled = true;
-      el.querySelector('.ans').textContent = (truth ? 'Demonstrated' : 'Not demonstrated') + (ok ? ' - you are right' : ' - check again');
+  const general = row.general;
+  const purpose = GOALS[row.parse?.likely_goal] || (general?.display_visible && GENERAL_GOALS[general.stable]);
+  const reviewContext = [purpose ? '可能目的：'+purpose+'。' : '', context];
+  if (firstCommit) reviewContext.push(priorCVSLine(firstCommit.t_video));
+  if (firstCommit && triplet.verb==='cut') {
+    const priorClip = S.rows.findLast(sample=>{
+      const action = sample.specialist?.triplet_stable;
+      return sample.t_video<firstCommit.t_video && action?.verb==='clip' && action.target===triplet.target;
     });
-    if (allRight) qscore++;
-    let html = `<b>${allRight ? 'Correct.' : 'Not quite.'}</b> Expert answer: ${q.answer_summary && q.answer_summary !== 'None' ? q.answer_summary : 'none of the three criteria'}.<br>${q.explanation || ''}`;
-    if (q.ai_scores) html += `<div class="small" style="margin-top:8px">AI (SwinCVS) on this frame: ` + ['C1','C2','C3'].map(k => `${k} ${(+q.ai_scores[k]).toFixed(2)}${q.ai_threshold!=null ? ((+q.ai_scores[k] >= q.ai_threshold) ? ' demonstrated' : ' not demonstrated') : ''}`).join(', ') + (q.ai_threshold!=null ? ` (model threshold >= ${q.ai_threshold})` : '') + '</div>';
-    $('qexp').innerHTML = html; $('qexp').style.display = 'block';
-    $('qsubmit').style.display = 'none'; $('qnext').style.display = ''; $('qnext').textContent = qi === quiz.questions.length - 1 ? 'See score' : 'Next';
-    $('qprog').textContent = (quiz.title || 'CVS quiz') + ' - question ' + (qi+1) + ' of ' + quiz.questions.length + ' - score ' + qscore + '/' + (qi+1);
-  };
-  $('qnext').onclick = () => {
-    qi++;
-    if (qi < quiz.questions.length) return showQ();
-    const n = quiz.questions.length;
-    $('qbody').style.display = 'none'; $('qdone').style.display = '';
-    $('qdone').innerHTML = `<h3>Your result</h3><div class="qscore">${qscore} / ${n} frames fully correct</div><div class="mid">${qcrit} / ${n*3} individual criteria correct</div><p class="small">CVS requires all three criteria at the same time. Review the frames you missed, then try again.</p><button class="btn primary" id="qagain">Try again</button>`;
-    $('qagain').onclick = startQuiz;
-  };
+    reviewContext.push(priorClip
+      ? '模型在 '+clock(priorClip.t_video)+' 曾记录同一组织标签的施夹。按原片核对是否为同一结构。'
+      : '此前未检出同一组织标签的施夹记录。可回看确认是否有识别遗漏。');
+  }
+  evidence({t:time,row,level:'TEACHING',
+    info:{title:'术野片段讲解',short:'片段讲解',copy:point},
+    reason:reviewContext.filter(Boolean).join(' ')});
+  $('evidenceImages').innerHTML='<figure><img src="'+frameURL(time)+'" alt="暂停时刻的原始手术画面"><figcaption>原片 '+clock(time)+'</figcaption></figure>';
+  $('evidenceNotice').textContent='操作识别来自这一时段的视频模型。规范与安全由医生结合片段点评。';
+  $('rawMessage').textContent='当前模型记录：'+action;
+};
 
-  // ---------- loop + keys ----------
-  function loop(){ update(false); requestAnimationFrame(loop); }
-  requestAnimationFrame(loop);
-  vid.addEventListener('loadedmetadata', () => { drawTimeline(); update(true); });
-  vid.addEventListener('seeked', () => update(true));
-  window.addEventListener('resize', () => { drawTimeline(); update(true); });
-  vid.addEventListener('click', () => vid.paused ? vid.play() : vid.pause());
-  window.addEventListener('keydown', e => {
-    if (e.code === 'Space'){ e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
-    if (e.code === 'ArrowRight') vid.currentTime = Math.min(dur(), vid.currentTime + 5);
-    if (e.code === 'ArrowLeft') vid.currentTime = Math.max(0, vid.currentTime - 5);
-  });
+function evidence(event){S.selected=event;const info=eventInfo(event);$('evidenceTime').textContent='视频时间 '+clock(event.t);$('evidenceTitle').textContent=info.title;$('evidenceContext').textContent=info.copy;const row=event.row||rowAt(event.t);$('evidenceObservation').textContent=observation(row);const f=event.flag||{};const safetyEvent=['ANTICIPATORY','CRITICAL','SEQUENCE'].includes(event.level);$('evidenceGoal').textContent=event.reason||(safetyEvent?priorCVSLine(f.trigger_time??event.t):'');$('evidenceImages').innerHTML=(f.evidence_frame_files||[]).map((name,i)=>'<figure><img src="/runs/'+encodeURIComponent(S.run)+'/'+encodeURIComponent(name)+'" alt="已记录的过去证据帧"><figcaption>证据帧 · '+clock(f.evidence_times?.[i]??event.t)+'</figcaption></figure>').join('');$('evidenceNotice').textContent=(f.evidence_frame_files||[]).length?'已保存的历史证据帧。点击下方按钮回放原片。':'基于动作识别生成复核记录，具体观察结果由医生结合原片确认。';$('rawMessage').textContent=f.title?f.title+'\n'+f.text+(f.actions?.length?'\n'+f.actions.join('\n'):''):f.text||(event.level==='GENERAL'?'根据当前及此前的稳定动作记录生成。关注点是回看问题，不代表系统检测到对应的临床异常。':'这是保存在当前浏览器中的个人书签。');prepareReview(event);modal('evidenceModal')}
+$('replayMoment').onclick=()=>{const e=S.selected;close('evidenceModal');seek(Math.max(0,e.t-3));if(!video.hidden){S.userPaused=false;video.play().catch(()=>{})}};$('jumpMoment').onclick=()=>{const e=S.selected;close('evidenceModal');seek(e.t);S.userPaused=true;video.pause()};
+window.addEventListener('resize',()=>S.lastRow=null);video.addEventListener('loadedmetadata',()=>{$('sourceDuration').textContent=clock(video.duration);markers();S.lastRow=null});video.addEventListener('seeked',()=>S.lastRow=null);
+async function initialize(){requestAnimationFrame(update);try{const h=await api('/api/health');S.active=h.active_run_id;await loadLibrary(false);const query=new URLSearchParams(location.search).get('run');if(query){const id=query.replace(/^\/?runs\//,'');if(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(id))await selectRun(S.library.find(x=>x.run_id===id)||{run_id:id,title:'已有分析记录',state:'done'})}}catch{status('本机应用尚未连接，请先运行 scripts/run_app.ps1。','error')}}
+initialize();
 })();
-</script>
-<script>
-// Chinese display only. Original model records and the medical student's quiz JSON stay unchanged.
-(() => {
-  const dictionary={"Review a run": "回顾分析记录", "Analyze new video": "分析新视频", "CVS quiz": "CVS 教学测验", "Open run folder": "打开记录文件夹", "Open files": "打开文件", "Live OR mode": "术中实时模式", "Teaching mode": "教学模式", "Research prototype - not for clinical decisions. Surgeon decides.": "研究原型，仅用于教学与回顾，不用于临床决策；由术者判断。", "Choose an MP4 video": "选择视频文件", "Start live analysis": "开始实时分析", "no file": "尚未选择文件", "Phase (estimated)": "手术阶段（估计）", "Now": "当前动作", "Likely goal:": "可能目的：", "General action": "通用动作", "(any laparoscopic procedure)": "（腹腔镜通用动作）", "Critical View of Safety": "关键安全视野（CVS）", "(SAGES / Strasberg)": "（SAGES / Strasberg 标准）", "Why this alert": "为什么提示", "Safety summary": "安全提示汇总", "No suppressed triggers.": "暂无合并或抑制的提示。", "CVS documentation frames": "CVS 留存证据帧", "Question": "题目", "Submit": "提交答案", "Next": "下一题", "See score": "查看得分", "Your result": "测验结果", "Try again": "重新作答", "Correct.": "回答正确。", "Not quite.": "还不完全正确。", "Expert answer:": "专家标注答案：", "none of the three criteria": "三项均未达到", "CVS quiz — prepared by our medical student": "CVS 教学测验——由本组医学生编写", "Open quiz folder": "打开测验文件夹", "Critical View of Safety (CVS) Frame Quiz": "关键安全视野（CVS）图像测验", "For this frame, which Critical View of Safety (CVS) criteria are met? Select each criterion that is visibly achieved.": "请判断当前图像达到哪些关键安全视野（CVS）标准，并勾选图中可明确确认的各项。", "Which CVS criteria are met in this frame?": "当前图像达到哪些 CVS 标准？", "C1 Only two structures enter the gallbladder": "C1 仅两条结构进入胆囊", "C2 Hepatocystic triangle cleared": "C2 肝胆三角已清理", "C3 Lower third of gallbladder off the liver bed (cystic plate exposed)": "C3 胆囊下三分之一已与肝床分离，显露胆囊板", "Only two structures enter the gallbladder (cystic duct and cystic artery)": "仅两条结构进入胆囊（胆囊管与胆囊动脉）", "Hepatocystic triangle cleared": "肝胆三角已清理", "Lower third of gallbladder off the liver bed (cystic plate exposed)": "胆囊下三分之一已与肝床分离，显露胆囊板", "Demonstrated": "已显示", "Unclear in current view": "当前视野不清楚", "Not demonstrated in current view": "当前视野尚未显示", "Not demonstrated": "尚未显示", "Preparation": "准备阶段", "Calot triangle dissection": "肝胆三角解剖", "Clipping and cutting": "施夹与切断", "Gallbladder dissection": "胆囊游离", "Packaging": "标本装袋", "Cleaning/coagulation": "清洗与凝血", "Gallbladder retraction (removal)": "胆囊取出", "Retraction": "胆囊取出", "Abdominal entry": "建立腹腔入路", "Hook cutting": "电钩切割", "Local view": "局部视野观察", "Suturing (needle)": "缝合（持针）", "Panoramic view": "全景观察", "Suction": "吸引", "Clip applying": "施夹", "AbdominalEntry": "建立腹腔入路", "HookCut": "电钩切割", "LocPanoView": "局部视野", "Needle": "缝合（持针）", "PanoView": "全景视野", "UseClipper": "施夹", "Expose the hepatocystic triangle": "暴露肝胆三角", "Clip applier detected - insufficient CVS evidence": "检测到施夹器——CVS 证据不足", "Clipping/cutting detected - consider a momentary pause": "检测到施夹或切断——请考虑短暂停顿", "Cut detected - prior clip not detected": "检测到切断——未检测到先前施夹", "The AI has not detected sufficient CVS evidence in recent frames. Before clipping, verify any criteria not yet demonstrated:": "AI 在近期图像中尚未检测到充分的 CVS 证据。施夹前，请核实以下尚未显示的标准：", "CVS evidence has not been sufficiently detected in recent frames - consider a momentary pause to verify CVS (SAGES).": "近期图像中的 CVS 证据尚不充分——请考虑短暂停顿并核实 CVS（SAGES）。", "Cut detected; a prior clip on this structure was not detected - review the sequence.": "检测到切断；未检测到该结构先前的施夹——请回顾操作顺序。", "Confirm only two structures enter the gallbladder (cystic duct and cystic artery)": "确认仅两条结构进入胆囊（胆囊管与胆囊动脉）", "Clear the hepatocystic triangle": "清理肝胆三角", "Separate the lower third of the gallbladder from the liver bed to expose the cystic plate": "将胆囊下三分之一与肝床分离，显露胆囊板", "Press play to continue.": "点击播放继续。", "Everything stays on this computer. Space = play/pause, arrows = +/-5 s.": "全部处理在本机进行。空格：播放或暂停；方向键：前后跳转 5 秒。", "Loads automatically when the app runs locally. Otherwise choose the quiz folder (it contains CVS_quiz_for_Build.json and the JPG images).": "本机网页会自动加载测验；也可手动打开包含测验 JSON 与 JPG 图像的文件夹。", "Frames: Endoscapes-CVS201 test set (CC BY-NC-SA 4.0), expert labels = mean of 3 raters. Questions and explanations prepared by our medical student. Frame-level teaching labels, not clinical decisions.": "图像来自 Endoscapes-CVS201 测试集（CC BY-NC-SA 4.0），采用三位专家标注。题目与解释由本组医学生编写；这些是单帧教学标签，不构成临床判断。", "CVS requires all three criteria at the same time. Review the frames you missed, then try again.": "CVS 要求三项标准同时达到。请回顾答错的图像后再试。", "AI has not detected sufficient CVS evidence": "AI 尚未检测到充分的 CVS 证据", "CVS criteria appear demonstrated - verify directly": "CVS 标准似已显示——请直接核实视野", "Safety check": "安全教学提示", "Uploading...": "正在上传……", "Local app not reachable": "无法连接本机应用", "App not ready": "应用尚未就绪", "Source": "来源", "No suppressed triggers": "暂无被抑制的提示", "At this frame, the expert annotations indicate that all three CVS criteria are met: C1 (only two structures enter the gallbladder), C2 (hepatocystic triangle cleared), and C3 (lower gallbladder separated from liver bed with cystic plate exposed).": "当前单帧的专家标注显示三项 CVS 标准均达到：C1 仅两条结构进入胆囊；C2 肝胆三角已清理；C3 胆囊下部已与肝床分离并显露胆囊板。", "At this frame, the expert annotations indicate that none of the three CVS criteria is met. This is a frame-level teaching label, not a judgement that the whole operation failed to achieve CVS.": "当前单帧的专家标注显示三项 CVS 标准均未达到。这是单帧教学标签，并不表示整台手术未能达到 CVS。", "At this frame, the expert annotations indicate that only C3 is met. The other criteria are not yet demonstrated in this frame. This is a frame-level teaching label.": "当前单帧的专家标注显示仅 C3 达到，其他标准尚未在该帧显示。这是单帧教学标签。", "At this frame, the expert annotations indicate that only C1, C2 is met. The other criteria are not yet demonstrated in this frame. This is a frame-level teaching label.": "当前单帧的专家标注显示仅 C1、C2 达到，其他标准尚未在该帧显示。这是单帧教学标签。"};
-  const phrases=Object.keys(dictionary).filter(k=>k!=='Next').sort((a,b)=>b.length-a.length);
-  const words={'Grasper':'抓钳','Bipolar instrument':'双极电凝钳','Hook':'电钩','Scissors':'剪刀','Clip applier':'施夹器','Irrigator':'冲洗吸引器','the gallbladder':'胆囊','the cystic duct':'胆囊管','the cystic artery':'胆囊动脉','the cystic plate':'胆囊板','the liver':'肝脏','the hepatocystic triangle':'肝胆三角','the specimen bag':'标本袋','is retracting':'正在牵拉','is dissecting':'正在分离','is grasping':'正在夹持','is clipping':'正在施夹于','is cutting':'正在切断','is coagulating':'正在凝血','is aspirating':'正在吸引','is irrigating':'正在冲洗','is packing':'正在装袋'};
-  function translate(value){
-    if(value.trim()==='Next')return value.replace('Next','下一题');
-    let text=value;
-    for(const key of phrases)text=text.split(key).join(dictionary[key]);
-    text=text.replace(/CVS not fully demonstrated \(AI detected (\d)\/3\) - all three required before clipping/g,'CVS 尚未完全显示（AI 检测到 $1/3 项）——施夹前必须核实全部三项');
-    text=text.replace(/Next: clip cystic duct and artery - CVS not yet fully demonstrated \(AI detected (\d)\/3\). Verify all three before clipping; the AI is a teaching prompt, not clearance./g,'下一步：施夹胆囊管与胆囊动脉——CVS 尚未完全显示（AI 检测到 $1/3 项）。施夹前请核实全部三项；AI 仅作教学提示，不代表操作许可。');
-    text=text.replace(/CVS criteria appear demonstrated at ([\d:]+) - verify directly/g,'CVS 标准似已在 $1 显示——请直接核实视野').replace(/CVS criteria appear demonstrated at ([\d:]+) - verify the view directly. Proceed at surgeon judgment./g,'CVS 标准似已在 $1 显示——请直接核实视野，并由术者判断是否继续。');
-    text=text.replace(/ - question (\d+) of (\d+) - score (\d+)\/(\d+)/g,' · 第 $1 / $2 题 · 得分 $3/$4').replace(/Frame ([^ ]+) \(Endoscapes video (\d+)\)/g,'图像 $1（Endoscapes 视频 $2）');
-    text=text.replace(/Ready - models: (.+) - GPU: (.+)/g,'已就绪 · 模型：$1 · 显卡：$2').replace(/Analyzing live: (\d+) steps, up to ([\d:]+)(?:, delay (\d+) ms)?/g,'正在实时分析：$1 步，已处理至 $2，延迟 $3 毫秒').replace(/Analyzing live \(run ([^)]+)\).../g,'正在加载模型并启动分析（记录 $1）……').replace(/Done: (\d+) steps - run folder (.+)/g,'分析完成：$1 步 · 记录目录 $2').replace(/analysis delay (\d+) ms/g,'分析延迟 $1 毫秒');
-    text=text.replace(/(\d+) analysis steps/g,'$1 条分析记录').replace(/(\d+) \/ (\d+) frames fully correct/g,'$1 / $2 道图像题完全正确').replace(/(\d+) \/ (\d+) individual criteria correct/g,'$1 / $2 项标准判断正确');
-    text=text.replace(/AI \(SwinCVS\) on this frame:/g,'AI（SwinCVS）对该帧的评分：').replace(/not demonstrated/g,'未显示').replace(/demonstrated/g,'已显示').replace(/model threshold >= /g,'模型阈值 ≥ ').replace(/ - you are right/g,'——你的判断正确').replace(/ - check again/g,'——请再次核对').replace(/Next: /g,'下一步：');
-    text=text.replace(/SAGES\/multi-society 2020 \(expert opinion\): a momentary pause to confirm CVS before clipping or transecting ductal structures is suggested as best practice. If CVS cannot be achieved and anatomy remains uncertain, consider an alternative or bail-out approach based on surgeon judgment./g,'SAGES／多学会 2020 指南（专家意见）：建议在施夹或切断管状结构前短暂停顿、确认 CVS。若无法达到 CVS 且解剖仍不明确，应由术者判断是否采用替代或补救策略。');
-    if(/ is /.test(text))for(const [a,b] of Object.entries(words))text=text.split(a).join(b);
-    text=text.replace(/case-level alert limit/g,'本例提示次数上限').replace(/clip\/cut already detected; anticipatory prompt is pre-commit only/g,'已检测到施夹或切断；提前提示只在此之前显示').replace(/merged within3s; retained higher-level /g,'3 秒内合并，保留较高级别：').replace(/first detected clip\/cut without sufficient joint CVS evidence/g,'首次检测到施夹或切断，但联合 CVS 证据不足').replace(/ANTICIPATORY/g,'提前提示').replace(/CRITICAL/g,'重要提示').replace(/SEQUENCE/g,'顺序回顾').replace(/Engine error: /g,'引擎提示：').replace(/Could not start: /g,'无法启动：').replace(/Open a run folder/g,'打开分析记录文件夹').replace(/or choose /g,'或选择 ').replace(/\(for example /g,'（例如 ').replace(/Source:/g,'来源：').replace(/Trigger:/g,'触发条件：').replace(/Thresholds:/g,'阈值：');
-    return text;
-  }
-  function visit(root){
-    if(root.nodeType===3){if(!root.parentElement?.closest('script,style,code,pre')){const t=translate(root.nodeValue);if(t!==root.nodeValue)root.nodeValue=t;}return;}
-    if(root.nodeType!==1||root.matches('script,style,code,pre'))return;
-    for(const child of [...root.childNodes])visit(child);
-  }
-  visit(document.body);
-  new MutationObserver(changes=>{for(const c of changes){if(c.type==='characterData')visit(c.target);else for(const n of c.addedNodes)visit(n);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
-})();
-</script>
-</body>
-</html>
+</script></body></html>

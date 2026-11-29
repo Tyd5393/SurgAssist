@@ -5,11 +5,19 @@
 /.tmp/
 /.cache/
 /.pytest_cache/
+/.chart-data-*/
 __pycache__/
 *.egg-info/
 *.pyc
 .env
+.env.*
+*.pem
+*.key
 *.pth
+*.pt
+*.ckpt
+*.safetensors
+!/models/detector/surgassist_yolo.pt
 *.zip
 *.rar
 *.mp4
@@ -39,7 +47,6 @@ __pycache__/
 !/results/task7_test_metrics.json
 !/results/weight_verification.json
 
-/results/task8_report.md
 /results/task8_submission.json
 /results/task8_final_verification.json
 /results/task8_artifacts.csv
@@ -48,6 +55,13 @@ __pycache__/
 !/teaching/cvs_quiz/
 !/teaching/cvs_quiz/**
 !/results/task9_*json
-/results/task9_report.md
 /results/task9_submission.json
 /results/task9_artifacts.csv
+
+!/results/task5_training_plan.json
+!/results/task5_training_complete.json
+!/results/task5_data_manifest.json
+!/results/presentation/
+/results/presentation/*
+!/results/presentation/SurgAssist_中山大学_MedicineAI黑客松.pptx
+!/results/presentation/SurgAssist_封面生图预览.png

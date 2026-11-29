@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from collections import deque
 import math
+from pathlib import Path
 import threading
 import time
 
@@ -45,6 +46,7 @@ class VideoSource:
         self._thread: threading.Thread | None = None
         self._history = deque()
         self.retain_history_sec = 0.0
+        self.record_path = None
 
     @property
     def dropped(self) -> int:
@@ -103,6 +105,9 @@ class VideoSource:
 
     def _capture(self) -> None:
         cap = None
+        recorder = None
+        recorded = 0
+        previous = None
         try:
             target = self.index if self.mode == "camera" else (
                 self.path if self.mode == "file" else self.url
@@ -137,6 +142,19 @@ class VideoSource:
                         break
                 else:
                     t_video = time.monotonic() - origin
+                if self.record_path and self.mode != 'file':
+                    if recorder is None:
+                        target_path=Path(self.record_path);target_path.parent.mkdir(parents=True,exist_ok=True)
+                        if target_path.exists():raise FileExistsError(target_path)
+                        record_fps=self.fps or 25.0
+                        recorder=cv2.VideoWriter(str(target_path),cv2.VideoWriter_fourcc(*'mp4v'),record_fps,(pixels.shape[1],pixels.shape[0]))
+                        if not recorder.isOpened():raise OSError('Could not open local camera recording')
+                    wanted=int(t_video*record_fps)
+                    while recorded<wanted:
+                        recorder.write(previous if previous is not None else pixels);recorded+=1
+                    if recorded==wanted:
+                        recorder.write(pixels);recorded+=1
+                    previous=pixels
                 self._publish(Frame(pixels, t_video, time.time()))
                 frame_index += 1
             # Keep the last file frame on screen for its full frame period.
@@ -145,6 +163,7 @@ class VideoSource:
         except Exception as exc:
             self._error = exc
         finally:
+            if recorder is not None:recorder.release()
             if cap is not None:
                 cap.release()
             with self._condition:

@@ -1,0 +1,7 @@
+{
+  "elapsed_sec": 2373.5828923999943,
+  "best": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\detector\\task5_yolov8s_v1\\weights\\best.pt",
+  "best_sha256": "cc047ac8b18b8db2a3390e35b3789b42c84db3f45b83fba11ea6b18ac9f47a60",
+  "curves": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\detector\\task5_yolov8s_v1\\results.png",
+  "run": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\runs\\detector\\task5_yolov8s_v1"
+}

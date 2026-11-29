@@ -31,11 +31,20 @@ def causal_sequence(history, t_video, offsets, max_lag=0.3):
     return selected
 
 
+def publish_preview(temporary, destination):
+    """Skip one preview update if a Windows reader is holding the old image."""
+    try:
+        temporary.replace(destination)
+    except PermissionError as exc:
+        if getattr(exc, 'winerror', None) not in {5, 32, 33} or not destination.is_file():
+            raise
+
+
 def run_live(source: VideoSource, run_id: str, rate: float = 2,
              max_seconds: float | None = None, modules: list[Module] | None = None,
              runs_dir: str | Path = "runs", source_video: str | None = None,
              source_offset_sec: float | None = None, procedure: str = "cholecystectomy",
-             show: bool = False, overlay: bool = True, display_mode: str | None = None) -> dict:
+             show: bool = False, overlay: bool = True, display_mode: str | None = None, stop_file: str | Path | None = None) -> dict:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", run_id):
         raise ValueError("run_id must be a simple name, without path separators")
     if not math.isfinite(rate) or rate <= 0:
@@ -99,7 +108,7 @@ def run_live(source: VideoSource, run_id: str, rate: float = 2,
     with (output_dir / "live.jsonl").open("x", encoding="utf-8", buffering=1) as log:
         try:
             source.start()
-            config = {"run_id": run_id, "video_path": str(Path(source.path).resolve()) if source.mode == "file" else None,
+            config = {"run_id": run_id, "video_path": str(Path(source.path).resolve()) if source.mode == "file" else (str(source.record_path) if getattr(source,"record_path",None) else None),
                       "source_fps": source.fps, "rate_hz": rate, "procedure": procedure,
                       "modules": names, "model_device": model_device,"display_mode":display_mode, **provenance}
             (output_dir / "run_config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
@@ -107,7 +116,7 @@ def run_live(source: VideoSource, run_id: str, rate: float = 2,
             due = {name: started for name in names}
             tick = started
             deadline = started + max_seconds if max_seconds is not None else float("inf")
-            while time.monotonic() < deadline:
+            while time.monotonic() < deadline and not (stop_file and Path(stop_file).exists()):
                 delay = min(tick, deadline) - time.monotonic()
                 if delay > 0:
                     time.sleep(delay)
@@ -220,7 +229,7 @@ def run_live(source: VideoSource, run_id: str, rate: float = 2,
                 temporary_jpg = output_dir / "latest.tmp.jpg"
                 if not cv2.imwrite(str(temporary_jpg), frame.image):
                     raise OSError("failed to write latest frame JPEG")
-                temporary_jpg.replace(output_dir / "latest.jpg")
+                publish_preview(temporary_jpg, output_dir / "latest.jpg")
                 if specialist_enabled and overlay:
                     begin = time.perf_counter()
                     preview_row = {"t_video": frame.t_video, "latency_ms": (time.time() - frame.t_wall_in) * 1000, **outputs}
@@ -229,7 +238,7 @@ def run_live(source: VideoSource, run_id: str, rate: float = 2,
                     temp_overlay = output_dir / "latest_overlay.tmp.jpg"
                     if not cv2.imwrite(str(temp_overlay), pixels, [cv2.IMWRITE_JPEG_QUALITY, 90]):
                         raise OSError("failed to write overlay JPEG")
-                    temp_overlay.replace(output_dir / "latest_overlay.jpg")
+                    publish_preview(temp_overlay, output_dir / "latest_overlay.jpg")
                     if show:
                         cv2.imshow("SurgAssist - live analysis", pixels)
                         if cv2.waitKey(1) & 0xFF == 27:
@@ -358,6 +367,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--show", action="store_true", help="show the live smart-camera view; Escape exits")
     parser.add_argument('--mode',choices=['live','teaching'],help='default teaching for file; live for camera/stream')
     parser.add_argument("--no-overlay", action="store_true", help="disable rendering for isolated diagnostics")
+    parser.add_argument("--record-path",type=Path,help="optional local camera/stream recording")
+    parser.add_argument("--stop-file",type=Path,help="graceful local stop request file")
     args = parser.parse_args(argv)
     if args.source.startswith("camera:"):
         args.index = int(args.source.split(":", 1)[1])
@@ -367,9 +378,10 @@ def main(argv: list[str] | None = None) -> None:
     except ValueError as exc:
         parser.error(str(exc))
     source = VideoSource(args.source, path=args.path, index=args.index, url=args.url)
+    source.record_path=args.record_path
     print(json.dumps(run_live(source, args.run_id, args.rate, args.max_seconds, modules=modules,
                               source_video=args.source_video, source_offset_sec=args.source_offset_sec,
-                              procedure=args.procedure, show=args.show, overlay=not args.no_overlay,display_mode=args.mode), indent=2))
+                              procedure=args.procedure, show=args.show, overlay=not args.no_overlay,display_mode=args.mode,stop_file=args.stop_file), indent=2))
 
 
 if __name__ == "__main__":

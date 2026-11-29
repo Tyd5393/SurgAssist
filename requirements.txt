@@ -17,3 +17,4 @@ matplotlib==3.10.6
 polars==2.2.0
 requests==2.34.2
 -e ./engine/vendor/surgclip_package
+psutil==7.2.2

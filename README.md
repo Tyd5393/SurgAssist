@@ -2,6 +2,27 @@
 
 SurgAssist provides live laparoscopic video understanding for teaching and review: instrument boxes, instrument–action–target descriptions, likely goals, general actions, a CVS evidence checklist, clip review prompts and a pause-and-review API. **Research prototype; not for clinical decisions.** General action uses a fixed seven-class vocabulary; coverage of arbitrary procedures is a research aim.
 
+## 中文工作台
+
+SurgAssist 是腹腔镜手术视频带教与复盘原型。上传本机视频后，带教老师可以按关键操作定位原片，查看模型留存的候选画面并保存人工点评。实时采集入口可连接本机设备，采集卡和摄像头的硬件验收待完成。
+
+完成下方环境和权重安装后，在仓库根目录启动网页。
+
+```powershell
+.\.venv\Scripts\python.exe -m engine.app --open-browser
+```
+
+默认地址为 `http://127.0.0.1:8766`。在页面中选“本机视频”，上传有权使用的片段并选术式。新视频启动真实推理。只有本机保存了匹配视频的既有结果时，才能复用分析回放。
+
+| 资料 | 仓库位置 |
+|---|---|
+| 网页、推理与点评 | [网页](webapp/index.html) · [本机服务](engine/app.py) · [人工复核记录](engine/review.py) |
+| 训练与模型 | [训练产物](models) · [训练脚本](scripts/task5_train.py) · [数据准备](scripts/task5_prepare_data.py) · [权重来源](configs/weights.json) |
+| 复现与测试 | [验证结果](results/final_numbers.md) · [任务 8](results/task8_report.md) · [任务 9](results/task9_report.md) · [测试](tests) |
+| 演示与路演 | [中文操作指南](docs/演示操作指南.md) · [10 页路演 PPT](results/presentation/SurgAssist_中山大学_MedicineAI黑客松.pptx) · [新封面预览](results/presentation/SurgAssist_封面生图预览.png) |
+
+GitHub 版包含运行代码、自训检测器、SLAM 分类头、验证摘要和大会材料。原始数据、三段完整演示视频、上传缓存及运行记录保存在本机，第三方模型按配置另行下载。数据来源和各组件的使用条款见 [第三方声明](docs/THIRD_PARTY_NOTICES.md)。
+
 ## Install and run
 
 Tested on Windows, Python 3.13 and an NVIDIA RTX 4060 laptop GPU. Exact versions: `results/task8_setup_versions.json`. The all-module entry point currently requires CUDA for the detector. PyTorch wheels include the CUDA runtime; a separate toolkit installation is unnecessary for inference.
@@ -96,6 +117,15 @@ Phase accuracy is poor and reported directly: mid-case initialization starts at 
 
 Evaluation requires separately obtained logs/annotations and the prepared segment manifest. Patient data/labels are not bundled. Tests use synthetic inputs and a saved label-parity fixture; tokenizer tests require the downloader's verified assets. Fresh-install commands, timing and cache reuse are in `results/task8_fresh_install.json` and the Task8 report.
 
+For detector training reproduction, obtain the Stanford M2CAI archive listed in [the notices](docs/THIRD_PARTY_NOTICES.md) and place it at `data/m2cai16_tool_locations/m2cai16-tool-locations.zip`. Run `scripts/download_weights.py --include-base` to fetch the checked initializer at `data/weights/detector_base/yolov8s.pt`. The historical trainer reads that initializer from `models/detector/pretrained/yolov8s.pt`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/task5_prepare_data.py
+.\.venv\Scripts\python.exe scripts/task5_train.py train
+```
+
+The archived training program also provides `select` and `test` stages. To reproduce selection, use a separate checkout and move aside its bundled detector before `select`. The script writes the trained detector and its configuration. See the [detector model card](models/detector/MODEL_CARD.md) and [Task5 report](results/task5_report.md) for the original splits, selection and test records.
+
 `engine/`, `configs/`, `docs/`, `teaching/`, `tests/`, user-facing `scripts/` and small `models/` form the source. Datasets, videos, external weights, runs, archives and caches are excluded. Scratch files are preserved under `archive/`; relocations are recorded in `results/task8_cleanup_moves.json` and `task8_asset_moves.json`. Historical acquisition/training programs remain archived locally.
 
 [Licenses and citations](docs/THIRD_PARTY_NOTICES.md) covers all requested datasets/models and distinguishes missing, differing or checkpoint-specific terms. No blanket relicense or additional upstream rights is claimed.
@@ -104,9 +134,9 @@ Evaluation requires separately obtained logs/annotations and the prepared segmen
 
 A new venv without system-site-packages successfully installed the pinned engine requirements. Previously downloaded official CUDA wheels and SHA-verified model caches were reused; this tests isolated installation and runtime, not new external-weight transfer. One full pytest invocation produced87 passes and one stale legacy alert-identifier assertion; after updating that contract for Task8, only that failed case was rerun and passed. The20-second all-module headless demo completed at4.750Hz with median95.03ms frame-to-overlay latency; health and teaching pause endpoints succeeded. Total installation plus verification elapsed1025.0s. Sources: `results/task8_fresh_install.json`, `results/task8_fresh_verification.json`; exact installed dependency closure: `requirements-lock-fresh.txt`.
 
-## Task9: Chinese local web application (current)
+## Task9: Earlier Chinese web application snapshot
 
-Start `.\scripts\run_app.ps1`, or `.\.venv\Scripts\python.exe -m engine.app --open-browser`, then open http://127.0.0.1:8765. The interface is Chinese and has three tabs: 回顾分析记录 (Review a run), 分析新视频 (Analyze new video), and CVS 教学测验 (CVS quiz). Only127.0.0.1 is bound. Analysis uploads stay in runs/uploads/<id>/input.<ext>, spawn the actual all-module engine at real speed, and write runs/<id>/. One job at a time. HTTP byte ranges support playback/seeking; missing review video.mp4 is generated once as an H264 copy from the original clip using existing local FFmpeg. The original is retained. Model initialization can take several seconds.
+The Task9 snapshot had three tabs and used port 8765. The current web workstation is described above and uses port 8766. Both versions launch local analysis for a new upload, process one job at a time, and keep uploaded videos and results under `runs/`. Model initialization can take several seconds.
 
 The quiz is credited to our medical student. Original answers/explanations are unchanged, with an adjacent original_task9 JSON backup. Chinese presentation translates their meaning; the JSON retains the exact original English. AI comparison uses the existing single TEST prediction CSV by image name, at0.44; no new TEST inference. Partner display evidence: tau0.60 shows254/369 VAL clips (68.8%),235/254 correct among shown (92.5%); source models/slam_head/full/validation/slam_val_thresholds.json.
 

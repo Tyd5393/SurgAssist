@@ -1,0 +1,621 @@
+{
+  "seed": 42,
+  "videos": {
+    "train": [
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v08",
+      "v09",
+      "v10"
+    ],
+    "val": [
+      "v05",
+      "v06"
+    ],
+    "test": [
+      "v07"
+    ]
+  },
+  "sampling_attempt": 4,
+  "split_policy": "7train/2val/1test videos; first seeded shuffle with all7 annotation classes in every split",
+  "split_frozen_before_training": true,
+  "no_frame_video_leakage": true,
+  "images_per_split": {
+    "train": 2016,
+    "val": 619,
+    "test": 176
+  },
+  "boxes_per_class_per_split": {
+    "train": {
+      "Grasper": 941,
+      "Hook": 226,
+      "Clipper": 344,
+      "Scissors": 329,
+      "SpecimenBag": 313,
+      "Bipolar": 265,
+      "Irrigator": 329
+    },
+    "val": {
+      "Grasper": 431,
+      "Hook": 69,
+      "Clipper": 34,
+      "Scissors": 37,
+      "SpecimenBag": 133,
+      "Bipolar": 143,
+      "Irrigator": 122
+    },
+    "test": {
+      "Grasper": 50,
+      "Hook": 13,
+      "Irrigator": 34,
+      "Clipper": 22,
+      "Scissors": 22,
+      "SpecimenBag": 30,
+      "Bipolar": 42
+    }
+  },
+  "boxes_per_class_per_video": {
+    "v01": {
+      "Grasper": 189,
+      "Hook": 11,
+      "Clipper": 4,
+      "Scissors": 49,
+      "SpecimenBag": 47,
+      "Bipolar": 1
+    },
+    "v02": {
+      "Grasper": 113,
+      "Irrigator": 61,
+      "Hook": 30,
+      "Bipolar": 34,
+      "Clipper": 45,
+      "Scissors": 25,
+      "SpecimenBag": 41
+    },
+    "v03": {
+      "Grasper": 243,
+      "Hook": 85,
+      "Clipper": 136,
+      "Scissors": 127,
+      "SpecimenBag": 79
+    },
+    "v04": {
+      "Grasper": 108,
+      "Bipolar": 87,
+      "Hook": 9,
+      "Clipper": 26,
+      "Scissors": 23,
+      "SpecimenBag": 28
+    },
+    "v05": {
+      "Grasper": 94,
+      "Hook": 56,
+      "Clipper": 12,
+      "Scissors": 19,
+      "SpecimenBag": 84
+    },
+    "v06": {
+      "Grasper": 337,
+      "Hook": 13,
+      "Bipolar": 143,
+      "Clipper": 22,
+      "Scissors": 18,
+      "Irrigator": 122,
+      "SpecimenBag": 49
+    },
+    "v07": {
+      "Grasper": 50,
+      "Hook": 13,
+      "Irrigator": 34,
+      "Clipper": 22,
+      "Scissors": 22,
+      "SpecimenBag": 30,
+      "Bipolar": 42
+    },
+    "v08": {
+      "Grasper": 152,
+      "Hook": 11,
+      "Bipolar": 143,
+      "Clipper": 25,
+      "Scissors": 38,
+      "Irrigator": 162,
+      "SpecimenBag": 30
+    },
+    "v09": {
+      "Grasper": 82,
+      "Hook": 38,
+      "Clipper": 17,
+      "Scissors": 14,
+      "SpecimenBag": 47
+    },
+    "v10": {
+      "Grasper": 54,
+      "Hook": 42,
+      "Irrigator": 106,
+      "Clipper": 91,
+      "Scissors": 53,
+      "SpecimenBag": 41
+    }
+  },
+  "url": "https://ai.stanford.edu/~syyeung/resources/m2cai16-tool-locations.zip",
+  "archive_bytes": 145290123,
+  "archive_sha256": "8e2354f7946752c4259e4d2fc37699b3a15d5c88cab339fcec0a7dad9777f648",
+  "annotation_format": "PASCAL VOC2007 XML;1-indexed inclusive bbox ->0-index half-open -> normalizedYOLO",
+  "actual_xml_frames": 2811,
+  "actual_original_jpegs": 2811,
+  "actual_boxes": 3929,
+  "published_frames": 2532,
+  "published_boxes": 3141,
+  "published_count_discrepancy": "Current official ZIP has2811XML frames/3929boxes, differs from website2532/3141; actual archive used without inventing missing exclusions",
+  "ignored_archived_flipped_jpegs": 2248,
+  "flip_policy": "No XML annotation for archived _flip.jpg; exclude rather than label as background; all flips retained in original archive",
+  "original_ImageSets_policy": "Preserved as raw evidence, not used because they mix frames across video splits",
+  "coordinate_policy": "VOC1-indexed/inclusive conversion then deterministic image-bound clipping for source annotation defects; no box dropped",
+  "coordinate_corrections": [
+    {
+      "id": "v01_007125",
+      "class": "Grasper",
+      "voc_raw": [
+        238.0,
+        289.0,
+        393.0,
+        335.0
+      ],
+      "converted_clipped": [
+        237.0,
+        288.0,
+        393.0,
+        334
+      ],
+      "image_size": [
+        596,
+        334
+      ]
+    },
+    {
+      "id": "v02_025275",
+      "class": "Clipper",
+      "voc_raw": [
+        445.0,
+        115.0,
+        746.0,
+        436.0
+      ],
+      "converted_clipped": [
+        444.0,
+        114.0,
+        746.0,
+        434
+      ],
+      "image_size": [
+        774,
+        434
+      ]
+    },
+    {
+      "id": "v02_026725",
+      "class": "Scissors",
+      "voc_raw": [
+        315.0,
+        255.0,
+        497.0,
+        439.0
+      ],
+      "converted_clipped": [
+        314.0,
+        254.0,
+        497.0,
+        434
+      ],
+      "image_size": [
+        774,
+        434
+      ]
+    },
+    {
+      "id": "v02_042225",
+      "class": "SpecimenBag",
+      "voc_raw": [
+        436.0,
+        -1.0,
+        684.0,
+        141.0
+      ],
+      "converted_clipped": [
+        435.0,
+        0,
+        684.0,
+        141.0
+      ],
+      "image_size": [
+        774,
+        434
+      ]
+    },
+    {
+      "id": "v03_046025",
+      "class": "Grasper",
+      "voc_raw": [
+        114.0,
+        -3.0,
+        317.0,
+        142.0
+      ],
+      "converted_clipped": [
+        113.0,
+        0,
+        317.0,
+        142.0
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v03_047725",
+      "class": "Clipper",
+      "voc_raw": [
+        427.0,
+        311.0,
+        606.0,
+        404.0
+      ],
+      "converted_clipped": [
+        426.0,
+        310.0,
+        606.0,
+        402
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v03_049150",
+      "class": "Clipper",
+      "voc_raw": [
+        305.0,
+        189.0,
+        648.0,
+        403.0
+      ],
+      "converted_clipped": [
+        304.0,
+        188.0,
+        648.0,
+        402
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v03_051875",
+      "class": "Scissors",
+      "voc_raw": [
+        360.0,
+        342.0,
+        567.0,
+        403.0
+      ],
+      "converted_clipped": [
+        359.0,
+        341.0,
+        567.0,
+        402
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v03_054450",
+      "class": "Scissors",
+      "voc_raw": [
+        285.0,
+        247.0,
+        553.0,
+        405.0
+      ],
+      "converted_clipped": [
+        284.0,
+        246.0,
+        553.0,
+        402
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v03_054525",
+      "class": "Scissors",
+      "voc_raw": [
+        317.0,
+        230.0,
+        573.0,
+        403.0
+      ],
+      "converted_clipped": [
+        316.0,
+        229.0,
+        573.0,
+        402
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v03_106750",
+      "class": "SpecimenBag",
+      "voc_raw": [
+        375.0,
+        292.0,
+        544.0,
+        403.0
+      ],
+      "converted_clipped": [
+        374.0,
+        291.0,
+        544.0,
+        402
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v03_112025",
+      "class": "SpecimenBag",
+      "voc_raw": [
+        77.0,
+        207.0,
+        401.0,
+        403.0
+      ],
+      "converted_clipped": [
+        76.0,
+        206.0,
+        401.0,
+        402
+      ],
+      "image_size": [
+        716,
+        402
+      ]
+    },
+    {
+      "id": "v05_012575",
+      "class": "Hook",
+      "voc_raw": [
+        397.0,
+        232.0,
+        722.0,
+        477.0
+      ],
+      "converted_clipped": [
+        396.0,
+        231.0,
+        722.0,
+        476
+      ],
+      "image_size": [
+        846,
+        476
+      ]
+    },
+    {
+      "id": "v05_013200",
+      "class": "Hook",
+      "voc_raw": [
+        324.0,
+        271.0,
+        707.0,
+        477.0
+      ],
+      "converted_clipped": [
+        323.0,
+        270.0,
+        707.0,
+        476
+      ],
+      "image_size": [
+        846,
+        476
+      ]
+    },
+    {
+      "id": "v05_014475",
+      "class": "Hook",
+      "voc_raw": [
+        248.0,
+        206.0,
+        585.0,
+        477.0
+      ],
+      "converted_clipped": [
+        247.0,
+        205.0,
+        585.0,
+        476
+      ],
+      "image_size": [
+        846,
+        476
+      ]
+    },
+    {
+      "id": "v05_031225",
+      "class": "Clipper",
+      "voc_raw": [
+        234.0,
+        185.0,
+        688.0,
+        478.0
+      ],
+      "converted_clipped": [
+        233.0,
+        184.0,
+        688.0,
+        476
+      ],
+      "image_size": [
+        846,
+        476
+      ]
+    },
+    {
+      "id": "v05_043050",
+      "class": "Hook",
+      "voc_raw": [
+        415.0,
+        33.0,
+        847.0,
+        230.0
+      ],
+      "converted_clipped": [
+        414.0,
+        32.0,
+        846,
+        230.0
+      ],
+      "image_size": [
+        846,
+        476
+      ]
+    },
+    {
+      "id": "v08_020775",
+      "class": "Bipolar",
+      "voc_raw": [
+        378.0,
+        0.0,
+        528.0,
+        148.0
+      ],
+      "converted_clipped": [
+        377.0,
+        0,
+        528.0,
+        148.0
+      ],
+      "image_size": [
+        706,
+        396
+      ]
+    },
+    {
+      "id": "v08_035825",
+      "class": "SpecimenBag",
+      "voc_raw": [
+        249.0,
+        72.0,
+        545.0,
+        397.0
+      ],
+      "converted_clipped": [
+        248.0,
+        71.0,
+        545.0,
+        396
+      ],
+      "image_size": [
+        706,
+        396
+      ]
+    },
+    {
+      "id": "v09_034175",
+      "class": "Hook",
+      "voc_raw": [
+        570.0,
+        182.0,
+        811.0,
+        293.0
+      ],
+      "converted_clipped": [
+        569.0,
+        181.0,
+        810,
+        293.0
+      ],
+      "image_size": [
+        810,
+        454
+      ]
+    },
+    {
+      "id": "v09_047075",
+      "class": "SpecimenBag",
+      "voc_raw": [
+        610.0,
+        190.0,
+        813.0,
+        355.0
+      ],
+      "converted_clipped": [
+        609.0,
+        189.0,
+        810,
+        355.0
+      ],
+      "image_size": [
+        810,
+        454
+      ]
+    },
+    {
+      "id": "v10_024000",
+      "class": "Clipper",
+      "voc_raw": [
+        242.0,
+        0.0,
+        454.0,
+        142.0
+      ],
+      "converted_clipped": [
+        241.0,
+        0,
+        454.0,
+        142.0
+      ],
+      "image_size": [
+        578,
+        324
+      ]
+    },
+    {
+      "id": "v10_024900",
+      "class": "Clipper",
+      "voc_raw": [
+        260.0,
+        268.0,
+        377.0,
+        325.0
+      ],
+      "converted_clipped": [
+        259.0,
+        267.0,
+        377.0,
+        324
+      ],
+      "image_size": [
+        578,
+        324
+      ]
+    }
+  ],
+  "coordinate_correction_count": 23,
+  "record_manifest": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\m2cai16_tool_locations\\yolo\\records.json",
+  "dataset_yaml": "C:\\Users\\22091\\Desktop\\surgassist_v6\\surgassist\\data\\m2cai16_tool_locations\\yolo\\dataset.yaml"
+}
